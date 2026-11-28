@@ -1,5 +1,5 @@
 {
-  "version": "1.13.2",
+  "version": "1.13.3",
   "description": "Free YouTube downloader for Windows. Download videos in up to 8K quality, MP3, Shorts, thumbnails and subtitles.",
   "homepage": "https://nyxiyt.github.io/yt-download-manager/",
   "license": "MIT",
@@ -9,12 +9,12 @@
   ],
   "architecture": {
     "64bit": {
-      "url": "https://github.com/NyxiYT/yt-download-manager/releases/download/v1.13.2/YTDownloadManager-Setup-x64.exe#/setup.exe",
-      "hash": "a744abbbcc9c81ead8f9dfd0a61d3f28784914776884366661cc063327376eb9"
+      "url": "https://github.com/NyxiYT/yt-download-manager/releases/download/v1.13.3/YTDownloadManager-Setup-x64.exe#/setup.exe",
+      "hash": "c90b04df4d697085706f6bb65a8eae28e245e3e5471ce11712526f30d87ee6c5"
     },
     "32bit": {
-      "url": "https://github.com/NyxiYT/yt-download-manager/releases/download/v1.13.2/YTDownloadManager-Setup-x86.exe#/setup.exe",
-      "hash": "cd875f62bae1a6c8dffe8530f10a5a334be52eeef2dc86c716479cf4b7b5bdb9"
+      "url": "https://github.com/NyxiYT/yt-download-manager/releases/download/v1.13.3/YTDownloadManager-Setup-x86.exe#/setup.exe",
+      "hash": "2003a239bfa3614a344da6914e27572a12c152b65f9911341a53240c6e970115"
     }
   },
   "installer": {
