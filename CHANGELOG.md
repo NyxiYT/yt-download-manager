@@ -10,6 +10,17 @@ All notable changes to YT Download Manager are listed here. Versions follow
 - The quality labels in the video picker (8K, 4K, 2K, HD) are drawn in the theme's red, which is easier to read:
   the bright red they had was too faint against the menu (3.5:1 in dark mode, below what WCAG asks for small text).
 
+### Fixed
+
+- One scroll on Shorts could skip a Short. A step whose scrolling was cut short (by the browser's own scrolling
+  when a touchpad swipe started a little sideways, for one) left the next scroll counting from a Short that never
+  showed, so it moved two; and a slow roll of the mouse wheel or the last ticks of a free-spinning wheel counted
+  as new scrolls. Now each scroll moves one Short: a wheel notch, a quick flick, a slow roll, a touchpad swipe
+  with all its momentum, a free-spinning wheel until it stops. Swiping again while the momentum still runs moves
+  on, and scrolling back turns around at once. Scrolls, arrow keys and clicks in quick succession each move one
+  Short, in turn; an arrow key held down goes from Short to Short as each arrives. With the userscript and the
+  extension both on, only one of them moves.
+
 ## [1.12.0] - 2026-10-13
 
 ### Fixed

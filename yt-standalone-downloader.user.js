@@ -5752,19 +5752,20 @@ onmessage = async ({ data: m }) => {
     onPipVideoShape();
   }
 
-  const pipWheel = { acc: 0, last: 0, hold: 0 };
+  const pipWheel = newWheel();
   function onPipWheel(e) {
     e.preventDefault();
-    const dir = wheelGesture(pipWheel, e);
+    const dir = wheelGesture(pipWheel, e, Math.abs(e.deltaY) >= Math.abs(e.deltaX));
     if (dir) shortsStep(dir);
   }
 
   function onPipKey(e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const k = e.key;
-    if (k === 'ArrowDown' || k === 'PageDown') shortsStep(1);
-    else if (k === 'ArrowUp' || k === 'PageUp') shortsStep(-1);
-    else if (k === ' ' || k === 'k') pipPlayPause();
+    const step = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[k];
+    if (step) {
+      if (!e.repeat || !shortsBusy()) shortsStep(step); // held down: one Short after the other
+    } else if (k === ' ' || k === 'k') pipPlayPause();
     else if (k === 'm' && docPip) docPip.video.muted = !docPip.video.muted;
     else return;
     e.preventDefault();
@@ -6059,17 +6060,55 @@ onmessage = async ({ data: m }) => {
   const shortIdOf = (slot) => /\/vi\/([\w-]{11})\//.exec(slot?.querySelector('.reel-video-in-sequence-thumbnail')?.style.backgroundImage || '')?.[1] || null;
   // pending: on the way to a Short (the list already points at it); seek: where the Short coming back goes on.
   const shortsHist = { list: [], pos: -1, cur: null, seen: new Set(), at: new Map(), pending: null, skips: 0, since: 0, seek: null };
+  const histIndex = (vid) => shortsHist.list.reduce((best, id, j) => (id === vid && (best < 0 || Math.abs(j - shortsHist.pos) < Math.abs(best - shortsHist.pos)) ? j : best), -1);
+
+  // When YouTube's feed of Shorts last moved (our scrolling, YouTube's, a swipe on a touch screen).
+  let feedMovedAt = 0;
+  document.addEventListener('scroll', (e) => { if (e.target.id === 'shorts-container') feedMovedAt = Date.now(); }, { capture: true, passive: true });
+
+  // A step is on its way while its Short hasn't come and the feed still moves (one opened directly: for up to
+  // 3 s); after it came, while the feed settles. A step whose scrolling stopped short is lost, not on its way.
+  function shortsBusy() {
+    const t = Date.now();
+    const still = t - feedMovedAt;
+    const p = shortsHist.pending;
+    if (p && (p.nav ? t - p.at < 3000 : t - p.at < 300 || still < 300)) return true;
+    return still < 100;
+  }
+
+  // Steps asked for while one is on its way (another scroll, arrow key or button right after it) follow one at a
+  // time, each as the one before has come: each moves one Short.
+  const stepQueue = { n: 0, timer: 0 };
+  function nextQueuedStep() {
+    if (!stepQueue.n || !onShorts()) {
+      clearInterval(stepQueue.timer);
+      Object.assign(stepQueue, { n: 0, timer: 0 });
+      return;
+    }
+    if (shortsBusy()) return;
+    const d = Math.sign(stepQueue.n);
+    stepQueue.n -= d;
+    shortsStep(d);
+  }
 
   function shortsStep(dir, retry) {
     if (!onShorts()) return;
     const hs = shortsHist;
-    const now = videoId();
-    if (hs.pending && Date.now() - hs.pending.at > 4000) hs.pending = null; // it never came
-    // From the Short actually playing (unless one is on its way: then from that one, for quick steps).
-    if (!retry && !hs.pending && hs.list[hs.pos] !== now) {
-      const i = hs.list.reduce((best, id, j) => (id === now && (best < 0 || Math.abs(j - hs.pos) < Math.abs(best - hs.pos)) ? j : best), -1);
-      if (i >= 0) hs.pos = i;
-      else noteShortVisit(now);
+    if (!retry) {
+      if (shortsBusy()) {
+        stepQueue.n = Math.max(-3, Math.min(3, stepQueue.n + dir));
+        stepQueue.timer ||= setInterval(nextQueuedStep, 50);
+        return;
+      }
+      // From the Short actually playing: a step that got lost (YouTube's feed stopped short of it, its
+      // navigation never came) is forgotten, or the next one would go on from a Short never shown, two away.
+      hs.pending = null;
+      const now = videoId();
+      if (hs.list[hs.pos] !== now) {
+        const i = histIndex(now);
+        if (i >= 0) hs.pos = i;
+        else noteShortVisit(now);
+      }
     }
     let vid;
     if (dir < 0) {
@@ -6097,12 +6136,16 @@ onmessage = async ({ data: m }) => {
   function noteShortVisit(vid) {
     const hs = shortsHist;
     const p = hs.pending;
-    if (p?.vid && p.vid !== vid && Date.now() - p.at < 4000) return; // still on the way there
+    if (p?.vid && p.vid !== vid) {
+      if (shortsBusy()) return; // still on the way there
+      const i = histIndex(hs.cur); // that step got lost: back to where the history really was
+      if (i >= 0) hs.pos = i;
+    }
     hs.pending = null;
     hs.cur = vid;
     hs.since = Date.now();
-    if (p?.fresh && (hs.seen.has(vid) || hs.list.includes(vid)) && hs.skips < 5) {
-      hs.skips++; // YouTube's next was one already watched: on to the one after it
+    if (p?.fresh && hs.seen.has(vid) && hs.skips < 5) {
+      hs.skips++; // YouTube's next was one already watched (not only listed): on to the one after it
       shortsStep(1, true);
       return;
     }
@@ -6134,7 +6177,7 @@ onmessage = async ({ data: m }) => {
     for (let j = i + 1; j < slots.length; j++) {
       const id = shortIdOf(slots[j]);
       if (!id) return null;
-      if (!hs.seen.has(id) && !hs.list.includes(id)) return id;
+      if (!hs.seen.has(id)) return id; // watched, not just listed (a step that never arrived)
     }
     return null;
   }
@@ -6153,6 +6196,7 @@ onmessage = async ({ data: m }) => {
       const synced = inView.contains(playerEl()) && shortIdOf(inView) === videoId();
       feed.scrollBy({ top: target.getBoundingClientRect().top - inView.getBoundingClientRect().top, behavior: synced ? 'smooth' : 'instant' });
     } else {
+      if (shortsHist.pending) shortsHist.pending.nav = true;
       openShort(vid); // further away, in view already (with another Short playing in it), or not in the feed
     }
   }
@@ -6176,36 +6220,71 @@ onmessage = async ({ data: m }) => {
   }
   for (const type of ['loadeddata', 'playing', 'timeupdate']) document.addEventListener(type, onShortTime, true);
 
-  // One step per scroll gesture (a wheel notch, a swipe on the touchpad), however long it goes on.
-  function wheelGesture(g, e) {
-    const now = Date.now();
-    if (now - g.last > 250) g.acc = 0;
-    g.last = now;
-    if (now < g.hold) { g.hold = Math.max(g.hold, now + 250); return 0; }
-    g.acc += e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
-    if (Math.abs(g.acc) < 50) return 0;
-    g.hold = now + 450;
-    const dir = Math.sign(g.acc);
-    g.acc = 0;
-    return dir;
+  // One step per scroll gesture: a wheel notch, a flick or a slow roll over several, a swipe on the touchpad
+  // with all its momentum, a free-spinning wheel until it stops. A gesture ends after WHEEL_QUIET ms without
+  // input, later while its input slows down (the last ticks of a spinning wheel come further and further
+  // apart). Inside one stream, scrolling back, or a new push while the momentum of the last swipe still runs
+  // (the input grows again after it had faded), is a step of its own. count false: the event keeps the
+  // gesture going but doesn't move it (sideways, or scrolled by the browser itself).
+  const WHEEL_STEP = 50; // px of scrolling for a step
+  const WHEEL_QUIET = 350;
+  function newWheel() {
+    return { t: -1e9, gap: 0, n: 0, acc: 0, back: 0, dir: 0, at: 0, fast: 0, peak: 0, low: Infinity };
+  }
+  function wheelGesture(g, e, count = true) {
+    const now = e.timeStamp || performance.now(); // when the input happened, also when the page was busy
+    const gap = now - g.t;
+    const quiet = g.n > 3 ? Math.min(1000, Math.max(WHEEL_QUIET, g.gap * 1.7)) : WHEEL_QUIET;
+    if (gap > quiet) Object.assign(g, newWheel());
+    g.gap = g.n ? gap : 0;
+    g.n++;
+    g.t = now;
+    const d = count ? e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1) : 0;
+    if (!d) return 0;
+    g.fast = g.fast ? (g.fast + Math.abs(d)) / 2 : Math.abs(d);
+    if (g.dir) { // this gesture has made its step
+      if (Math.sign(d) === -g.dir) {
+        g.back += d;
+        if (Math.abs(g.back) < WHEEL_STEP) return 0;
+        Object.assign(g, { back: 0, dir: Math.sign(d), at: now, peak: g.fast, low: Infinity });
+        return g.dir;
+      }
+      g.back = 0;
+      g.peak = Math.max(g.peak, g.fast);
+      if (g.fast < g.peak / 2) g.low = Math.min(g.low, g.fast);
+      if (!(g.low < Infinity && g.fast > Math.max(g.low * 3, g.low + 15) && now - g.at > 250)) return 0;
+      Object.assign(g, { acc: 0, dir: 0, low: Infinity });
+    }
+    g.acc += d;
+    if (Math.abs(g.acc) < WHEEL_STEP) return 0;
+    Object.assign(g, { acc: 0, dir: Math.sign(g.acc), at: now, peak: g.fast });
+    return g.dir;
   }
 
   // On Shorts pages scrolling, the arrow keys and YouTube's arrows go through the history (not inside the
   // comments or description, nor in fields). Only listening there: a wheel listener that can stop scrolling
   // makes every scroll wait for it.
-  const pageWheel = { acc: 0, last: 0, hold: 0 };
+  const pageWheel = newWheel();
   const shortsPanel = (el) => el.closest?.('ytd-engagement-panel-section-list-renderer, [id*="panel"], input, textarea, select, [contenteditable], .ysd-pop');
   function onShortsWheel(e) {
-    if (e.ctrlKey || !e.target.closest?.('ytd-shorts') || shortsPanel(e.target) || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    // Prevented already: by another copy of this script that came first (the userscript next to the
+    // extension), which steps for it.
+    if (e.ctrlKey || e.defaultPrevented || !e.deltaY || !e.target.closest?.('ytd-shorts') || shortsPanel(e.target)) return;
+    // Every event with some up or down in it is ours, also one that leans sideways: one let through starts the
+    // browser's own scrolling of the feed, whose snapping at the end stops ours short. Only purely sideways
+    // ones stay the browser's (swiping back and forward).
     e.preventDefault();
     e.stopPropagation();
-    const dir = wheelGesture(pageWheel, e);
+    // Not cancelable: the browser already scrolls the feed with this gesture (it began before this listened),
+    // and a step of ours would come on top.
+    const dir = wheelGesture(pageWheel, e, e.cancelable && Math.abs(e.deltaY) >= Math.abs(e.deltaX));
     if (dir) shortsStep(dir);
   }
   function onShortsKey(e) {
-    if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || shortsPanel(e.target)) return;
+    if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented || shortsPanel(e.target)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
+    if (e.repeat && shortsBusy()) return; // held down: one Short after the other, each once the one before has come
     shortsStep(e.key === 'ArrowDown' ? 1 : -1);
   }
   function onShortsArrow(e) {
