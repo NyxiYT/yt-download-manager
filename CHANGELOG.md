@@ -17,6 +17,9 @@ All notable changes to YT Download Manager are listed here. Versions follow
 
 - The quality labels in the video picker (8K, 4K, 2K, HD) are drawn in the theme's red, which is easier to read:
   the bright red they had was too faint against the menu (3.5:1 in dark mode, below what WCAG asks for small text).
+- The icon is blue, in the colours of the website: the same cassette, in flat colours, everywhere it shows (the
+  app, its window and tray icon, the installer, the Start menu, the extension and the userscript), and in the
+  README's pictures.
 
 ### Fixed
 
