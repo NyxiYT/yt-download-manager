@@ -5,6 +5,14 @@ All notable changes to YT Download Manager are listed here. Versions follow
 
 ## [Unreleased]
 
+### Added
+
+- An **Embed cover art** switch in the audio picker, for MP3 and M4A (the formats with a place for a picture).
+  On, the file gets the video's thumbnail as YouTube has it: its largest size, in its own shape (a Short's is
+  upright), not cropped or encoded again. Off, the file has no picture. The choice is remembered. M4A files can
+  have cover art now; MP3 files had it always. The app no longer saves the picture as a file of its own on the
+  way.
+
 ### Changed
 
 - The quality labels in the video picker (8K, 4K, 2K, HD) are drawn in the theme's red, which is easier to read:

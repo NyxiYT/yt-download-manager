@@ -21,6 +21,20 @@ namespace YTDM.Tests
         static string Plan(Info i, string kind, int height = 0) =>
             string.Join(", ", Media.Plan(NewJob(kind, height), i).Select(p => p.Role + " " + p.FormatId));
 
+        // ---------- cover art ----------
+
+        [DataTestMethod]
+        [DataRow("mp3", null, true)] // in the list from before the switch: MP3 always had a cover
+        [DataRow("m4a", null, false)] // and M4A none
+        [DataRow("mp3", false, false)]
+        [DataRow("m4a", true, true)]
+        public void CoverArtAsTheJobSays(string kind, bool? cover, bool wants)
+        {
+            var j = NewJob(kind);
+            if (cover != null) j.Opts["cover"] = cover.Value;
+            Assert.AreEqual(wants, Media.WantsCover(j));
+        }
+
         [TestMethod]
         public void ParsesTheSavedAnswers()
         {

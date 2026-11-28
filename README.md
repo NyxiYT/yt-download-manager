@@ -54,7 +54,7 @@ YT Download Manager has two parts that work together:
 - **Download videos in up to 8K quality.** Every resolution the video has, from 144p up to 4320p (8K), with 60 fps and HDR
   where YouTube offers them. The highest one is picked for you. 1440p, 4K and 8K need the Windows app (see
   [compatibility](#system-requirements-and-compatibility)).
-- **YouTube to MP3.** Save just the audio as MP3 (with the video's picture as cover art), M4A, Opus or WAV.
+- **YouTube to MP3.** Save just the audio as MP3 or M4A (with the video's picture as cover art, if you like), Opus or WAV.
 - **Only the part you need.** Set a start and end time to download a short clip instead of the whole video.
 - **Thumbnails.** Save a video's preview picture in full size. Shorts also offer their tall portrait picture.
 - **Subtitles.** Save the video's subtitles as a file.
@@ -230,7 +230,8 @@ preview player can't play MP4 files; the downloaded files themselves are fine. S
 ### Download music as MP3
 
 1. Click the **music note button** in the toolbar.
-2. Pick a **Format**. MP3 at 320 kb/s works on every device and gets the video's picture as cover art.
+2. Pick a **Format**. MP3 at 320 kb/s works on every device. MP3 and M4A get the video's picture as cover art;
+   turn off **Embed cover art** to leave it out.
 3. Click **Download**.
 
 ![Converting a YouTube video to MP3](docs/images/download-audio.jpg)

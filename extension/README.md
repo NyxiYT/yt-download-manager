@@ -156,7 +156,7 @@ events. The bridge answers only those three requests.
 | `cookies` | Your YouTube sign-in, read only for a video YouTube shows to signed-in, eligible viewers only (age restricted, members only), and handed to the Download Manager app on this PC for that download |
 | `https://*.youtube.com/*` | The toolbar runs on www.youtube.com and asks YouTube for stream links. The sign-in cookies for age-restricted and members-only videos are set for youtube.com itself, so reading them needs the whole domain |
 | `https://*.googlevideo.com/*` | YouTube's video servers, the streams being downloaded |
-| `https://i.ytimg.com/*` | Thumbnails and MP3 cover art |
+| `https://i.ytimg.com/*` | Thumbnails and the cover art of MP3 and M4A files |
 | `https://cdn.jsdelivr.net/*` | FFmpeg (ffmpeg.wasm), downloaded on first use and cached in the browser |
 | `http://127.0.0.1/*`, `http://localhost/*` | The optional YT Download Manager app on this PC |
 

@@ -59,7 +59,7 @@ export const tryIt = {
   resume: 'Resuming tour',
   tabs: [
     { id: 'video', label: 'Video', caption: 'Pick 144p to 8K. The best quality is already selected.' },
-    { id: 'audio', label: 'MP3', caption: 'Just the sound. MP3 with cover art, or M4A, Opus, WAV.' },
+    { id: 'audio', label: 'MP3', caption: 'Just the sound. MP3 or M4A with cover art, Opus, WAV.' },
     { id: 'trim', label: 'Clip', caption: 'Drag two handles. Keep only the part you need.' },
     { id: 'shorts', label: 'Shorts', caption: 'Every Short gets its own Download button.' },
     { id: 'history', label: 'History', caption: 'All downloads in one place. One click opens the folder.' },

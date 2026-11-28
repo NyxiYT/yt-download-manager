@@ -71,7 +71,8 @@ namespace YTDM
 
         Proc(Process p) { this.p = p; }
 
-        public static Proc Start(string exe, IEnumerable<string> args, Action<string> onOut = null, Action<string> onErr = null, string cwd = null)
+        // input: bytes for the program's standard input (a cover picture for FFmpeg), written while it runs.
+        public static Proc Start(string exe, IEnumerable<string> args, Action<string> onOut = null, Action<string> onErr = null, string cwd = null, byte[] input = null)
         {
             var psi = new ProcessStartInfo(exe, Args.Join(args))
             {
@@ -117,7 +118,20 @@ namespace YTDM
                 SetInformationJobObject(me.job, 9, ref info, (uint)Marshal.SizeOf(typeof(ExtendedLimit)));
                 AssignProcessToJobObject(me.job, proc.Handle);
             }
-            try { proc.StandardInput.Close(); } catch { }
+            if (input == null)
+            {
+                try { proc.StandardInput.Close(); } catch { }
+            }
+            else
+            {
+                var stdin = proc.StandardInput.BaseStream;
+                Task.Run(async () =>
+                {
+                    try { await stdin.WriteAsync(input, 0, input.Length).ConfigureAwait(false); }
+                    catch { } // it ended before reading it all; its exit code says why
+                    finally { try { stdin.Close(); } catch { } }
+                });
+            }
             proc.BeginOutputReadLine();
             proc.BeginErrorReadLine();
             Task.Run(() =>
@@ -150,14 +164,14 @@ namespace YTDM
         }
 
         // Runs to completion; the token kills the process tree.
-        public static async Task<(int code, string stdout, string stderr, bool killed)> Run(string exe, IEnumerable<string> args, CancellationToken ct, int timeoutMs = 0, Action<string> onOut = null, bool keepOut = true)
+        public static async Task<(int code, string stdout, string stderr, bool killed)> Run(string exe, IEnumerable<string> args, CancellationToken ct, int timeoutMs = 0, Action<string> onOut = null, bool keepOut = true, byte[] input = null)
         {
             var sb = new StringBuilder();
             using (var p = Start(exe, args, line =>
             {
                 if (keepOut) lock (sb) sb.AppendLine(line);
                 onOut?.Invoke(line);
-            }))
+            }, input: input))
             using (ct.Register(p.Kill))
             {
                 Task finished = p.Exit;

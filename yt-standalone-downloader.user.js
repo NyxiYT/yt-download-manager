@@ -145,7 +145,7 @@
       pin: 'Keep open', unpin: 'Close when clicking outside',
       quality: 'Quality', format: 'Format', language: 'Language', fileFormat: 'File format',
       trim: 'Trim', start: 'Start', end: 'End', clipStart: 'Clip start', clipEnd: 'Clip end',
-      fullLength: 'Full length', clip: 'Clip', reset: 'Reset', syncPlayer: 'Sync with player', setToNow: 'Use the current video time',
+      fullLength: 'Full length', clip: 'Clip', reset: 'Reset', syncPlayer: 'Sync with player', embedCover: 'Embed cover art', setToNow: 'Use the current video time',
       trimNotOpus: 'Trimming works with MP3, M4A and WAV.',
       added: 'Added', tryAgain: 'Try again', loadingFormats: 'Loading formats\u2026',
       noVideo: 'No downloadable video formats', noAudio: 'No downloadable audio formats', noSubs: 'This video has no subtitles',
@@ -272,7 +272,7 @@
       pin: 'Ge\u00f6ffnet lassen', unpin: 'Beim Klick daneben schlie\u00dfen',
       quality: 'Qualit\u00e4t', format: 'Format', language: 'Sprache', fileFormat: 'Dateiformat',
       trim: 'Zuschneiden', start: 'Anfang', end: 'Ende', clipStart: 'Clip-Anfang', clipEnd: 'Clip-Ende',
-      fullLength: 'Volle L\u00e4nge', clip: 'Clip', reset: 'Zur\u00fccksetzen', syncPlayer: 'Mit Player synchronisieren', setToNow: 'Aktuelle Videozeit \u00fcbernehmen',
+      fullLength: 'Volle L\u00e4nge', clip: 'Clip', reset: 'Zur\u00fccksetzen', syncPlayer: 'Mit Player synchronisieren', embedCover: 'Cover einbetten', setToNow: 'Aktuelle Videozeit \u00fcbernehmen',
       trimNotOpus: 'Zuschneiden funktioniert mit MP3, M4A und WAV.',
       added: 'Hinzugef\u00fcgt', tryAgain: 'Erneut versuchen', loadingFormats: 'Formate werden geladen\u2026',
       noVideo: 'Keine herunterladbaren Videoformate', noAudio: 'Keine herunterladbaren Audioformate', noSubs: 'Dieses Video hat keine Untertitel',
@@ -396,7 +396,7 @@
       pin: 'Mantener abierto', unpin: 'Cerrar al hacer clic fuera',
       quality: 'Calidad', format: 'Formato', language: 'Idioma', fileFormat: 'Formato de archivo',
       trim: 'Recortar', start: 'Inicio', end: 'Fin', clipStart: 'Inicio del clip', clipEnd: 'Fin del clip',
-      fullLength: 'Duraci\u00f3n completa', clip: 'Clip', reset: 'Restablecer', syncPlayer: 'Sincronizar con el reproductor', setToNow: 'Usar el tiempo actual del v\u00eddeo',
+      fullLength: 'Duraci\u00f3n completa', clip: 'Clip', reset: 'Restablecer', syncPlayer: 'Sincronizar con el reproductor', embedCover: 'Incrustar portada', setToNow: 'Usar el tiempo actual del v\u00eddeo',
       trimNotOpus: 'El recorte funciona con MP3, M4A y WAV.',
       added: 'A\u00f1adido', tryAgain: 'Reintentar', loadingFormats: 'Cargando formatos\u2026',
       noVideo: 'No hay formatos de v\u00eddeo descargables', noAudio: 'No hay formatos de audio descargables', noSubs: 'Este v\u00eddeo no tiene subt\u00edtulos',
@@ -520,7 +520,7 @@
       pin: 'Garder ouvert', unpin: "Fermer en cliquant \u00e0 l'ext\u00e9rieur",
       quality: 'Qualit\u00e9', format: 'Format', language: 'Langue', fileFormat: 'Format de fichier',
       trim: 'D\u00e9couper', start: 'D\u00e9but', end: 'Fin', clipStart: "D\u00e9but de l'extrait", clipEnd: "Fin de l'extrait",
-      fullLength: 'Dur\u00e9e compl\u00e8te', clip: 'Extrait', reset: 'R\u00e9initialiser', syncPlayer: 'Synchroniser avec le lecteur', setToNow: 'Utiliser le temps actuel de la vid\u00e9o',
+      fullLength: 'Dur\u00e9e compl\u00e8te', clip: 'Extrait', reset: 'R\u00e9initialiser', syncPlayer: 'Synchroniser avec le lecteur', embedCover: 'Int\u00e9grer la pochette', setToNow: 'Utiliser le temps actuel de la vid\u00e9o',
       trimNotOpus: 'Le d\u00e9coupage fonctionne avec MP3, M4A et WAV.',
       added: 'Ajout\u00e9', tryAgain: 'R\u00e9essayer', loadingFormats: 'Chargement des formats\u2026',
       noVideo: 'Aucun format vid\u00e9o t\u00e9l\u00e9chargeable', noAudio: 'Aucun format audio t\u00e9l\u00e9chargeable', noSubs: "Cette vid\u00e9o n'a pas de sous-titres",
@@ -644,7 +644,7 @@
       pin: 'Tieni aperto', unpin: 'Chiudi facendo clic fuori',
       quality: 'Qualit\u00e0', format: 'Formato', language: 'Lingua', fileFormat: 'Formato file',
       trim: 'Taglia', start: 'Inizio', end: 'Fine', clipStart: 'Inizio clip', clipEnd: 'Fine clip',
-      fullLength: 'Durata intera', clip: 'Clip', reset: 'Ripristina', syncPlayer: 'Sincronizza con il player', setToNow: 'Usa il tempo attuale del video',
+      fullLength: 'Durata intera', clip: 'Clip', reset: 'Ripristina', syncPlayer: 'Sincronizza con il player', embedCover: 'Incorpora la copertina', setToNow: 'Usa il tempo attuale del video',
       trimNotOpus: 'Il taglio funziona con MP3, M4A e WAV.',
       added: 'Aggiunto', tryAgain: 'Riprova', loadingFormats: 'Caricamento formati\u2026',
       noVideo: 'Nessun formato video scaricabile', noAudio: 'Nessun formato audio scaricabile', noSubs: 'Questo video non ha sottotitoli',
@@ -768,7 +768,7 @@
       pin: 'Manter aberto', unpin: 'Fechar ao clicar fora',
       quality: 'Qualidade', format: 'Formato', language: 'Idioma', fileFormat: 'Formato do arquivo',
       trim: 'Cortar', start: 'In\u00edcio', end: 'Fim', clipStart: 'In\u00edcio do clipe', clipEnd: 'Fim do clipe',
-      fullLength: 'Dura\u00e7\u00e3o completa', clip: 'Clipe', reset: 'Redefinir', syncPlayer: 'Sincronizar com o player', setToNow: 'Usar o tempo atual do v\u00eddeo',
+      fullLength: 'Dura\u00e7\u00e3o completa', clip: 'Clipe', reset: 'Redefinir', syncPlayer: 'Sincronizar com o player', embedCover: 'Incorporar capa', setToNow: 'Usar o tempo atual do v\u00eddeo',
       trimNotOpus: 'O corte funciona com MP3, M4A e WAV.',
       added: 'Adicionado', tryAgain: 'Tentar novamente', loadingFormats: 'Carregando formatos\u2026',
       noVideo: 'Nenhum formato de v\u00eddeo dispon\u00edvel para download', noAudio: 'Nenhum formato de \u00e1udio dispon\u00edvel para download', noSubs: 'Este v\u00eddeo n\u00e3o tem legendas',
@@ -892,7 +892,7 @@
       pin: 'Nie zamykaj', unpin: 'Zamykaj po klikni\u0119ciu obok',
       quality: 'Jako\u015b\u0107', format: 'Format', language: 'J\u0119zyk', fileFormat: 'Format pliku',
       trim: 'Przytnij', start: 'Pocz\u0105tek', end: 'Koniec', clipStart: 'Pocz\u0105tek klipu', clipEnd: 'Koniec klipu',
-      fullLength: 'Ca\u0142a d\u0142ugo\u015b\u0107', clip: 'Klip', reset: 'Resetuj', syncPlayer: 'Synchronizuj z odtwarzaczem', setToNow: 'U\u017cyj bie\u017c\u0105cego czasu filmu',
+      fullLength: 'Ca\u0142a d\u0142ugo\u015b\u0107', clip: 'Klip', reset: 'Resetuj', syncPlayer: 'Synchronizuj z odtwarzaczem', embedCover: 'Osad\u017a ok\u0142adk\u0119', setToNow: 'U\u017cyj bie\u017c\u0105cego czasu filmu',
       trimNotOpus: 'Przycinanie dzia\u0142a z MP3, M4A i WAV.',
       added: 'Dodano', tryAgain: 'Spr\u00f3buj ponownie', loadingFormats: 'Wczytywanie format\u00f3w\u2026',
       noVideo: 'Brak format\u00f3w wideo do pobrania', noAudio: 'Brak format\u00f3w d\u017awi\u0119ku do pobrania', noSubs: 'Ten film nie ma napis\u00f3w',
@@ -1016,7 +1016,7 @@
       pin: '\u041d\u0435 \u0437\u0430\u043a\u0440\u044b\u0432\u0430\u0442\u044c', unpin: '\u0417\u0430\u043a\u0440\u044b\u0432\u0430\u0442\u044c \u043f\u0440\u0438 \u043a\u043b\u0438\u043a\u0435 \u0441\u043d\u0430\u0440\u0443\u0436\u0438',
       quality: '\u041a\u0430\u0447\u0435\u0441\u0442\u0432\u043e', format: '\u0424\u043e\u0440\u043c\u0430\u0442', language: '\u042f\u0437\u044b\u043a', fileFormat: '\u0424\u043e\u0440\u043c\u0430\u0442 \u0444\u0430\u0439\u043b\u0430',
       trim: '\u041e\u0431\u0440\u0435\u0437\u043a\u0430', start: '\u041d\u0430\u0447\u0430\u043b\u043e', end: '\u041a\u043e\u043d\u0435\u0446', clipStart: '\u041d\u0430\u0447\u0430\u043b\u043e \u0444\u0440\u0430\u0433\u043c\u0435\u043d\u0442\u0430', clipEnd: '\u041a\u043e\u043d\u0435\u0446 \u0444\u0440\u0430\u0433\u043c\u0435\u043d\u0442\u0430',
-      fullLength: '\u041f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e', clip: '\u0424\u0440\u0430\u0433\u043c\u0435\u043d\u0442', reset: '\u0421\u0431\u0440\u043e\u0441\u0438\u0442\u044c', syncPlayer: '\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0441 \u043f\u043b\u0435\u0435\u0440\u043e\u043c', setToNow: '\u0412\u0437\u044f\u0442\u044c \u0442\u0435\u043a\u0443\u0449\u0435\u0435 \u0432\u0440\u0435\u043c\u044f \u0432\u0438\u0434\u0435\u043e',
+      fullLength: '\u041f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e', clip: '\u0424\u0440\u0430\u0433\u043c\u0435\u043d\u0442', reset: '\u0421\u0431\u0440\u043e\u0441\u0438\u0442\u044c', syncPlayer: '\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0441 \u043f\u043b\u0435\u0435\u0440\u043e\u043c', embedCover: '\u0412\u0441\u0442\u0440\u043e\u0438\u0442\u044c \u043e\u0431\u043b\u043e\u0436\u043a\u0443', setToNow: '\u0412\u0437\u044f\u0442\u044c \u0442\u0435\u043a\u0443\u0449\u0435\u0435 \u0432\u0440\u0435\u043c\u044f \u0432\u0438\u0434\u0435\u043e',
       trimNotOpus: '\u041e\u0431\u0440\u0435\u0437\u043a\u0430 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430 \u0434\u043b\u044f MP3, M4A \u0438 WAV.',
       added: '\u0414\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u043e', tryAgain: '\u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u044c', loadingFormats: '\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0430 \u0444\u043e\u0440\u043c\u0430\u0442\u043e\u0432\u2026',
       noVideo: '\u041d\u0435\u0442 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0445 \u0432\u0438\u0434\u0435\u043e\u0444\u043e\u0440\u043c\u0430\u0442\u043e\u0432', noAudio: '\u041d\u0435\u0442 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0445 \u0430\u0443\u0434\u0438\u043e\u0444\u043e\u0440\u043c\u0430\u0442\u043e\u0432', noSubs: '\u0423 \u044d\u0442\u043e\u0433\u043e \u0432\u0438\u0434\u0435\u043e \u043d\u0435\u0442 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u043e\u0432',
@@ -1140,7 +1140,7 @@
       pin: '\u958b\u3044\u305f\u307e\u307e\u306b\u3059\u308b', unpin: '\u5916\u5074\u3092\u30af\u30ea\u30c3\u30af\u3057\u305f\u3089\u9589\u3058\u308b',
       quality: '\u753b\u8cea', format: '\u5f62\u5f0f', language: '\u8a00\u8a9e', fileFormat: '\u30d5\u30a1\u30a4\u30eb\u5f62\u5f0f',
       trim: '\u30c8\u30ea\u30df\u30f3\u30b0', start: '\u958b\u59cb', end: '\u7d42\u4e86', clipStart: '\u30af\u30ea\u30c3\u30d7\u306e\u958b\u59cb', clipEnd: '\u30af\u30ea\u30c3\u30d7\u306e\u7d42\u4e86',
-      fullLength: '\u5168\u4f53', clip: '\u30af\u30ea\u30c3\u30d7', reset: '\u30ea\u30bb\u30c3\u30c8', syncPlayer: '\u30d7\u30ec\u30fc\u30e4\u30fc\u3068\u540c\u671f', setToNow: '\u73fe\u5728\u306e\u518d\u751f\u4f4d\u7f6e\u3092\u4f7f\u7528',
+      fullLength: '\u5168\u4f53', clip: '\u30af\u30ea\u30c3\u30d7', reset: '\u30ea\u30bb\u30c3\u30c8', syncPlayer: '\u30d7\u30ec\u30fc\u30e4\u30fc\u3068\u540c\u671f', embedCover: '\u30ab\u30d0\u30fc\u753b\u50cf\u3092\u57cb\u3081\u8fbc\u3080', setToNow: '\u73fe\u5728\u306e\u518d\u751f\u4f4d\u7f6e\u3092\u4f7f\u7528',
       trimNotOpus: '\u30c8\u30ea\u30df\u30f3\u30b0\u306f MP3\u3001M4A\u3001WAV \u3067\u4f7f\u3048\u307e\u3059\u3002',
       added: '\u8ffd\u52a0\u3057\u307e\u3057\u305f', tryAgain: '\u518d\u8a66\u884c', loadingFormats: '\u5f62\u5f0f\u3092\u8aad\u307f\u8fbc\u307f\u4e2d\u2026',
       noVideo: '\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u3067\u304d\u308b\u52d5\u753b\u5f62\u5f0f\u304c\u3042\u308a\u307e\u305b\u3093', noAudio: '\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u3067\u304d\u308b\u97f3\u58f0\u5f62\u5f0f\u304c\u3042\u308a\u307e\u305b\u3093', noSubs: '\u3053\u306e\u52d5\u753b\u306b\u306f\u5b57\u5e55\u304c\u3042\u308a\u307e\u305b\u3093',
@@ -1264,7 +1264,7 @@
       pin: '\u4fdd\u6301\u6253\u5f00', unpin: '\u70b9\u51fb\u5916\u90e8\u65f6\u5173\u95ed',
       quality: '\u753b\u8d28', format: '\u683c\u5f0f', language: '\u8bed\u8a00', fileFormat: '\u6587\u4ef6\u683c\u5f0f',
       trim: '\u526a\u8f91', start: '\u5f00\u59cb', end: '\u7ed3\u675f', clipStart: '\u7247\u6bb5\u5f00\u59cb', clipEnd: '\u7247\u6bb5\u7ed3\u675f',
-      fullLength: '\u5b8c\u6574\u65f6\u957f', clip: '\u7247\u6bb5', reset: '\u91cd\u7f6e', syncPlayer: '\u4e0e\u64ad\u653e\u5668\u540c\u6b65', setToNow: '\u4f7f\u7528\u5f53\u524d\u64ad\u653e\u65f6\u95f4',
+      fullLength: '\u5b8c\u6574\u65f6\u957f', clip: '\u7247\u6bb5', reset: '\u91cd\u7f6e', syncPlayer: '\u4e0e\u64ad\u653e\u5668\u540c\u6b65', embedCover: '\u5d4c\u5165\u5c01\u9762', setToNow: '\u4f7f\u7528\u5f53\u524d\u64ad\u653e\u65f6\u95f4',
       trimNotOpus: '\u526a\u8f91\u9002\u7528\u4e8e MP3\u3001M4A \u548c WAV\u3002',
       added: '\u5df2\u6dfb\u52a0', tryAgain: '\u91cd\u8bd5', loadingFormats: '\u6b63\u5728\u52a0\u8f7d\u683c\u5f0f\u2026',
       noVideo: '\u6ca1\u6709\u53ef\u4e0b\u8f7d\u7684\u89c6\u9891\u683c\u5f0f', noAudio: '\u6ca1\u6709\u53ef\u4e0b\u8f7d\u7684\u97f3\u9891\u683c\u5f0f', noSubs: '\u6b64\u89c6\u9891\u6ca1\u6709\u5b57\u5e55',
@@ -1380,7 +1380,7 @@
 
   const settings = {
     autoOpenPanel: false, barHidden: false, syncTrim: true, lang: 'auto', pipFit: false,
-    videoKey: '', audioKey: 'mp3-320', thumbKey: 'maxresdefault', tallThumbKey: 'oardefault', subFmt: 'srt', subsKey: '',
+    videoKey: '', audioKey: 'mp3-320', audioCover: true, thumbKey: 'maxresdefault', tallThumbKey: 'oardefault', subFmt: 'srt', subsKey: '',
     ...GM_getValue('settings', {}),
   };
   const saveSettings = () => GM_setValue('settings', settings);
@@ -2351,9 +2351,10 @@
   // edit list so playback starts and stops exactly on the cut points (players honor edit lists
   // reliably only in non-fragmented files). edit: false leaves the edit list out (used before
   // decoding audio); lead[i] then says how many seconds of track i precede the clip start.
-  function remux(streams, durationSec, { trim = null, edit = true } = {}) {
+  // meta: a clip's tags (coverMeta), in its moov.
+  function remux(streams, durationSec, { trim = null, edit = true, meta = null } = {}) {
     const tracks = streams.map((s, i) => trackInfo(s.init, s.frag, i + 1));
-    return trim ? remuxFlat(tracks, trim, edit) : remuxFragmented(tracks, durationSec);
+    return trim ? remuxFlat(tracks, trim, edit, meta) : remuxFragmented(tracks, durationSec);
   }
 
   const setDur = (box, off0, off1, v) => {
@@ -2426,7 +2427,7 @@
     return { parts, lead: tracks.map(() => 0) };
   }
 
-  function remuxFlat(tracks, { start, end }, edit) {
+  function remuxFlat(tracks, { start, end }, edit, meta) {
     const mvhd = tracks[0].mvhd;
     const movieTs = rd32(mvhd, 8 + 4 + (mvhd[8] ? 16 : 8));
     const segDur = Math.round((end - start) * movieTs);
@@ -2516,7 +2517,7 @@
     const mv = mvhd.slice();
     setDur(mv, 24, 32, edit ? segDur : Math.max(...tracks.map((t) => t.mediaDur / t.timescale * movieTs)));
     u32(mv, mv.length - 4, tracks.length + 1);
-    const moovAt = (base) => mkBox('moov', mv, ...trakBuilders.map((b) => b(base)));
+    const moovAt = (base) => mkBox('moov', mv, ...trakBuilders.map((b) => b(base)), ...(meta ? [mkBox('udta', meta)] : []));
 
     const audioOnly = tracks.every((t) => t.isAudio);
     const enc = new TextEncoder();
@@ -2615,14 +2616,49 @@
     return new Blob(parts, { type: 'audio/mpeg' });
   }
 
+  // The video's thumbnail as YouTube has it, the biggest there is, as it is (not cropped or encoded again).
+  // A Short's (and any video's that isn't 16:9) comes in its own shape first: oardefault. Other videos have
+  // none, and their maxresdefault is already 16:9.
   async function fetchCover(vid) {
-    for (const key of ['maxresdefault', 'sddefault', 'hqdefault']) {
+    for (const key of ['oardefault', 'maxresdefault', 'sddefault', 'hqdefault']) {
       try {
         const r = await gm({ method: 'GET', url: `https://i.ytimg.com/vi/${vid}/${key}.jpg`, responseType: 'arraybuffer' });
-        return new Uint8Array(r.response);
+        if (r.response?.byteLength > 2000) return new Uint8Array(r.response); // smaller: YouTube's stand-in picture
       } catch { /* next size */ }
     }
     return null;
+  }
+
+  // Cover art for M4A as music players and Windows read it: moov > udta > meta > ilst > covr, a JPEG as is.
+  const covrBox = (jpeg) => mkBox('covr', mkBox('data', table([13, 0]), jpeg)); // 13: JPEG
+  function coverMeta(jpeg) {
+    const hdlr = fullBox('hdlr', 0, 0, new Uint8Array(4), new TextEncoder().encode('mdirappl'), new Uint8Array(9));
+    return fullBox('meta', 0, 0, hdlr, mkBox('ilst', covrBox(jpeg)));
+  }
+  // A whole M4A stream from YouTube with the cover added to its moov: into the tags it has (YouTube's carry
+  // some in moov > udta > meta > ilst), or with the boxes it lacks. Its fragments find their data from their own
+  // moof and its sidx counts from itself, so nothing after the moov moves.
+  function withCover(u8, jpeg) {
+    const moov = boxes(u8).find((b) => b.type === 'moov');
+    if (!moov) return [u8];
+    const udta = child(u8, moov, 'udta');
+    const meta = udta && child(u8, udta, 'meta');
+    const ilst = meta && boxes(u8, meta.body + 4, meta.end).find((b) => b.type === 'ilst'); // meta is a full box
+    if (ilst && child(u8, ilst, 'covr')) return [u8]; // a cover of its own
+    const chain = [moov, udta, meta, ilst].filter(Boolean);
+    if (chain.some((b) => b.body !== b.start + 8)) return [u8]; // 64-bit sizes: left as they are
+    const add = ilst ? covrBox(jpeg) : meta ? mkBox('ilst', covrBox(jpeg)) : udta ? coverMeta(jpeg) : mkBox('udta', coverMeta(jpeg));
+    const at = chain[chain.length - 1].end;
+    const out = [];
+    let p = 0;
+    for (const b of chain) { // every box around the new one grows by it
+      const head = u8.slice(b.start, b.body);
+      u32(head, 0, b.end - b.start + add.length);
+      out.push(u8.subarray(p, b.start), head);
+      p = b.body;
+    }
+    out.push(u8.subarray(p, at), add, u8.subarray(at));
+    return out;
   }
 
   // ---------- subtitles (json3 -> SRT) ----------
@@ -3447,7 +3483,7 @@ onmessage = async ({ data: m }) => {
   };
   const jobStatus = (j) => (j.paused ? 'paused' : j.status);
   const running = () => [...jobs.values()].filter((j) => j.started);
-  const jobKey = (vid, key, o = {}) => [vid, key, o.trim ? `${o.trim.start}-${o.trim.end}` : '', o.subFormat || ''].join('|');
+  const jobKey = (vid, key, o = {}) => [vid, key, o.trim ? `${o.trim.start}-${o.trim.end}` : '', o.subFormat || '', ...(o.cover === false ? ['plain'] : [])].join('|');
 
   function runJob(meta, work, folderPerm) {
     const job = { id: uid(), at: Date.now(), status: 'queued', pct: 0, detail: '', ctl: makeCtl(), work, folderPerm, ...meta };
@@ -3587,7 +3623,8 @@ onmessage = async ({ data: m }) => {
 
   // Pipeline: plan (what to fetch; nothing if the stream is cached) -> download (resumable ranges) ->
   // process locally (FFmpeg or the built-in muxer) -> save. Audio-only and video downloads share it.
-  function optionWork(opt0, info0, { trim = null, subFormat = 'srt' } = {}) {
+  // cover: the video's thumbnail goes into the file as its cover art (MP3, M4A).
+  function optionWork(opt0, info0, { trim = null, subFormat = 'srt', cover = false } = {}) {
     let opt = opt0;
     let info = info0;
     return async (job) => {
@@ -3695,13 +3732,14 @@ onmessage = async ({ data: m }) => {
           lead = r.lead[0];
         }
         const name = `${base}${clipTag}.${opt.kind}`;
+        let art; // the cover, fetched once (only when it goes in)
+        const getArt = async () => (art !== undefined ? art : (art = cover && opt.kind === 'mp3' ? await fetchCover(info.vid) : null));
         if (await engineReady(job)) {
           try {
             setJob(job, { status: 'processing', detail: 'converting', pct: 0, indet: false }, true);
-            const cover = opt.kind === 'mp3' ? await fetchCover(info.vid) : null;
             const blob = await ffAudio(src, 'in.m4a', {
               format: opt.kind, kbps: opt.kbps, start: trim ? lead : null, dur: trim ? trim.end - trim.start : null,
-              title: info.title, artist: info.author, cover,
+              title: info.title, artist: info.author, cover: await getArt(),
             }, progress('converting'), ctl);
             return { blob, name };
           } catch (e) {
@@ -3719,8 +3757,7 @@ onmessage = async ({ data: m }) => {
         for (let c = 0; c < Math.min(2, buf.numberOfChannels); c++) chans.push(buf.getChannelData(c).subarray(from, from + len));
         if (opt.kind === 'wav') return { blob: toWav(chans, buf.sampleRate), name };
         setJob(job, { pct: 0, detail: 'encodingMp3', indet: false });
-        const cover = await fetchCover(info.vid);
-        const blob = await encodeMp3(chans, buf.sampleRate, opt.kbps, { title: info.title, artist: info.author, cover },
+        const blob = await encodeMp3(chans, buf.sampleRate, opt.kbps, { title: info.title, artist: info.author, cover: await getArt() },
           (pp) => setJob(job, { pct: pp * 100 }), ctl);
         return { blob, name };
       }
@@ -3732,18 +3769,23 @@ onmessage = async ({ data: m }) => {
         const blob = await ffAudio(parts[0].frag, 'in.webm', { format: 'webm', start: trim.start, dur: trim.end - trim.start }, progress('cutting'), ctl);
         return { blob, name: `${base}${clipTag}.webm` };
       }
+      const art = cover && opt.ext === 'm4a' ? await fetchCover(info.vid) : null;
       if (trim && opt.ext === 'm4a') {
         setJob(job, { status: 'processing', pct: 100, detail: 'cutting', indet: true }, true);
-        return { blob: new Blob(remux(parts, info.duration, { trim }).parts, { type: 'audio/mp4' }), name: `${base}${clipTag}.m4a` };
+        return { blob: new Blob(remux(parts, info.duration, { trim, meta: art && coverMeta(art) }).parts, { type: 'audio/mp4' }), name: `${base}${clipTag}.m4a` };
       }
-      return { blob: new Blob([parts[0].frag], { type: opt.ext === 'm4a' ? 'audio/mp4' : 'audio/webm' }), name: `${base}.${opt.ext}` };
+      const body = art ? withCover(parts[0].frag, art) : [parts[0].frag];
+      return { blob: new Blob(body, { type: opt.ext === 'm4a' ? 'audio/mp4' : 'audio/webm' }), name: `${base}.${opt.ext}` };
     };
   }
 
   // With the Download Manager connected, it does the download; otherwise the browser does.
-  function startOption(opt, info, opts = {}, folderPerm) {
+  function startOption(opt, info, opts0 = {}, folderPerm) {
     if (hostGone()) { noteExtReloaded(); return null; }
     if ((info.viaApp || opt.appOnly) && !dmOn()) { noteNoApp(); return null; }
+    // Cover art is decided here, for either way: a retry of a download from before the switch keeps what it
+    // had (MP3 with, M4A without).
+    const opts = { ...opts0, cover: coverFits(opt) ? opts0.cover ?? opt.kind === 'mp3' : undefined };
     const dmOpts = { ...opts, trim: opt.trimmable && opts.trim ? opts.trim : null };
     if (dmOn()) return dmStartOption(opt, info, dmOpts);
     const perm = folderPerm ?? requestFolderAccess(); // needs the click, so before anything that waits
@@ -4202,7 +4244,7 @@ onmessage = async ({ data: m }) => {
       opts: {
         height: opt.height, kbps: opt.kbps, ext: opt.ext, thumb: opt.thumb, lang: opt.lang, auto: opt.auto,
         subFormat: opt.kind === 'subs' ? o.subFormat || 'srt' : undefined, trim: o.trim || undefined,
-        auth: info.auth || undefined,
+        cover: o.cover, auth: info.auth || undefined,
       },
     };
     const send = async (force) => {
@@ -4748,6 +4790,9 @@ onmessage = async ({ data: m }) => {
   }
 
   const audioLabel = (o) => (o.kind === 'wav' ? `WAV \u00b7 ${t('hintLossless')}` : `${o.format === 'OPUS' ? 'Opus' : o.format} \u00b7 ${fmtKbps(o.kbps)}`);
+  // The formats that take the video's thumbnail as cover art: MP3 and M4A. Opus is saved as WebM and WAV has
+  // no place for a picture.
+  const coverFits = (o) => o.kind === 'mp3' || (o.kind === 'audio' && o.ext === 'm4a');
   const qualityText = (q) => {
     const m = /^(\d+)kbps$/.exec(q || '');
     return m ? fmtKbps(+m[1]) : q || '';
@@ -4784,12 +4829,28 @@ onmessage = async ({ data: m }) => {
     const updateSum = () => sum.replaceChildren(`${opt.format === 'OPUS' ? 'Opus' : opt.format} \u00b7 ${estimate(opt, info)}`);
     const trim = trimSection(info, canTrim(opt), updateSum);
     updateSum();
+    const cover = settings.audioCover !== false;
+    let coverRow = null;
+    if (coverFits(opt)) {
+      const box = h('input', { type: 'checkbox', class: 'ysd-cover-box', 'aria-label': t('embedCover') });
+      box.checked = cover;
+      // The formats' hints say "with cover art" only while it goes in; the switch keeps the focus.
+      box.addEventListener('change', () => {
+        settings.audioCover = box.checked;
+        saveSettings();
+        renderPopover();
+        pop.el?.querySelector('.ysd-cover-box')?.focus();
+      });
+      coverRow = h('label', { class: 'ysd-switch-row' }, h('span', { class: 'ysd-switch' }, box, h('i')), h('span', {}, t('embedCover')));
+    }
     return [head, popBody(
-      selectField(t('format'), info.audio.map((o) => ({ value: o.key, label: audioLabel(o), hint: o.kind === 'wav' ? '' : t(o.hintKey),
+      selectField(t('format'), info.audio.map((o) => ({ value: o.key, label: audioLabel(o),
+        hint: o.kind === 'wav' || (o.hintKey === 'hintCover' && !cover) ? '' : t(o.hintKey),
         right: `${o.approx ? '~' : ''}${fmtSize(o.size)}` })), opt.key,
       (k) => { settings.audioKey = k; saveSettings(); renderPopover(); }),
+      coverRow,
       trim,
-      popFoot(sum, () => startOption(opt, info, { trim: canTrim(opt) ? clipTrim(info) : null })))];
+      popFoot(sum, () => startOption(opt, info, { trim: canTrim(opt) ? clipTrim(info) : null, cover: coverFits(opt) ? cover : undefined })))];
   }
 
   // Which thumbnail sizes exist (maxres/sd are missing on many videos). YouTube serves a

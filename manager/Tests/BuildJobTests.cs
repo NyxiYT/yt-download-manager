@@ -198,6 +198,41 @@ namespace YTDM.Tests
         public void Mp3BitRateIsClamped(int asked, int got) =>
             Assert.AreEqual(got, Build("{\"vid\":\"aqz-KE-bpKQ\",\"kind\":\"mp3\",\"key\":\"mp3\",\"opts\":{\"kbps\":" + asked + "}}").Opts["kbps"]);
 
+        static string Audio(string kind, string opts) => "{\"vid\":\"aqz-KE-bpKQ\",\"kind\":\"" + kind + "\",\"key\":\"a\",\"opts\":{" + opts + "}}";
+
+        [DataTestMethod]
+        [DataRow("mp3", "", true)] // a browser from before the switch: MP3 always had a cover
+        [DataRow("audio", "\"ext\":\"m4a\"", false)] // and M4A none
+        [DataRow("mp3", "\"cover\":null", true)]
+        [DataRow("mp3", "\"cover\":false", false)]
+        [DataRow("mp3", "\"cover\":true", true)]
+        [DataRow("audio", "\"ext\":\"m4a\",\"cover\":true", true)]
+        [DataRow("audio", "\"ext\":\"m4a\",\"cover\":false", false)]
+        public void CoverArtFollowsTheSwitch(string kind, string opts, bool cover) =>
+            Assert.AreEqual(cover, Build(Audio(kind, opts)).Opts["cover"]);
+
+        [DataTestMethod]
+        [DataRow("audio", "\"ext\":\"webm\",\"cover\":true")] // Opus: no place for a picture
+        [DataRow("wav", "\"cover\":true")]
+        [DataRow("video", "\"height\":1080,\"cover\":true")]
+        [DataRow("thumb", "\"thumb\":\"hqdefault\",\"cover\":true")]
+        public void OnlyMp3AndM4aTakeACover(string kind, string opts) =>
+            Assert.IsFalse(Build(Audio(kind, opts)).Opts.ContainsKey("cover"));
+
+        [DataTestMethod]
+        [DataRow("\"cover\":\"yes\"")]
+        [DataRow("\"cover\":1")]
+        [DataRow("\"cover\":{}")]
+        public void RefusesBadCoverValues(string opts) => Refused(Audio("mp3", opts));
+
+        [TestMethod]
+        public void AFileWithoutItsCoverIsAnotherDownload()
+        {
+            Assert.AreEqual("aqz-KE-bpKQ|a||", Build(Audio("mp3", "\"cover\":true")).Dedupe);
+            Assert.AreEqual("aqz-KE-bpKQ|a|||plain", Build(Audio("mp3", "\"cover\":false")).Dedupe);
+            Assert.AreEqual("aqz-KE-bpKQ|a|||plain", Build(Audio("audio", "\"ext\":\"m4a\"")).Dedupe);
+        }
+
         [TestMethod]
         public void LongTextsAreCut()
         {

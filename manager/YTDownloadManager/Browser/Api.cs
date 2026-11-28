@@ -520,6 +520,10 @@ namespace YTDM
                     break;
                 case "mp3":
                     opts["kbps"] = Math.Max(64, Math.Min(320, src.Int("kbps", 320)));
+                    opts["cover"] = CoverOpt(src, true);
+                    break;
+                case "m4a":
+                    opts["cover"] = CoverOpt(src, false);
                     break;
                 case "thumb":
                     var t = src.Str("thumb") ?? "maxresdefault";
@@ -545,13 +549,25 @@ namespace YTDM
                 opts["trim"] = new Dictionary<string, object> { ["start"] = Math.Round(s, 3), ["end"] = Math.Round(e, 3) };
                 trimKey = s.Inv() + "-" + e.Inv();
             }
+            var dedupe = string.Join("|", vid, key, trimKey, opts.Str("subFormat") ?? "");
+            if (opts.ContainsKey("cover") && !opts.Bool("cover")) dedupe += "|plain"; // another file than the one with a cover
             return new Job
             {
                 Id = Rand.Id(), Vid = vid, Kind = kind, Key = key, Opts = opts, At = Time.Now,
                 Title = Clip(b.Str("title"), 400), Author = Clip(b.Str("author"), 200),
                 Format = Clip(b.Str("format"), 16), Quality = Clip(b.Str("quality"), 32),
-                Dedupe = string.Join("|", vid, key, trimKey, opts.Str("subFormat") ?? ""),
+                Dedupe = dedupe,
             };
+        }
+
+        // Whether the video's thumbnail goes into the file as its cover art. A browser from before the switch
+        // sends nothing and gets what it always got: MP3 with a cover, M4A without.
+        static bool CoverOpt(Dictionary<string, object> src, bool missing)
+        {
+            var v = src.Get("cover");
+            if (v == null) return missing;
+            if (v is bool b) return b;
+            throw new ApiError(400, "errGeneric");
         }
 
         // Files the browser made itself (screenshots) are saved to the same folder through the queue.

@@ -218,7 +218,7 @@
 
   const settings = {
     autoOpenPanel: false, barHidden: false, syncTrim: true, lang: 'auto', pipFit: false,
-    videoKey: '', audioKey: 'mp3-320', thumbKey: 'maxresdefault', tallThumbKey: 'oardefault', subFmt: 'srt', subsKey: '',
+    videoKey: '', audioKey: 'mp3-320', audioCover: true, thumbKey: 'maxresdefault', tallThumbKey: 'oardefault', subFmt: 'srt', subsKey: '',
     ...getValue('settings', {}),
   };
   const saveSettings = () => setValue('settings', settings);
@@ -1181,9 +1181,10 @@
   // edit list so playback starts and stops exactly on the cut points (players honor edit lists
   // reliably only in non-fragmented files). edit: false leaves the edit list out (used before
   // decoding audio); lead[i] then says how many seconds of track i precede the clip start.
-  function remux(streams, durationSec, { trim = null, edit = true } = {}) {
+  // meta: a clip's tags (coverMeta), in its moov.
+  function remux(streams, durationSec, { trim = null, edit = true, meta = null } = {}) {
     const tracks = streams.map((s, i) => trackInfo(s.init, s.frag, i + 1));
-    return trim ? remuxFlat(tracks, trim, edit) : remuxFragmented(tracks, durationSec);
+    return trim ? remuxFlat(tracks, trim, edit, meta) : remuxFragmented(tracks, durationSec);
   }
 
   const setDur = (box, off0, off1, v) => {
@@ -1256,7 +1257,7 @@
     return { parts, lead: tracks.map(() => 0) };
   }
 
-  function remuxFlat(tracks, { start, end }, edit) {
+  function remuxFlat(tracks, { start, end }, edit, meta) {
     const mvhd = tracks[0].mvhd;
     const movieTs = rd32(mvhd, 8 + 4 + (mvhd[8] ? 16 : 8));
     const segDur = Math.round((end - start) * movieTs);
@@ -1346,7 +1347,7 @@
     const mv = mvhd.slice();
     setDur(mv, 24, 32, edit ? segDur : Math.max(...tracks.map((t) => t.mediaDur / t.timescale * movieTs)));
     u32(mv, mv.length - 4, tracks.length + 1);
-    const moovAt = (base) => mkBox('moov', mv, ...trakBuilders.map((b) => b(base)));
+    const moovAt = (base) => mkBox('moov', mv, ...trakBuilders.map((b) => b(base)), ...(meta ? [mkBox('udta', meta)] : []));
 
     const audioOnly = tracks.every((t) => t.isAudio);
     const enc = new TextEncoder();
@@ -1445,14 +1446,49 @@
     return new Blob(parts, { type: 'audio/mpeg' });
   }
 
+  // The video's thumbnail as YouTube has it, the biggest there is, as it is (not cropped or encoded again).
+  // A Short's (and any video's that isn't 16:9) comes in its own shape first: oardefault. Other videos have
+  // none, and their maxresdefault is already 16:9.
   async function fetchCover(vid) {
-    for (const key of ['maxresdefault', 'sddefault', 'hqdefault']) {
+    for (const key of ['oardefault', 'maxresdefault', 'sddefault', 'hqdefault']) {
       try {
         const r = await gm({ method: 'GET', url: `https://i.ytimg.com/vi/${vid}/${key}.jpg`, responseType: 'arraybuffer' });
-        return new Uint8Array(r.response);
+        if (r.response?.byteLength > 2000) return new Uint8Array(r.response); // smaller: YouTube's stand-in picture
       } catch { /* next size */ }
     }
     return null;
+  }
+
+  // Cover art for M4A as music players and Windows read it: moov > udta > meta > ilst > covr, a JPEG as is.
+  const covrBox = (jpeg) => mkBox('covr', mkBox('data', table([13, 0]), jpeg)); // 13: JPEG
+  function coverMeta(jpeg) {
+    const hdlr = fullBox('hdlr', 0, 0, new Uint8Array(4), new TextEncoder().encode('mdirappl'), new Uint8Array(9));
+    return fullBox('meta', 0, 0, hdlr, mkBox('ilst', covrBox(jpeg)));
+  }
+  // A whole M4A stream from YouTube with the cover added to its moov: into the tags it has (YouTube's carry
+  // some in moov > udta > meta > ilst), or with the boxes it lacks. Its fragments find their data from their own
+  // moof and its sidx counts from itself, so nothing after the moov moves.
+  function withCover(u8, jpeg) {
+    const moov = boxes(u8).find((b) => b.type === 'moov');
+    if (!moov) return [u8];
+    const udta = child(u8, moov, 'udta');
+    const meta = udta && child(u8, udta, 'meta');
+    const ilst = meta && boxes(u8, meta.body + 4, meta.end).find((b) => b.type === 'ilst'); // meta is a full box
+    if (ilst && child(u8, ilst, 'covr')) return [u8]; // a cover of its own
+    const chain = [moov, udta, meta, ilst].filter(Boolean);
+    if (chain.some((b) => b.body !== b.start + 8)) return [u8]; // 64-bit sizes: left as they are
+    const add = ilst ? covrBox(jpeg) : meta ? mkBox('ilst', covrBox(jpeg)) : udta ? coverMeta(jpeg) : mkBox('udta', coverMeta(jpeg));
+    const at = chain[chain.length - 1].end;
+    const out = [];
+    let p = 0;
+    for (const b of chain) { // every box around the new one grows by it
+      const head = u8.slice(b.start, b.body);
+      u32(head, 0, b.end - b.start + add.length);
+      out.push(u8.subarray(p, b.start), head);
+      p = b.body;
+    }
+    out.push(u8.subarray(p, at), add, u8.subarray(at));
+    return out;
   }
 
   // ---------- subtitles (json3 -> SRT) ----------
@@ -1902,7 +1938,7 @@ onmessage = async ({ data: m }) => {
   };
   const jobStatus = (j) => (j.paused ? 'paused' : j.status);
   const running = () => [...jobs.values()].filter((j) => j.started);
-  const jobKey = (vid, key, o = {}) => [vid, key, o.trim ? `${o.trim.start}-${o.trim.end}` : '', o.subFormat || ''].join('|');
+  const jobKey = (vid, key, o = {}) => [vid, key, o.trim ? `${o.trim.start}-${o.trim.end}` : '', o.subFormat || '', ...(o.cover === false ? ['plain'] : [])].join('|');
 
   function runJob(meta, work, folderPerm) {
     const job = { id: uid(), at: Date.now(), status: 'queued', pct: 0, detail: '', ctl: makeCtl(), work, folderPerm, ...meta };
@@ -2042,7 +2078,8 @@ onmessage = async ({ data: m }) => {
 
   // Pipeline: plan (what to fetch; nothing if the stream is cached) -> download (resumable ranges) ->
   // process locally (FFmpeg or the built-in muxer) -> save. Audio-only and video downloads share it.
-  function optionWork(opt0, info0, { trim = null, subFormat = 'srt' } = {}) {
+  // cover: the video's thumbnail goes into the file as its cover art (MP3, M4A).
+  function optionWork(opt0, info0, { trim = null, subFormat = 'srt', cover = false } = {}) {
     let opt = opt0;
     let info = info0;
     return async (job) => {
@@ -2150,13 +2187,14 @@ onmessage = async ({ data: m }) => {
           lead = r.lead[0];
         }
         const name = `${base}${clipTag}.${opt.kind}`;
+        let art; // the cover, fetched once (only when it goes in)
+        const getArt = async () => (art !== undefined ? art : (art = cover && opt.kind === 'mp3' ? await fetchCover(info.vid) : null));
         if (await engineReady(job)) {
           try {
             setJob(job, { status: 'processing', detail: 'converting', pct: 0, indet: false }, true);
-            const cover = opt.kind === 'mp3' ? await fetchCover(info.vid) : null;
             const blob = await ffAudio(src, 'in.m4a', {
               format: opt.kind, kbps: opt.kbps, start: trim ? lead : null, dur: trim ? trim.end - trim.start : null,
-              title: info.title, artist: info.author, cover,
+              title: info.title, artist: info.author, cover: await getArt(),
             }, progress('converting'), ctl);
             return { blob, name };
           } catch (e) {
@@ -2174,8 +2212,7 @@ onmessage = async ({ data: m }) => {
         for (let c = 0; c < Math.min(2, buf.numberOfChannels); c++) chans.push(buf.getChannelData(c).subarray(from, from + len));
         if (opt.kind === 'wav') return { blob: toWav(chans, buf.sampleRate), name };
         setJob(job, { pct: 0, detail: 'encodingMp3', indet: false });
-        const cover = await fetchCover(info.vid);
-        const blob = await encodeMp3(chans, buf.sampleRate, opt.kbps, { title: info.title, artist: info.author, cover },
+        const blob = await encodeMp3(chans, buf.sampleRate, opt.kbps, { title: info.title, artist: info.author, cover: await getArt() },
           (pp) => setJob(job, { pct: pp * 100 }), ctl);
         return { blob, name };
       }
@@ -2187,18 +2224,23 @@ onmessage = async ({ data: m }) => {
         const blob = await ffAudio(parts[0].frag, 'in.webm', { format: 'webm', start: trim.start, dur: trim.end - trim.start }, progress('cutting'), ctl);
         return { blob, name: `${base}${clipTag}.webm` };
       }
+      const art = cover && opt.ext === 'm4a' ? await fetchCover(info.vid) : null;
       if (trim && opt.ext === 'm4a') {
         setJob(job, { status: 'processing', pct: 100, detail: 'cutting', indet: true }, true);
-        return { blob: new Blob(remux(parts, info.duration, { trim }).parts, { type: 'audio/mp4' }), name: `${base}${clipTag}.m4a` };
+        return { blob: new Blob(remux(parts, info.duration, { trim, meta: art && coverMeta(art) }).parts, { type: 'audio/mp4' }), name: `${base}${clipTag}.m4a` };
       }
-      return { blob: new Blob([parts[0].frag], { type: opt.ext === 'm4a' ? 'audio/mp4' : 'audio/webm' }), name: `${base}.${opt.ext}` };
+      const body = art ? withCover(parts[0].frag, art) : [parts[0].frag];
+      return { blob: new Blob(body, { type: opt.ext === 'm4a' ? 'audio/mp4' : 'audio/webm' }), name: `${base}.${opt.ext}` };
     };
   }
 
   // With the Download Manager connected, it does the download; otherwise the browser does.
-  function startOption(opt, info, opts = {}, folderPerm) {
+  function startOption(opt, info, opts0 = {}, folderPerm) {
     if (hostGone()) { noteExtReloaded(); return null; }
     if ((info.viaApp || opt.appOnly) && !dmOn()) { noteNoApp(); return null; }
+    // Cover art is decided here, for either way: a retry of a download from before the switch keeps what it
+    // had (MP3 with, M4A without).
+    const opts = { ...opts0, cover: coverFits(opt) ? opts0.cover ?? opt.kind === 'mp3' : undefined };
     const dmOpts = { ...opts, trim: opt.trimmable && opts.trim ? opts.trim : null };
     if (dmOn()) return dmStartOption(opt, info, dmOpts);
     const perm = folderPerm ?? requestFolderAccess(); // needs the click, so before anything that waits
@@ -2639,7 +2681,7 @@ onmessage = async ({ data: m }) => {
       opts: {
         height: opt.height, kbps: opt.kbps, ext: opt.ext, thumb: opt.thumb, lang: opt.lang, auto: opt.auto,
         subFormat: opt.kind === 'subs' ? o.subFormat || 'srt' : undefined, trim: o.trim || undefined,
-        auth: info.auth || undefined,
+        cover: o.cover, auth: info.auth || undefined,
       },
     };
     const send = async (force) => {
@@ -3185,6 +3227,9 @@ onmessage = async ({ data: m }) => {
   }
 
   const audioLabel = (o) => (o.kind === 'wav' ? `WAV \u00b7 ${t('hintLossless')}` : `${o.format === 'OPUS' ? 'Opus' : o.format} \u00b7 ${fmtKbps(o.kbps)}`);
+  // The formats that take the video's thumbnail as cover art: MP3 and M4A. Opus is saved as WebM and WAV has
+  // no place for a picture.
+  const coverFits = (o) => o.kind === 'mp3' || (o.kind === 'audio' && o.ext === 'm4a');
   const qualityText = (q) => {
     const m = /^(\d+)kbps$/.exec(q || '');
     return m ? fmtKbps(+m[1]) : q || '';
@@ -3221,12 +3266,28 @@ onmessage = async ({ data: m }) => {
     const updateSum = () => sum.replaceChildren(`${opt.format === 'OPUS' ? 'Opus' : opt.format} \u00b7 ${estimate(opt, info)}`);
     const trim = trimSection(info, canTrim(opt), updateSum);
     updateSum();
+    const cover = settings.audioCover !== false;
+    let coverRow = null;
+    if (coverFits(opt)) {
+      const box = h('input', { type: 'checkbox', class: 'ysd-cover-box', 'aria-label': t('embedCover') });
+      box.checked = cover;
+      // The formats' hints say "with cover art" only while it goes in; the switch keeps the focus.
+      box.addEventListener('change', () => {
+        settings.audioCover = box.checked;
+        saveSettings();
+        renderPopover();
+        pop.el?.querySelector('.ysd-cover-box')?.focus();
+      });
+      coverRow = h('label', { class: 'ysd-switch-row' }, h('span', { class: 'ysd-switch' }, box, h('i')), h('span', {}, t('embedCover')));
+    }
     return [head, popBody(
-      selectField(t('format'), info.audio.map((o) => ({ value: o.key, label: audioLabel(o), hint: o.kind === 'wav' ? '' : t(o.hintKey),
+      selectField(t('format'), info.audio.map((o) => ({ value: o.key, label: audioLabel(o),
+        hint: o.kind === 'wav' || (o.hintKey === 'hintCover' && !cover) ? '' : t(o.hintKey),
         right: `${o.approx ? '~' : ''}${fmtSize(o.size)}` })), opt.key,
       (k) => { settings.audioKey = k; saveSettings(); renderPopover(); }),
+      coverRow,
       trim,
-      popFoot(sum, () => startOption(opt, info, { trim: canTrim(opt) ? clipTrim(info) : null })))];
+      popFoot(sum, () => startOption(opt, info, { trim: canTrim(opt) ? clipTrim(info) : null, cover: coverFits(opt) ? cover : undefined })))];
   }
 
   // Which thumbnail sizes exist (maxres/sd are missing on many videos). YouTube serves a

@@ -674,6 +674,10 @@ namespace YTDM
             var video = parts.FirstOrDefault(p => p.Role == "video");
             var audio = parts.FirstOrDefault(p => p.Role == "audio");
             var av = parts.FirstOrDefault(p => p.Role == "av");
+            // The cover goes to FFmpeg through its input, without a file of its own.
+            var cover = j.Kind == "mp3" || j.Kind == "m4a" ? await Cover(j, ct) : null;
+            string[] coverIn = { "-f", "jpeg_pipe", "-i", "pipe:0" };
+            string[] coverOut = { "-map", "1:v:0", "-c:v", "copy", "-disposition:v:0", "attached_pic", "-metadata:s:v", "title=Album cover", "-metadata:s:v", "comment=Cover (front)" };
             switch (j.Kind)
             {
                 case "video":
@@ -685,16 +689,13 @@ namespace YTDM
                     a.AddRange(Meta(j));
                     break;
                 case "mp3":
-                {
-                    var cover = await Cover(j, ct);
                     a.AddRange(new[] { "-i", audio.File });
-                    if (cover != null) a.AddRange(new[] { "-i", cover });
+                    if (cover != null) a.AddRange(coverIn);
                     a.AddRange(new[] { "-map", "0:a:0" });
-                    if (cover != null) a.AddRange(new[] { "-map", "1:v:0", "-c:v", "copy", "-disposition:v:0", "attached_pic", "-metadata:s:v", "title=Album cover", "-metadata:s:v", "comment=Cover (front)" });
+                    if (cover != null) a.AddRange(coverOut);
                     a.AddRange(new[] { "-c:a", "libmp3lame", "-b:a", Math.Max(64, Math.Min(320, j.Opts.Int("kbps", 320))) + "k", "-id3v2_version", "3" });
                     a.AddRange(Meta(j));
                     break;
-                }
                 case "wav":
                     a.AddRange(new[] { "-i", audio.File, "-map", "0:a:0", "-c:a", "pcm_s16le" });
                     break;
@@ -703,7 +704,10 @@ namespace YTDM
                     a.AddRange(Meta(j));
                     break;
                 default: // m4a: keep the original AAC stream; anything else is converted
-                    a.AddRange(new[] { "-i", audio.File, "-map", "0:a:0" });
+                    a.AddRange(new[] { "-i", audio.File });
+                    if (cover != null) a.AddRange(coverIn);
+                    a.AddRange(new[] { "-map", "0:a:0" });
+                    if (cover != null) a.AddRange(coverOut);
                     a.AddRange((audio.Codec ?? "").StartsWith("mp4a") ? new[] { "-c:a", "copy" } : new[] { "-c:a", "aac", "-b:a", "192k" });
                     a.AddRange(new[] { "-movflags", "+faststart" });
                     a.AddRange(Meta(j));
@@ -714,7 +718,7 @@ namespace YTDM
             {
                 var m = Regex.Match(line, "^out_time_(?:us|ms)=(\\d+)");
                 if (m.Success && duration > 0) progress(Math.Min(1, long.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture) / 1e6 / duration));
-            }, keepOut: false);
+            }, keepOut: false, input: cover);
             ct.ThrowIfCancellationRequested();
             if (r.code != 0 || !File.Exists(outFile))
             {
@@ -725,19 +729,22 @@ namespace YTDM
             return outFile;
         }
 
-        static async Task<string> Cover(Job j, CancellationToken ct)
+        // Whether the file gets the video's thumbnail as its cover art. A job from before the switch (still in the
+        // list after an update) gets what it always got: MP3 with a cover, M4A without.
+        public static bool WantsCover(Job j) => j.Opts.ContainsKey("cover") ? j.Opts.Bool("cover") : j.Kind == "mp3";
+
+        // The video's thumbnail as YouTube has it, the biggest there is, as it is (not cropped or encoded again).
+        // A Short's (and any video's that isn't 16:9) comes in its own shape first: oardefault. Other videos have
+        // none, and their maxresdefault is already 16:9. Null: no cover wanted, or none to get.
+        static async Task<byte[]> Cover(Job j, CancellationToken ct)
         {
-            foreach (var k in new[] { "maxresdefault", "hqdefault" })
+            if (!WantsCover(j)) return null;
+            foreach (var k in new[] { "oardefault", "maxresdefault", "sddefault", "hqdefault" })
             {
                 try
                 {
                     var b = await Net.GetBytes($"https://i.ytimg.com/vi/{j.Vid}/{k}.jpg", ct);
-                    if (b != null && b.Length > 2000)
-                    {
-                        var p = System.IO.Path.Combine(j.Work, "cover.jpg");
-                        File.WriteAllBytes(p, b);
-                        return p;
-                    }
+                    if (b != null && b.Length > 2000) return b; // smaller: YouTube's stand-in picture
                 }
                 catch (Exception e) when (!ct.IsCancellationRequested) { Log.Warn("cover: " + e.Message); }
             }
