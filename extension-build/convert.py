@@ -311,6 +311,10 @@ body = re.sub(r"const VERSION = '[^']*';", "const VERSION = chrome.runtime.getMa
 body = rep(body, "    try { return pageWin.ytcfg?.get?.(key); } catch { return undefined; }", "    return page('ytcfg', key);")
 b, block, a = cut(body, "  function pageCaptions() {", NL + "  }" + NL)
 body = b + "  function pageCaptions() {" + NL + "    return page('captions') || [];" + NL + "  }" + NL + a
+# The caption token and loading a track: only YouTube's own world sees the player's requests and methods.
+b, block, a = cut(body, "  const potUrls = new Map();", "  const POT_KEYS", inclusive=False)
+body = b + ("  function captionPot(vid) {" + NL + "    return page('captionPot', vid) || null;" + NL + "  }" + NL +
+            "  function primeCaptions(lang) {" + NL + "    return !!page('primeCaptions', lang);" + NL + "  }" + NL) + a
 body = rep(body, "const pickerHost = typeof pageWin.showDirectoryPicker === 'function' ? pageWin : typeof window.showDirectoryPicker === 'function' ? window : null;",
            "const pickerHost = typeof window.showDirectoryPicker === 'function' ? window : null;")
 b, block, a = cut(body, "  function pipWindowBounds(match, to, animate) {", NL + "  }" + NL)

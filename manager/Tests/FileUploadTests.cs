@@ -50,6 +50,27 @@ namespace YTDM.Tests
             AssertRefused(() => ApiServer.BuildFileJob(Meta(d), new byte[10]));
         }
 
+        [DataTestMethod]
+        [DataRow("srt")]
+        [DataRow("vtt")]
+        [DataRow("ttml")]
+        [DataRow("srv3")]
+        public void SubtitlesAreTaken(string ext)
+        {
+            var d = new Dictionary<string, string>(Shot) { ["name"] = "Big Buck Bunny.en." + ext, ["format"] = ext.ToUpperInvariant(), ["quality"] = "en" };
+            var j = ApiServer.BuildFileJob(Meta(d), System.Text.Encoding.UTF8.GetBytes("1\n00:00:00,000 --> 00:00:01,000\nHi\n"));
+            Assert.AreEqual(ext, j.Opts["ext"]);
+            Assert.AreEqual("Big Buck Bunny.en." + ext, j.Opts["name"]);
+            Files.DeleteDir(j.Work);
+        }
+
+        [TestMethod]
+        public void SubtitlesUpTo16MB()
+        {
+            var d = new Dictionary<string, string>(Shot) { ["name"] = "a.en.srt" };
+            AssertRefused(() => ApiServer.BuildFileJob(Meta(d), new byte[ApiServer.MaxSubs + 1]));
+        }
+
         [TestMethod]
         public void OnlyFilesSentAsTheyAreMayBeLarge()
         {

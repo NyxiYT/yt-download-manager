@@ -5,6 +5,15 @@ All notable changes to YT Download Manager are listed here. Versions follow
 
 ## [Unreleased]
 
+### Fixed
+
+- Subtitles failed with "connection interrupted" (with the app) or came out empty (without it), on every video
+  and Short since late November 2026: YouTube now gives subtitles only to its own player, whose requests carry a
+  proof token, and answers others with "429 Too Many Requests" or an empty file. The extension now asks the way
+  the player does, with its token (letting the player load the captions for a moment when it has none yet), and
+  hands the file to the app to save, as it does with screenshots. An app from before this version can't take the
+  file; the browser saves it then.
+
 ## [1.13.2] - 2026-11-28
 
 Everything in 1.13.0 (1.13.0 and 1.13.1 were not published), and:

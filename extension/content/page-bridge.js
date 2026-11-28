@@ -1,6 +1,6 @@
 // Runs in YouTube's own JavaScript world (the manifest's "world": "MAIN") and answers the content
 // script's few questions that only YouTube's scripts can: its config (visitor data), the player's
-// caption list, the Appearance switch, opening a Short, and the picture-in-picture window's previous and
+// caption list and caption token (and loading a track), the Appearance switch, opening a Short, and the picture-in-picture window's previous and
 // next buttons on Shorts. Requests and answers are JSON strings in DOM events, which both worlds see
 // synchronously. Only the operations below exist; nothing else is reachable.
 (() => {
@@ -15,7 +15,37 @@
   };
   if (setAction) media.setActionHandler = (action, handler) => setAction(action, !handler && ours[action] && onShorts() ? ours[action] : handler);
 
+  // YouTube hands subtitles only to its own player now: its caption requests carry a proof token (pot) for the
+  // video. The last one with a token is kept per video, from the page's request list, so a download can borrow it.
+  const pots = new Map();
+  try {
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries()) {
+        if (!e.name.includes('/api/timedtext') || !/[?&]pot=/.test(e.name)) continue;
+        const v = /[?&]v=([\w-]{11})/.exec(e.name)?.[1];
+        if (v) pots.set(v, e.name);
+      }
+    }).observe({ type: 'resource', buffered: true });
+  } catch { /* no observer: downloads try without a token */ }
+  const player = () => document.querySelector(location.pathname.startsWith('/shorts/') ? '#shorts-player' : '#movie_player');
+
   const ops = {
+    captionPot: (vid) => pots.get(String(vid)) || null,
+    // The player loads a caption track for a moment, which makes it ask with its token; its captions go back.
+    primeCaptions: (lang) => {
+      const p = player();
+      if (!p?.loadModule || !p.setOption || !/^[\w-]{1,32}$/.test(String(lang))) return false;
+      const was = p.getOption?.('captions', 'track');
+      p.loadModule('captions');
+      p.setOption('captions', 'track', { languageCode: String(lang) });
+      setTimeout(() => {
+        try {
+          if (was?.languageCode) p.setOption('captions', 'track', was);
+          else p.unloadModule?.('captions');
+        } catch { /* the player has moved on */ }
+      }, 2500);
+      return true;
+    },
     ytcfg: (key) => window.ytcfg?.get?.(String(key)),
     captions: () => document.querySelector(location.pathname.startsWith('/shorts/') ? '#shorts-player' : '#movie_player')
       ?.getPlayerResponse?.()?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [],

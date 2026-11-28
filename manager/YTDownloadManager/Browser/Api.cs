@@ -56,6 +56,7 @@ namespace YTDM
         const int MaxBody = 30 * 1024 * 1024;
         // A file the browser made (a screenshot), sent as it is (application/octet-stream, see /v1/files).
         internal const int MaxFile = 64 * 1024 * 1024;
+        internal const int MaxSubs = 16 * 1024 * 1024; // a subtitle file, text
         static readonly HashSet<string> Kinds = new HashSet<string> { "video", "mp3", "m4a", "opus", "wav", "thumb", "subs" };
         static readonly HashSet<string> SubFormats = new HashSet<string> { "srt", "vtt", "ttml", "srv3" };
         static readonly HashSet<string> Thumbs = new HashSet<string> { "oardefault", "maxresdefault", "sddefault", "hqdefault", "mqdefault" };
@@ -576,8 +577,11 @@ namespace YTDM
         {
             var name = meta("name") ?? "";
             var ext = Path.GetExtension(name).TrimStart('.').ToLowerInvariant();
-            if (ext != "png" && ext != "jpg" && ext != "jpeg" && ext != "webp") throw new ApiError(400, "errGeneric");
-            if (data == null || data.Length == 0 || data.Length > MaxFile) throw new ApiError(400, "errGeneric");
+            // Screenshots, and subtitles: YouTube hands those only to its own player now, so the browser fetches them.
+            bool picture = ext == "png" || ext == "jpg" || ext == "jpeg" || ext == "webp";
+            bool subs = SubFormats.Contains(ext);
+            if (!picture && !subs) throw new ApiError(400, "errGeneric");
+            if (data == null || data.Length == 0 || data.Length > (subs ? MaxSubs : MaxFile)) throw new ApiError(400, "errGeneric");
             var vid = meta("vid");
             var j = new Job
             {

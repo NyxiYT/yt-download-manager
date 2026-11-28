@@ -473,6 +473,43 @@
     return page('captions') || [];
   }
 
+  // YouTube hands subtitles only to its own player now (since November 2026): the player's requests carry a
+  // proof token (pot) for the video, and one without it gets an empty file (yt-dlp gets "429 Too Many
+  // Requests"). The player's last caption request with a token is kept per video, from the page's own request
+  // list; a download borrows its token and client details for the track it wants.
+  function captionPot(vid) {
+    return page('captionPot', vid) || null;
+  }
+  function primeCaptions(lang) {
+    return !!page('primeCaptions', lang);
+  }
+  const POT_KEYS = ['pot', 'potc', 'c', 'cver', 'cplayer', 'cos', 'cosver', 'cplatform'];
+  // The link for a subtitle track as YouTube's player would ask for it: the page player's own track (its client
+  // is the one the token is for) with the token, in format `fmt`. Without the player's track (another video
+  // than the one open) the track's own link stays as it is.
+  async function subsUrl(vid, track, fmt, ctl) {
+    const own = vid === videoId() ? pageCaptions().find((t) => t.languageCode === track.lang && (t.kind === 'asr') === !!track.auto) : null;
+    let pot = own ? captionPot(vid) : null;
+    if (own && !pot && primeCaptions(track.lang)) {
+      for (let i = 0; i < 24 && !(pot = captionPot(vid)); i++) await sleep(250, ctl);
+    }
+    const u = new URL(own ? own.baseUrl : track.baseUrl, location.href);
+    if (pot) {
+      const got = new URL(pot).searchParams;
+      for (const k of POT_KEYS) if (got.has(k)) u.searchParams.set(k, got.get(k));
+    }
+    u.searchParams.set('fmt', fmt);
+    return u.href;
+  }
+  // The subtitles as a file, fetched in this page as the player does. `track`: { lang, auto, baseUrl }.
+  async function fetchSubs(vid, track, subFormat, ctl) {
+    if (!track.baseUrl && vid !== videoId()) throw new UserError('errNoSubs');
+    const url = await subsUrl(vid, track, subFormat === 'srt' ? 'json3' : subFormat, ctl);
+    const text = await withRetry(() => fetchText(url, ctl), ctl);
+    if (!text) throw new UserError('errNoSubs');
+    return subFormat === 'srt' ? json3ToSrt(JSON.parse(text)) : text;
+  }
+
   // Videos with dubbed audio carry each audio format once per language track (plus a volume-levelled
   // "DRC" copy), so an itag alone doesn't identify a stream.
   const xtags = (f) => { try { return new URL(f.url).searchParams.get('xtags') || ''; } catch { return ''; } };
@@ -2116,10 +2153,7 @@ onmessage = async ({ data: m }) => {
       if (opt.kind === 'subs') {
         const sf = SUB_FORMATS[subFormat] || SUB_FORMATS.srt;
         setJob(job, { detail: 'fetchingSubs', indet: true });
-        const url = `${opt.baseUrl.replace(/&fmt=[^&]*/, '')}&fmt=${subFormat === 'srt' ? 'json3' : subFormat}`;
-        const text = await withRetry(() => fetchText(url, ctl), ctl);
-        if (!text) throw new UserError('errNoSubs');
-        const body = subFormat === 'srt' ? json3ToSrt(JSON.parse(text)) : text;
+        const body = await fetchSubs(info.vid, opt, subFormat, ctl);
         return { blob: new Blob([body], { type: sf.type }), name: `${base}.${opt.lang}.${sf.ext}` };
       }
 
@@ -2673,7 +2707,37 @@ onmessage = async ({ data: m }) => {
     };
   }
 
+  // Subtitles with the app: fetched here, since YouTube answers only its own player now (the app's yt-dlp gets
+  // "429 Too Many Requests"), and saved by the app like a screenshot. An app that takes no subtitle files (before
+  // 1.13.3) can't fetch them either: the browser saves them then.
+  async function dmSubsFromPage(opt, info, o) {
+    DM.kick = Date.now();
+    const sf = SUB_FORMATS[o.subFormat] || SUB_FORMATS.srt;
+    let body;
+    try {
+      body = await fetchSubs(info.vid, opt, SUB_FORMATS[o.subFormat] ? o.subFormat : 'srt');
+    } catch (e) {
+      const ei = errInfo(e);
+      failNote(t(ei.key, ei.vars));
+      return;
+    }
+    const name = `${safeName(info.title)}.${opt.lang}.${sf.ext}`;
+    const blob = new Blob([body], { type: sf.type });
+    const inBrowser = () => { browserDownload(blob, name); markDone(); };
+    if (!(await dmEnsure())) { inBrowser(); return; }
+    const q = new URLSearchParams({ name, vid: info.vid, title: info.title || '', author: info.author || '', format: sf.label, quality: opt.lang });
+    try {
+      await dmReq('POST', `/v1/files?${q}`, blob, 60000);
+      if (settings.autoOpenPanel) openPanel();
+    } catch (e) {
+      if (e.status === 400) inBrowser();
+      else failNote(dmErrText(e.dm));
+    }
+    dmSync();
+  }
+
   function dmStartOption(opt, info, o) {
+    if (opt.kind === 'subs' && info.vid === videoId()) { dmSubsFromPage(opt, info, o); return { dm: true }; }
     DM.kick = Date.now();
     const format = opt.kind === 'subs' ? (SUB_FORMATS[o.subFormat] || SUB_FORMATS.srt).label : opt.format;
     const body = {
