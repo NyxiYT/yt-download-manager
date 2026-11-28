@@ -4,13 +4,20 @@
 // feDisplacementMap, once per colour channel at slightly different strengths, and applied with
 // backdrop-filter: url(#…).
 //
+// The glass is clear: what's behind shows through, only lightly softened. A thin specular highlight runs along the
+// rim, brightest where the light comes from (top left) and fainter on the opposite edge, drawn into the same filter
+// so it follows the rounded shape, also while the nav condenses. While text passes under the nav, the glass frosts
+// (an opacity fade of a thicker tint), so the links stay readable; over pictures it stays clear.
+//
 // Only Chromium can apply an SVG filter as a backdrop-filter. Safari parses it and draws nothing, so @supports
 // can't be trusted; instead this checks for Chromium itself (navigator.userAgentData, which Safari and Firefox
-// don't have) and for a device with power to spare. Everyone else keeps the blurred glass from Header.astro.
+// don't have) and for a device with power to spare. Everyone else keeps the frosted glass from Header.astro.
 
 const SVGNS = 'http://www.w3.org/2000/svg';
-const RIM = 18; // px of the edge that bends
-const SCALE = -46; // how far it bends; negative pulls the view inward like a lens
+const RIM = 20; // px of the edge that bends
+const SCALE = -58; // how far it bends; negative pulls the view inward like a lens
+const SHINE = 2.6; // px: the width of the specular line
+const LIGHT = [-0.55, -0.83]; // where the light comes from (top left), as a unit vector
 
 function capable() {
   const nav = navigator as Navigator & { userAgentData?: { brands: { brand: string }[]; mobile: boolean }; deviceMemory?: number; connection?: { saveData?: boolean } };
@@ -65,7 +72,39 @@ function drawMap(w: number, h: number, r: number, inset: number) {
   return c.toDataURL();
 }
 
-function filter(id: string, w: number, h: number, href: string) {
+// The specular highlight: white along the rim, at full size (a thin line can't be stretched), again only the rim.
+function drawShine(w: number, h: number, r: number, inset: number) {
+  const iw = w - inset * 2;
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w));
+  c.height = Math.max(1, Math.round(h));
+  const ctx = c.getContext('2d')!;
+  const img = ctx.createImageData(c.width, c.height);
+  const data = img.data;
+  const band = Math.ceil(SHINE + r) + 1;
+  for (let y = 0; y < c.height; y++) {
+    const edgeRow = y < band || y >= c.height - band;
+    for (let x = 0; x < c.width; x++) {
+      const lx = x - inset;
+      if (!edgeRow && lx > band && lx < iw - band) { x = Math.floor(iw - band + inset) - 1; continue; }
+      const d = -sdf(lx + 0.5, y + 0.5, iw, h, r);
+      if (!(d > -0.5 && d < SHINE)) continue;
+      const gx = sdf(lx + 1, y, iw, h, r) - sdf(lx - 1, y, iw, h, r);
+      const gy = sdf(lx, y + 1, iw, h, r) - sdf(lx, y - 1, iw, h, r);
+      const len = Math.hypot(gx, gy) || 1;
+      const facing = (gx / len) * LIGHT[0] + (gy / len) * LIGHT[1]; // 1 where the edge faces the light
+      const lit = Math.max(0, facing) ** 1.4 + 0.4 * Math.max(0, -facing) ** 1.4 + 0.12; // a faint line all round
+      const fall = d < 0 ? 1 + d * 2 : (1 - d / SHINE) ** 2; // crisp outside, soft inward
+      const i = (y * c.width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 255;
+      data[i + 3] = Math.round(Math.min(1, lit * fall) * 175);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return c.toDataURL();
+}
+
+function filter(id: string, w: number, h: number, href: string, shine: string) {
   const el = (n: string, a: Record<string, string | number>) => {
     const e = document.createElementNS(SVGNS, n);
     for (const [k, v] of Object.entries(a)) e.setAttribute(k, String(v));
@@ -84,8 +123,37 @@ function filter(id: string, w: number, h: number, href: string) {
     f.append(el('feColorMatrix', { in: `d${c.r}`, type: 'matrix', values: c.m, result: c.r }));
   }
   f.append(el('feBlend', { in: 'r', in2: 'g', mode: 'screen', result: 'rg' }));
-  f.append(el('feBlend', { in: 'rg', in2: 'b', mode: 'screen' }));
+  f.append(el('feBlend', { in: 'rg', in2: 'b', mode: 'screen', result: 'lens' }));
+  f.append(el('feImage', { href: shine, x: 0, y: 0, width: w, height: h, result: 'shine', preserveAspectRatio: 'none' }));
+  f.append(el('feComposite', { in: 'shine', in2: 'lens', operator: 'over' }));
   return f;
+}
+
+// Frosted while text (headings, paragraphs, lists) passes right under the nav's own words and buttons; clear over
+// pictures, space, and text beside them.
+function watchText(glass: HTMLElement) {
+  const bar = glass.parentElement!;
+  const under = new Set<Element>();
+  let io: IntersectionObserver | null = null;
+  const start = () => {
+    io?.disconnect();
+    under.clear();
+    const band = Math.round(glass.getBoundingClientRect().bottom + 8);
+    io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) under.add(e.target); else under.delete(e.target);
+      const own = [...bar.querySelectorAll('.brand-mark, .brand-word, .links a, .actions > *')]
+        .map((el) => el.getBoundingClientRect()).filter((r) => r.width);
+      const hit = [...under].some((el) => {
+        const t = el.getBoundingClientRect();
+        return own.some((r) => t.left < r.right + 6 && t.right > r.left - 6);
+      });
+      glass.toggleAttribute('data-frost', hit);
+    }, { rootMargin: `0px 0px ${band - innerHeight}px 0px` });
+    for (const el of document.querySelectorAll('main h1, main h2, main h3, main p, main li, main blockquote, main label')) io.observe(el);
+  };
+  start();
+  let t = 0;
+  addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(start, 250); }, { passive: true });
 }
 
 export function initGlass() {
@@ -102,12 +170,20 @@ export function initGlass() {
     const w = glass.offsetWidth;
     const h = glass.offsetHeight;
     const r = parseFloat(getComputedStyle(glass).borderTopLeftRadius) || 18;
-    const inset = condensed ? parseFloat(glass.style.getPropertyValue('--cx')) || 0 : 0;
-    svg.replaceChildren(filter('ydm-glass', w, h, drawMap(w, h, r, inset)));
+    const inset = condensed ? parseFloat(getComputedStyle(glass).getPropertyValue('--cx')) || 0 : 0;
+    svg.replaceChildren(filter('ydm-glass', w, h, drawMap(w, h, r, inset), drawShine(w, h, r, inset)));
     glass.setAttribute('data-refract', '');
   };
   build();
-  addEventListener('ydm:nav', (e) => { condensed = (e as CustomEvent<boolean>).detail; setTimeout(build, 60); });
+  watchText(glass);
+  // The rim follows the nav's shape: widening, at once (the clip uncovers the wide rim as it opens); narrowing, once
+  // the clip has closed in (0.55 s), so a rim never shows inside the glass.
+  let rt = 0;
+  addEventListener('ydm:nav', (e) => {
+    condensed = (e as CustomEvent<boolean>).detail;
+    clearTimeout(rt);
+    rt = window.setTimeout(build, condensed ? 580 : 0);
+  });
   let t = 0;
   addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(build, 200); }, { passive: true });
 }

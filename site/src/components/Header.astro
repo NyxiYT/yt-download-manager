@@ -9,6 +9,7 @@ import { DOWNLOAD_X64, EXTENSION_ZIP, nav, navDownload } from '../lib/content';
 <header class="nav-shell" data-nav>
   <div class="nav" data-nav-bar>
     <div class="nav-glass" data-glass aria-hidden="true"></div>
+    <div class="nav-frost" aria-hidden="true"></div>
     <div class="nav-row">
       <a class="brand" href="#top" data-nav-start>
         <span class="brand-mark" set:html={appIcon(28)} />
@@ -42,7 +43,7 @@ import { DOWNLOAD_X64, EXTENSION_ZIP, nav, navDownload } from '../lib/content';
   .nav-shell { position: sticky; top: 0; z-index: 50; height: 0; }
   /* Offset with top, not a margin: a margin would pass through the zero-height shell and push the page down. */
   .nav { position: relative; top: 16px; margin: 0 auto; width: min(1080px, calc(100% - 24px)); height: 60px; }
-  .nav-glass {
+  .nav-glass, .nav-frost {
     position: absolute; inset: 0; border-radius: 18px;
     background: linear-gradient(180deg, color-mix(in srgb, var(--glass-tint) 85%, transparent), var(--glass-tint));
     box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px var(--glass-line), 0 18px 50px -24px rgb(0 0 0 / 0.6);
@@ -50,8 +51,20 @@ import { DOWNLOAD_X64, EXTENSION_ZIP, nav, navDownload } from '../lib/content';
     clip-path: inset(0 var(--cx, 0px) 0 var(--cx, 0px) round 18px);
     transition: clip-path 0.55s var(--ease-out);
   }
-  /* Headings pass under the nav: the glass frosts them (the rim still bends), so the links keep 4.5:1 over any text. */
-  .nav-glass[data-refract] { -webkit-backdrop-filter: url(#ydm-glass) blur(20px) saturate(1.4); backdrop-filter: url(#ydm-glass) blur(20px) saturate(1.4); }
+  .nav-frost { display: none; }
+  /* Liquid glass (Chromium, scripts/glass.ts): clear, only lightly softened, bending at the rim, with the specular
+     line drawn by the filter itself. While text passes right under its words, the frosted glass fades in over it
+     (the same frost as elsewhere, the rim still bends and shines), so the links keep 4.5:1 over any text. */
+  .nav-glass[data-refract] {
+    background: var(--glass-clear); box-shadow: none;
+    -webkit-backdrop-filter: url(#ydm-glass) blur(3px) saturate(1.7); backdrop-filter: url(#ydm-glass) blur(3px) saturate(1.7);
+  }
+  .nav-glass[data-refract] + .nav-frost {
+    display: block; opacity: 0; visibility: hidden;
+    -webkit-backdrop-filter: blur(20px) saturate(1.4) url(#ydm-glass); backdrop-filter: blur(20px) saturate(1.4) url(#ydm-glass);
+    transition: clip-path 0.55s var(--ease-out), opacity 0.35s var(--ease-out), visibility 0s 0.35s;
+  }
+  .nav-glass[data-refract][data-frost] + .nav-frost { opacity: 1; visibility: visible; transition: clip-path 0.55s var(--ease-out), opacity 0.35s var(--ease-out); }
   .nav-row { position: relative; height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 10px 0 14px; }
   .brand { justify-self: start; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 650; font-size: 1.0625rem; letter-spacing: -0.02em; transition: transform 0.55s var(--ease-out); }
   .brand-mark { display: block; width: 28px; height: 28px; }

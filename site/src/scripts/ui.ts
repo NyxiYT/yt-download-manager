@@ -108,7 +108,8 @@ function onScroll() {
   if (c === condensed || !bar) return;
   condensed = c;
   bar.toggleAttribute('data-condensed', c);
-  $('[data-glass]', bar)?.style.setProperty('--cx', c ? bar.style.getPropertyValue('--dx') : '0px');
+  bar.style.setProperty('--cx', c ? bar.style.getPropertyValue('--dx') : '0px'); // both glass layers narrow with it
+  dispatchEvent(new CustomEvent('ydm:nav', { detail: c })); // the glass's rim follows (scripts/glass.ts)
 }
 measureNav();
 addEventListener('resize', () => { measureNav(); condensed = !condensed; onScroll(); }, { passive: true });

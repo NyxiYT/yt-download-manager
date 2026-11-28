@@ -27,6 +27,7 @@
   --on-accent: #FFFFFF;
   --link: #6E9BFF;
   --glass-tint: rgb(10 12 17 / 0.80); /* thick enough that the nav's links stay readable over headings (4.9:1 at worst) */
+  --glass-clear: rgb(12 14 20 / 0.30); /* the liquid glass over pictures: they show through */
   --nav-link: #B4BAC7;       /* 10.3:1 on --bg */
   --glass-line: rgb(237 240 247 / 0.10);
   --glass-hi: rgb(237 240 247 / 0.16);
@@ -54,6 +55,7 @@
   --on-accent: #FFFFFF;
   --link: #1A4FC4;
   --glass-tint: rgb(245 247 251 / 0.84);
+  --glass-clear: rgb(250 251 253 / 0.36);
   --nav-link: #434B5E;       /* 8.1:1 on --bg */
   --glass-line: rgb(12 18 32 / 0.08);
   --glass-hi: rgb(255 255 255 / 0.8);
