@@ -21,6 +21,7 @@ namespace YTDM
         // Full paths to tools of the user's own: yt-dlp in the app's window (Advanced), the others in the file only.
         public string YtDlpPath, FfmpegDir, JsRuntime;
         public bool CheckUpdates = true; // the app's window, Advanced
+        public bool AutoUpdate = true; // a newer version installs itself when nothing downloads
         public UpdateInfo Update = new UpdateInfo();
         public string RanVersion; // the version that ran last, to say "updated" once
 
@@ -56,6 +57,7 @@ namespace YTDM
                     s.FfmpegDir = d.Str("ffmpegDir");
                     s.JsRuntime = d.Str("jsRuntime");
                     s.CheckUpdates = !(d.Get("checkUpdates") is bool cu) || cu;
+                    s.AutoUpdate = !(d.Get("autoUpdate") is bool au) || au;
                     s.RanVersion = d.Str("ranVersion");
                     var u = d.Obj("update");
                     if (u != null)
@@ -101,6 +103,7 @@ namespace YTDM
                         },
                     };
                     if (!CheckUpdates) d["checkUpdates"] = false;
+                    if (!AutoUpdate) d["autoUpdate"] = false;
                     if (YtDlpPath != null) d["ytDlpPath"] = YtDlpPath;
                     if (FfmpegDir != null) d["ffmpegDir"] = FfmpegDir;
                     if (JsRuntime != null) d["jsRuntime"] = JsRuntime;

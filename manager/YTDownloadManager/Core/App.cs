@@ -59,6 +59,7 @@ namespace YTDM
             {
                 CheckIdle();
                 AppUpdate.Tick();
+                AutoUpdate();
                 if (!Jobs.Busy) PieceBuffers.Release();
                 Rest();
             };
@@ -89,6 +90,19 @@ namespace YTDM
                 Settings.Current.Save();
                 Balloon(S.T("UpdTitle"), S.T("UpdText", v), ToolTipIcon.Info, () => InstallUpdate(true));
             }
+        }
+
+        // A newer version installs itself as soon as nothing downloads (the installer keeps the settings and the
+        // queue and starts the new version in the tray). A failed attempt is tried again after an hour.
+        // "autoUpdate": false in settings.json leaves it to the notification.
+        long autoTried;
+        void AutoUpdate()
+        {
+            if (exiting || !Settings.Current.AutoUpdate || AppUpdate.Available == null || AppUpdate.Busy || Jobs.Busy) return;
+            if (Time.Now - autoTried < 3600L * 1000) return;
+            autoTried = Time.Now;
+            Log.Info("app update: installing " + AppUpdate.Available + " on its own");
+            InstallUpdate(false);
         }
 
         public void InstallUpdate(bool open)

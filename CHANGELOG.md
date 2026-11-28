@@ -5,6 +5,8 @@ All notable changes to YT Download Manager are listed here. Versions follow
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-11-28
+
 ### Added
 
 - An **Embed cover art** switch in the audio picker, for MP3 and M4A (the formats with a place for a picture).
@@ -12,6 +14,9 @@ All notable changes to YT Download Manager are listed here. Versions follow
   upright), not cropped or encoded again. Off, the file has no picture. The choice is remembered. M4A files can
   have cover art now; MP3 files had it always. The app no longer saves the picture as a file of its own on the
   way.
+- The app installs new versions by itself, from this version on: once it finds one, it waits until nothing is
+  downloading, then updates quietly and keeps running in the tray. Settings and the download queue stay.
+  `"autoUpdate": false` in `settings.json` turns this off; then the notification asks first, as before.
 
 ### Changed
 
@@ -229,6 +234,7 @@ The first public release.
 
 - Resizing the Shorts picture-in-picture window from Chrome's own border no longer changes only one side.
 
+[1.13.0]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.13.0
 [1.12.0]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.12.0
 [1.11.0]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.11.0
 [1.10.0]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.10.0
