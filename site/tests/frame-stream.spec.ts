@@ -1,7 +1,7 @@
 // The frame stream: the hero and the final call to action draw it on a canvas, it moves while in view and stands
 // still off screen, the thumbnail library holds over 100 distinct real thumbnails, no thumbnail ever shows twice on
 // the page (also while scrolling fast both ways and resizing), a broken file is replaced, downloads land on the
-// section's download button and it wiggles, the old background film is gone, and light mode has no dark block.
+// section's download button and it answers with one soft scale (no sparks), the old background film is gone, and light mode has no dark block.
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
@@ -104,7 +104,7 @@ test('a thumbnail whose file fails is replaced by another', async ({ page }) => 
 });
 
 for (const [width, scroll] of [[1280, 0], [1280, 180], [390, 0]] as const) {
-  test(`hero downloads land on the download button, which wiggles (${width} px, scrolled ${scroll} px)`, async ({ page }) => {
+  test(`hero downloads land on the download button, which answers with one soft scale (${width} px, scrolled ${scroll} px)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('./');
     await page.evaluate((y) => window.scrollTo(0, y), scroll);
@@ -119,10 +119,10 @@ for (const [width, scroll] of [[1280, 0], [1280, 180], [390, 0]] as const) {
     expect(Math.abs(hit.x - hit.bx)).toBeLessThan(2);
     expect(Math.abs(hit.y - hit.by)).toBeLessThan(2);
     expect(hit.moving).toBe(1);
-    // The wiggle leaves nothing behind.
-    await page.waitForTimeout(600);
+    // The answer leaves nothing behind.
+    await page.waitForTimeout(700);
     const btn = page.locator('.hero-cta .btn').first();
-    expect(await btn.evaluate((b) => [b.getAnimations().length, getComputedStyle(b).rotate, getComputedStyle(b).translate])).toEqual([0, 'none', 'none']);
+    expect(await btn.evaluate((b) => [b.getAnimations().length, getComputedStyle(b).scale, getComputedStyle(b).rotate])).toEqual([0, 'none', 'none']);
   });
 }
 
@@ -144,7 +144,7 @@ test('a downloaded thumbnail stays visible while it leaves: it shrinks and fades
     let raf = requestAnimationFrame(tick);
     document.querySelector('[data-stream="hero"]')!.addEventListener('stream-arrive', () => { cancelAnimationFrame(raf); res(out); }, { once: true });
   }));
-  const flying = covered.slice(-90).filter((n) => n > 60); // the last ~1.5 s: the flight (sparks alone stay well under)
+  const flying = covered.slice(-90).filter((n) => n > 60); // the last ~1.5 s: the flight
   expect(flying.length).toBeGreaterThan(20); // seen over many frames, not gone at once
   const big = Math.max(...flying), late = flying[flying.length - 1];
   expect(late).toBeLessThan(big * 0.5); // smaller and fainter as it reaches the button

@@ -5,12 +5,13 @@
 //   blurred, each with its own size, speed and tilt, spread so they never bunch up.
 // - "orbit" (the final call to action): thumbnails circle the button on a tilted ring, growing and sharpening as
 //   they come round to the front, with a smaller, slower ring turning the other way behind it.
-// Every few seconds a thumbnail near the front shows a thin progress line filling, then flies into the section's
-// download button, shrinking, blurring and fading as it goes, with a trail of blue sparks; the button gives a short
-// wiggle when it lands. Only then does the thumbnail go back to the pool and a new one take its place.
+// Every few seconds a thumbnail near the front shows a thin progress line filling, then glides into the section's
+// download button on one eased arc, shrinking and fading as it arrives; the button answers with one soft scale. No
+// particles, rings or flashes. Only then does the thumbnail go back to the pool and a new one take its place.
 //
-// Two <canvas>, Canvas 2D: the stream under the section's text wash, and the flight, sparks and landing above it, so
-// a download stays plain to see right up to the button. Pixel ratio capped at 1.5, 30 fps on phones, pictures loaded after the page has loaded and
+// Two <canvas>, Canvas 2D: the stream under the section's text wash, and the flight above it, so a download stays
+// plain to see right up to the button. Each picture is graded and blurred once, as it arrives, not in the frame it
+// first shows. Pixel ratio capped at 1.5, 30 fps on phones, pictures loaded after the page has loaded and
 // only for the thumbnails on screen, paused while off screen or in a hidden tab (lib/playback.ts) and resumed where
 // it stopped. Positions are kept relative to the canvas, so a change of height (a phone's address bar) moves nothing.
 // "Reduce motion" leaves one still frame. The pictures are graded toward the page's colours per theme.
@@ -29,10 +30,10 @@ const DEPTH = [
 ];
 
 type Theme = 'dark' | 'light';
-const PALETTE: Record<Theme, { particle: string; line: string; track: string; glow: [number, number, number]; glowA: number; blend: GlobalCompositeOperation; grade: string; wash: string }> = {
-  dark: { particle: '#8FB2FF', line: '#6E9BFF', track: 'rgba(237,240,247,0.18)', glow: [61, 123, 255], glowA: 0.28, blend: 'lighter',
+const PALETTE: Record<Theme, { line: string; track: string; glow: [number, number, number]; glowA: number; grade: string; wash: string }> = {
+  dark: { line: '#6E9BFF', track: 'rgba(237,240,247,0.18)', glow: [61, 123, 255], glowA: 0.28,
     grade: 'saturate(0.7) brightness(0.8)', wash: 'rgba(14,32,92,0.26)' },
-  light: { particle: '#2160E8', line: '#2160E8', track: 'rgba(12,18,32,0.12)', glow: [33, 96, 232], glowA: 0.16, blend: 'source-over',
+  light: { line: '#2160E8', track: 'rgba(12,18,32,0.12)', glow: [33, 96, 232], glowA: 0.16,
     grade: 'saturate(0.55) contrast(0.85) brightness(1.06)', wash: 'rgba(236,241,252,0.42)' },
 };
 
@@ -50,19 +51,15 @@ async function decode(t: Thumb) {
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (u: number) => u * u * (3 - 2 * u);
+const inOut = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2); // ease-in-out (cubic)
 
-// The button's answer to a landing: a short wiggle on the individual rotate and translate properties, so it never
+// The button's answer to a landing: one soft scale up and back, on the individual scale property, so it never
 // fights the button's own transform (hover, press). A new landing replaces the last one; nothing stays behind.
-const wiggles = new WeakMap<HTMLElement, Animation>();
-function wiggle(el: HTMLElement) {
-  wiggles.get(el)?.cancel();
-  wiggles.set(el, el.animate([
-    { rotate: '0deg', translate: '0 0' },
-    { rotate: '-2.5deg', translate: '-1px 0', offset: 0.18 },
-    { rotate: '2deg', translate: '1px 0', offset: 0.42 },
-    { rotate: '-1deg', translate: '0 0', offset: 0.68 },
-    { rotate: '0deg', translate: '0 0' },
-  ], { duration: 420, easing: 'ease-out' }));
+const answers = new WeakMap<HTMLElement, Animation>();
+function answer(el: HTMLElement) {
+  answers.get(el)?.cancel();
+  answers.set(el, el.animate([{ scale: '1' }, { scale: '1.04', offset: 0.35 }, { scale: '1' }],
+    { duration: 560, easing: 'cubic-bezier(.22, 1, .36, 1)' }));
 }
 
 interface Tile {
@@ -83,12 +80,11 @@ interface Tile {
 }
 /** Where a tile is drawn: centre, width, rotation, and its depth (0 to 3, fractional on the ring). */
 interface Placed { cx: number; cy: number; w: number; rot: number; z: number }
-interface Particle { x0: number; y0: number; cx: number; cy: number; t: number; dur: number; size: number }
 interface Download { tile: Tile; t: number; from: Placed | null; arrived: boolean }
 
 export interface StreamOptions {
   canvas: HTMLCanvasElement;
-  /** Above the section's text wash: the flying thumbnail, the sparks and the landing. */
+  /** Above the section's text wash: the flying thumbnail. */
   fx: HTMLCanvasElement;
   pattern: 'rain' | 'orbit';
   /** The section's download button: where downloads land. */
@@ -109,15 +105,14 @@ export function frameStream(o: StreamOptions) {
   const rand = Math.random; // a new composition on every visit
   // Downloads: the progress line fills in `fill` s, the flight takes `fly` s, the next starts `every` s later.
   const fill = rain ? 1.05 : 1.4;
-  const fly = rain ? 1.0 : 1.15;
-  const every: [number, number] = rain ? [3.2, 4.6] : [4.6, 6.2];
+  const fly = rain ? 1.15 : 1.3;
+  const every: [number, number] = rain ? [3.6, 5] : [4.8, 6.4];
 
   let W = 0, H = 0, k = 1, dpr = 1, laidW = 0, ver = 0;
   let list: Tile[] = [];
-  const parts: Particle[] = [];
   let dl: Download | null = null;
   let nextDl = rain ? 1.8 : 2.6;
-  let pulse = 0, impact = 0, clock = 0;
+  let clock = 0;
   let raf = 0, last = 0, acc = 0;
   let sink = { x: 0, y: 0, el: null as HTMLElement | null };
 
@@ -165,6 +160,7 @@ export function frameStream(o: StreamOptions) {
     return decode(th).then((bmp) => {
       if (t.thumb !== th) { bmp.close(); return; }
       t.img = bmp;
+      if (rain) bake(t, t.d); // now, between frames, not in the frame it first shows
       if (!raf) { t.alpha = 1; draw(0); } // a still frame shows it at once
     }, () => {
       if (t.thumb !== th) return;
@@ -283,29 +279,19 @@ export function frameStream(o: StreamOptions) {
     dl = { tile: pick, t: 0, from: null, arrived: false };
   }
 
-  // Sparks from a point toward the button, on a gentle curve that fans out and gathers.
-  function sparks(x: number, y: number, spread: number, n: number, dur: [number, number]) {
-    for (let i = 0; i < n; i++) {
-      const x0 = x + (rand() - 0.5) * spread, y0 = y + (rand() - 0.5) * spread * RATIO;
-      const cx = x0 + (sink.x - x0) * (0.2 + rand() * 0.3) + (rand() - 0.5) * W * 0.08;
-      const cy = y0 + (sink.y - y0) * (0.55 + rand() * 0.25);
-      parts.push({ x0, y0, cx, cy, t: -rand() * 0.12, dur: lerp(dur[0], dur[1], rand()), size: (1 + rand() * 1.4) * Math.max(0.8, k) });
-    }
-  }
-
-  /** The flying tile right now: where it is, how big, how see-through and how blurred. */
+  /** The flying tile right now: where it is, how big and how see-through. */
   function flight(d: Download) {
     const u = Math.min(1, (d.t - fill) / fly);
-    const e = u * u; // it gathers speed toward the button
+    const e = inOut(u); // it sets off gently and settles into the button
     const f = d.from!;
-    // A curve that lifts a little before it dives into the button.
-    const qx = lerp(f.cx, sink.x, 0.35), qy = Math.min(f.cy, sink.y) - 70 * k;
+    // One shallow arc, a little above the straight line.
+    const qx = lerp(f.cx, sink.x, 0.5), qy = lerp(f.cy, sink.y, 0.5) - Math.min(48 * k, Math.hypot(sink.x - f.cx, sink.y - f.cy) * 0.12);
     const v = 1 - e;
     return {
       cx: v * v * f.cx + 2 * v * e * qx + e * e * sink.x,
       cy: v * v * f.cy + 2 * v * e * qy + e * e * sink.y,
-      w: f.w * lerp(1, 0.14, smooth(u)), rot: f.rot * (1 - u), z: f.z,
-      alpha: u < 0.55 ? 1 : 1 - (u - 0.55) / 0.45, blur: lerp(0, 6, u), u,
+      w: f.w * lerp(1, 0.16, e), rot: f.rot * (1 - e), z: f.z,
+      alpha: 1 - smooth(Math.max(0, (e - 0.55) / 0.45)), u,
     };
   }
 
@@ -327,18 +313,11 @@ export function frameStream(o: StreamOptions) {
     if (dl) {
       const d = dl;
       d.t += dt;
-      if (!d.from && d.t >= fill) {
-        d.from = place(d.tile);
-        sparks(d.from.cx, d.from.cy, d.from.w, Math.round(18 * Math.max(0.7, k)), [0.9, 1.4]); // a burst as it lifts off
-      }
+      if (!d.from && d.t >= fill) d.from = place(d.tile);
       if (d.from && !d.arrived) {
-        const f = flight(d);
-        if (f.u < 0.9) sparks(f.cx, f.cy, f.w * 0.6, rand() < dt * 50 ? 1 : 0, [0.25, 0.45]); // the trail
-        if (f.u >= 1) {
+        if (flight(d).u >= 1) {
           d.arrived = true;
-          pulse = Math.min(0.6, pulse + 0.32);
-          impact = 1;
-          if (sink.el) wiggle(sink.el);
+          if (sink.el) answer(sink.el);
           const c = canvas.getBoundingClientRect();
           canvas.dispatchEvent(new CustomEvent('stream-arrive', { detail: { x: c.left + sink.x, y: c.top + sink.y } }));
         }
@@ -352,16 +331,9 @@ export function frameStream(o: StreamOptions) {
         dl = null;
       }
     }
-    for (let i = parts.length - 1; i >= 0; i--) {
-      const p = parts[i];
-      p.t += dt;
-      if (p.t >= p.dur) { parts.splice(i, 1); pulse = Math.min(0.6, pulse + 0.006); }
-    }
-    pulse *= Math.exp(-dt * 1.6);
-    impact = Math.max(0, impact - dt / 0.5);
   }
 
-  function drawTile(g: CanvasRenderingContext2D, t: Tile, p: Placed, fade: number, blur = 0) {
+  function drawTile(g: CanvasRenderingContext2D, t: Tile, p: Placed, fade: number) {
     const h = p.w * RATIO;
     const d0 = Math.min(3, Math.floor(p.z)), d1 = Math.min(3, d0 + 1), f = p.z - d0;
     // Grows in from 92% as it fades in.
@@ -369,7 +341,6 @@ export function frameStream(o: StreamOptions) {
     g.save();
     g.translate(p.cx, p.cy);
     g.rotate(p.rot);
-    if (blur > 0.2) g.filter = `blur(${blur}px)`;
     for (const [d, wgt] of d0 === d1 ? [[d0, 1]] : [[d0, 1 - f], [d1, f]]) {
       if (wgt < 0.02) continue;
       const c = bake(t, d);
@@ -378,7 +349,6 @@ export function frameStream(o: StreamOptions) {
       g.globalAlpha = fade * wgt;
       g.drawImage(c, (-c.width / dpr / 2) * s, (-c.height / dpr / 2) * s, (c.width / dpr) * s, (c.height / dpr) * s);
     }
-    g.filter = 'none';
     // The download in progress: a thin line along the picture's bottom edge.
     if (dl && dl.tile === t && !dl.from) {
       const u = Math.min(1, dl.t / fill);
@@ -400,10 +370,10 @@ export function frameStream(o: StreamOptions) {
     ctx!.clearRect(0, 0, W, H);
     const [r, g, b] = P.glow;
 
-    // The glow where downloads land.
+    // The glow where downloads land: steady, it doesn't flash.
     const R = Math.max(W, H) * 0.42;
     const grd = ctx!.createRadialGradient(sink.x, sink.y, 0, sink.x, sink.y, R);
-    const a = P.glowA + pulse * 0.5;
+    const a = P.glowA;
     grd.addColorStop(0, `rgba(${r},${g},${b},${a})`);
     grd.addColorStop(0.45, `rgba(${r},${g},${b},${a * 0.35})`);
     grd.addColorStop(1, `rgba(${r},${g},${b},0)`);
@@ -419,38 +389,14 @@ export function frameStream(o: StreamOptions) {
     }
     ctx!.globalAlpha = 1;
 
-    // Above the text wash: the flying thumbnail, the sparks, and a ring where they land.
+    // Above the text wash: the flying thumbnail, nothing else.
     fx!.setTransform(dpr, 0, 0, dpr, 0, 0);
     fx!.clearRect(0, 0, W, H);
     if (dl && dl.from && !dl.arrived && dl.tile.img) {
       const f = flight(dl);
-      drawTile(fx!, dl.tile, f, Math.max(0, f.alpha) * 0.95, f.blur);
-    }
-    fx!.globalCompositeOperation = P.blend;
-    if (impact > 0 && sink.el) {
-      const u = 1 - impact;
-      fx!.globalAlpha = impact * 0.6;
-      fx!.strokeStyle = P.particle;
-      fx!.lineWidth = 1.5;
-      fx!.beginPath();
-      fx!.ellipse(sink.x, sink.y, 30 * k + u * 70 * k, 14 * k + u * 32 * k, 0, 0, Math.PI * 2);
-      fx!.stroke();
-    }
-    fx!.fillStyle = P.particle;
-    for (const p of parts) {
-      if (p.t <= 0) continue;
-      const u = p.t / p.dur;
-      const e = smooth(u); // they leave gently and arrive gently
-      const v = 1 - e;
-      const x = v * v * p.x0 + 2 * v * e * p.cx + e * e * sink.x;
-      const y = v * v * p.y0 + 2 * v * e * p.cy + e * e * sink.y;
-      fx!.globalAlpha = Math.min(1, u * 6) * (1 - Math.pow(u, 3)) * 0.9;
-      fx!.beginPath();
-      fx!.arc(x, y, p.size * (1 - u * 0.5), 0, Math.PI * 2);
-      fx!.fill();
+      drawTile(fx!, dl.tile, f, f.alpha * 0.95);
     }
     fx!.globalAlpha = 1;
-    fx!.globalCompositeOperation = 'source-over';
   }
 
   function frame(now: number) {

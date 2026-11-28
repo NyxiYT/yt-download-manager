@@ -95,8 +95,8 @@ hero highlights Big Buck Bunny's real top row, `2160p60 4K`, and the headline sa
   page; one that just left rests a while; one whose file fails is replaced. Adding pictures means running the script
   again (or adding entries); the animation doesn't change. The hero's drift down in depth layers, the final call to
   action's circle its button on a tilted ring, both laid out anew on every visit. Downloads fly into the section's
-  download button (measured each frame) on a second canvas above the text wash, and the button wiggles when they
-  land.
+  download button (measured each frame) on a second canvas above the text wash, on one eased arc, and the button
+  answers with one soft scale when they land: no particles, rings or flashes.
 - Try it's thumbnail, subtitle and screenshot buttons save real files (`src/islands/demo/save.ts`): the thumbnail from
   YouTube's image server (it allows any site to fetch it), the largest size the video has; the subtitles from tracks
   `scripts/subs.mjs` saves next to the page with yt-dlp (YouTube doesn't let another site fetch them; the video has
