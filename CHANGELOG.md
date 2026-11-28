@@ -5,6 +5,15 @@ All notable changes to YT Download Manager are listed here. Versions follow
 
 ## [Unreleased]
 
+## [1.13.1] - 2026-11-28
+
+Everything in 1.13.0 (which was not published), and:
+
+### Fixed
+
+- Installing or updating could fail on Windows on ARM ("the installer failed"): setup removed its spare copy of
+  yt-dlp while Windows still held it. It now tries again, and a copy left behind no longer stops the install.
+
 ## [1.13.0] - 2026-11-28
 
 ### Added
@@ -234,6 +243,7 @@ The first public release.
 
 - Resizing the Shorts picture-in-picture window from Chrome's own border no longer changes only one side.
 
+[1.13.1]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.13.1
 [1.13.0]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.13.0
 [1.12.0]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.12.0
 [1.11.0]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.11.0
