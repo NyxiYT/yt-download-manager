@@ -218,7 +218,11 @@ async function area(name, fn) {
     const skip = typeof note === 'string' && note.startsWith('skip: ');
     result.areas[name] = { result: skip ? 'skip' : 'pass', note: skip ? note.slice(6) : note || '', seconds: Math.round((Date.now() - t0) / 1000) };
   } catch (e) {
-    result.areas[name] = { result: 'fail', note: String(e.message || e), seconds: Math.round((Date.now() - t0) / 1000) };
+    const msg = String(e.message || e);
+    // The video page this machine got is Google's robot check or YouTube's refusal, not YouTube's player: an
+    // area that clicks the toolbar or the history button there has nothing to test, as the toolbar area itself.
+    const shut = refused && /^nothing to click: #ysd-(bar|hist)/.test(msg);
+    result.areas[name] = { result: shut ? 'skip' : 'fail', note: shut ? `YouTube refuses this machine (${refused})` : msg, seconds: Math.round((Date.now() - t0) / 1000) };
   }
   console.log(`${name}: ${result.areas[name].result} ${result.areas[name].note}`);
   save();
@@ -314,7 +318,14 @@ async function youtube(page) {
       }
       const codecs = await ev(yt, `const t = (m) => MediaSource.isTypeSupported(m); return { h264: t('video/mp4; codecs="avc1.4d401f"'), vp9: t('video/webm; codecs="vp09.00.10.08"'), av1: t('video/mp4; codecs="av01.0.05M.08"') };`);
       const list = Object.entries(codecs).map(([k, v]) => `${k} ${v ? 'yes' : 'no'}`).join(', ');
-      if (!ok) throw new Error(`the video doesn't play (${list})`);
+      if (!ok) {
+        // YouTube may turn this machine away only once the player asks for the video: its verdict, read again.
+        const late = await ev(yt, `const ps = (document.querySelector('#movie_player')?.getPlayerResponse?.() || window.ytInitialPlayerResponse)?.playabilityStatus;
+          if (ps && ps.status !== 'OK') return (ps.reason || ps.status) + '';
+          const e = document.querySelector('.ytp-error, yt-playability-error-supported-renderers, #error-screen'); return e && e.offsetParent ? e.innerText.trim().replace(/\\s+/g, ' ').slice(0, 160) : '';`).catch(() => '');
+        if (late) { refused = late; return `skip: YouTube refuses this machine (${late})`; }
+        throw new Error(`the video doesn't play (${list})`);
+      }
       return list;
     });
 
