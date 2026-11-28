@@ -530,6 +530,7 @@ async function youtube(page) {
       }
       if (!found) {
         const where = await ev(p, `return location.href + ' ' + document.title;`).catch(() => '');
+        if (refused) return `skip: YouTube refuses this machine (${refused}), it lists no Shorts`;
         throw new Error(`no Short found to open (${where})`);
       }
       await ev(p, `location.href = document.querySelector('a[href^="/shorts/"]').href; return true;`).catch(() => {});
