@@ -261,7 +261,10 @@ namespace YTDM
                         // yt-dlp updates itself; don't replace a newer copy with the bundled one.
                         if (group == "yt-dlp" && File.Exists(dest) && Newer(dest, tmp))
                         {
-                            File.Delete(tmp);
+                            // It just ran (--version): Windows can hold it a moment longer (seen on ARM). A copy
+                            // left behind is harmless, the next install writes over it.
+                            try { Retry(() => File.Delete(tmp)); }
+                            catch (Exception x) { Log.Warn("could not remove " + tmp + ": " + x.Message); }
                             Log.Info("kept the newer yt-dlp that is already installed");
                         }
                         else Retry(() => Components.MoveInto(tmp, dest));

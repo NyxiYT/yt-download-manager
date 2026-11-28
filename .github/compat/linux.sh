@@ -27,7 +27,7 @@ install_once() {
   case $family in
     debian) $SUDO apt-get update -qq && DEBIAN_FRONTEND=noninteractive $SUDO apt-get install -y -qq --no-install-recommends "$@" >/dev/null ;;
     fedora) $SUDO dnf install -y -q "$@" >/dev/null ;;
-    arch) $SUDO pacman -Sy --noconfirm --needed "$@" >/dev/null ;;
+    arch) $SUDO pacman -Syu --noconfirm --needed "$@" >/dev/null ;; # rolling: no partial upgrades
     *) echo "unknown distribution $ID"; exit 2 ;;
   esac
 }

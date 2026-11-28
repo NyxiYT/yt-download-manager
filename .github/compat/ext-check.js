@@ -243,7 +243,8 @@ async function youtube(page) {
   const why = await ev(page, `const pr = document.querySelector('#movie_player')?.getPlayerResponse?.() || window.ytInitialPlayerResponse;
     const ps = pr?.playabilityStatus; if (ps && ps.status !== 'OK') return (ps.reason || ps.status) + '';
     const e = document.querySelector('.ytp-error, yt-playability-error-supported-renderers, #error-screen'); return e && e.offsetParent ? e.innerText.trim().replace(/\\s+/g, ' ').slice(0, 160) : '';`).catch(() => '');
-  if (why && /bot|sign in|confirm|LOGIN_REQUIRED/i.test(why)) refused = why;
+  // Turned away: a bot check, or since November 2026 "This content isn't available" for any video.
+  if (why && /bot|sign in|confirm|LOGIN_REQUIRED|content isn.t available/i.test(why)) refused = why;
 }
 
 (async () => {
@@ -374,7 +375,7 @@ async function youtube(page) {
       const ok = await until(yt, `document.querySelector('.ysd-pop .ysd-primary')`, 40000);
       const note = await ev(yt, `return (document.querySelector('.ysd-pop')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 160);`);
       if (!ok) {
-        if (refused || /bot|sign in/i.test(note)) return `skip: YouTube refuses this machine (${note})`;
+        if (refused || /bot|sign in|content isn.t available/i.test(note)) return `skip: YouTube refuses this machine (${note})`;
         throw new Error(`no quality list: ${note}`);
       }
       quality = true;
@@ -397,7 +398,7 @@ async function youtube(page) {
         if (/couldn't|failed|blocked|error/i.test(state) && Date.now() - t0 > 20000) break;
       }
       if (!file) {
-        if (/blocking|bot|sign in/i.test(state)) return `skip: YouTube refuses this machine (${state})`;
+        if (/blocking|bot|sign in|content isn.t available/i.test(state)) return `skip: YouTube refuses this machine (${state})`;
         const handed = await ev(yt, `return window.__ysdSaved || [];`).catch(() => []);
         // Vivaldi asks about every download in its own window first (its default), which can't be answered here.
         if (handed.length && /vivaldi/i.test(BROWSER || LAUNCHER)) return `handed "${handed[0]}" to the browser, which asks before saving (Vivaldi's default)`;
