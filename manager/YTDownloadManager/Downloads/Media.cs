@@ -120,14 +120,14 @@ namespace YTDM
         };
         // Signed in, YouTube answers each app differently: the web app often gets only its SABR stream
         // (nothing a download can use except one 360p file), the Safari app gets finished HLS streams up
-        // to 1080p for signed-in sessions, the TV apps get separate streams (up to 4K) unless the account
+        // to 1080p for signed-in sessions, the Samsung TV app gets separate streams (up to 4K) unless the account
         // is in an experiment that gives them DRM or SABR-only answers, and the embedded player plays many
         // age-restricted videos that allow embedding. All three are asked at once (FetchSignedIn); a run
         // takes about as long with one app as with several. None needs anything the account doesn't have.
         public static readonly string[] AuthVariants =
         {
             "youtube:player_client=web_safari",
-            "youtube:player_client=tv_downgraded,tv",
+            "youtube:player_client=tv_samsung", // YouTube turns away tv_downgraded ("The page needs to be reloaded")
             "youtube:player_client=web_embedded,web",
         };
 

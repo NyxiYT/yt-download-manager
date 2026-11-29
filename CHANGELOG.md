@@ -5,6 +5,12 @@ All notable changes to YT Download Manager are listed here. Versions follow
 
 ## [Unreleased]
 
+### Fixed
+
+- Age-restricted videos listed only up to 1080p (or 360p) for signed-in users, even when the video has 4K. YouTube
+  turned away the TV app the app asked as ("The page needs to be reloaded"); it now asks as the TV app yt-dlp uses
+  for signed-in users, and gets every quality up to 4K.
+
 ## [1.13.3] - 2026-11-29
 
 ### Fixed
