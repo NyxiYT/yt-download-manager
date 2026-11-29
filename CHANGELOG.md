@@ -5,6 +5,8 @@ All notable changes to YT Download Manager are listed here. Versions follow
 
 ## [Unreleased]
 
+## [1.13.4] - 2026-11-29
+
 ### Fixed
 
 - Age-restricted videos listed only up to 1080p (or 360p) for signed-in users, even when the video has 4K. YouTube
@@ -260,6 +262,7 @@ The first public release.
 
 - Resizing the Shorts picture-in-picture window from Chrome's own border no longer changes only one side.
 
+[1.13.4]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.13.4
 [1.13.3]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.13.3
 [1.13.2]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.13.2
 [1.13.0]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.13.0
