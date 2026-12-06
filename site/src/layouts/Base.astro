@@ -55,7 +55,7 @@ const faqLd = {
 };
 ---
 <!doctype html>
-<html lang="en" data-theme="dark" data-os="windows" data-motion="full">
+<html lang="en" class="overflow-x-clip" data-theme="dark" data-os="windows" data-motion="full">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -90,7 +90,7 @@ const faqLd = {
     <script is:inline>
       (function () {
         var d = document.documentElement;
-        d.classList.add('js');
+        d.classList.add('js'); d.setAttribute('data-js', '');
         var theme = null, motion = null;
         try { theme = localStorage.getItem('theme'); motion = localStorage.getItem('motion'); } catch (e) {}
         var sys = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
@@ -102,7 +102,7 @@ const faqLd = {
       })();
     </script>
   </head>
-  <body>
+  <body class="overflow-x-clip">
     <a href="#main" class="skip btn btn-primary btn-sm">Skip to content</a>
     <slot />
     <!-- Product stages are built at a fixed design size: this scales each to its box. A ResizeObserver reports the

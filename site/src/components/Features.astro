@@ -73,8 +73,15 @@ const rows = [['4320p', '8K'], ['2160p60', '4K'], ['1440p60', '2K'], ['1080p60',
 
 <style>
   .feats-head { margin-bottom: clamp(32px, 4vw, 48px); }
-  /* 3 x 2, then 2 columns, then 1. No sideways scrolling anywhere. */
-  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  /* A zigzag on wide screens: a wide card and a narrow one per row (1+2, 3+4, 5+6, the wide side alternating);
+     the wide card sets its picture beside its text. Then 2 columns, then 1. No sideways scrolling anywhere. */
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+  @media (min-width: 1024px) {
+    .card:nth-child(1), .card:nth-child(4), .card:nth-child(5) { grid-column: span 2; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-rows: 1fr; }
+    .card:nth-child(1) .frag, .card:nth-child(4) .frag, .card:nth-child(5) .frag { aspect-ratio: auto; min-height: 280px; margin: var(--space-md) 0 var(--space-md) var(--space-md); }
+    .card:nth-child(1) .card-text, .card:nth-child(4) .card-text, .card:nth-child(5) .card-text { align-content: end; padding: var(--space-xl); }
+    .card:nth-child(1) h3, .card:nth-child(4) h3, .card:nth-child(5) h3 { font-size: var(--text-2xl); }
+  }
   @media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 639px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   .card { position: relative; display: grid; grid-template-rows: auto 1fr; border-radius: var(--radius-l); background: var(--surface); border: 1px solid var(--line); overflow: hidden;
@@ -82,11 +89,11 @@ const rows = [['4320p', '8K'], ['2160p60', '4K'], ['1440p60', '2K'], ['1080p60',
   /* The spotlight: a soft blue light on the playing card's border. */
   .card[data-spot] { border-color: color-mix(in srgb, var(--accent) 55%, transparent);
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), 0 18px 60px -24px var(--accent-glow), inset 0 1px 0 color-mix(in srgb, var(--accent-hi) 25%, transparent); }
-  .card-text { padding: 18px 22px 22px; display: grid; gap: 6px; align-content: start; }
+  .card-text { padding: var(--space-md) var(--space-lg) var(--space-lg); display: grid; gap: var(--space-xs); align-content: start; }
   .card-text h3 { display: flex; align-items: center; gap: 10px; font-size: 1.375rem; letter-spacing: -0.025em; line-height: 1.1; }
   .card-text h3 :global(.ai) { color: var(--accent-hi); }
   .card-text p { color: var(--muted); font-size: 1rem; line-height: 1.5; }
-  .frag { position: relative; aspect-ratio: 4 / 3; margin: 14px 14px 0; border-radius: 16px; background: radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--accent) 16%, var(--surface-2)), var(--surface-2)); overflow: hidden;
+  .frag { position: relative; aspect-ratio: 4 / 3; margin: var(--space-md) var(--space-md) 0; border-radius: var(--radius-m); background: radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--accent) 16%, var(--surface-2)), var(--surface-2)); overflow: hidden;
     display: grid; place-items: center; padding: 22px; font-size: 1rem; color: var(--text); }
   .frag > div { width: 100%; max-width: 250px !important; }
   .frag .mono { font-size: 0.75rem; color: var(--muted); }
@@ -104,7 +111,7 @@ const rows = [['4320p', '8K'], ['2160p60', '4K'], ['1440p60', '2K'], ['1080p60',
   @keyframes fq { 0% { transform: translateY(132px); } 35% { transform: translateY(99px); } 60% { transform: translateY(33px); } 100% { transform: translateY(0); } }
 
   /* Keeps going: stops at a restart, then continues where it was */
-  .fr { width: 100%; max-width: 230px; display: grid; gap: 12px; justify-items: start; }
+  .fr { width: 100%; max-width: 230px; display: grid; gap: var(--space-sm); justify-items: start; }
   .fr-bar { width: 100%; height: 12px; border-radius: 6px; background: var(--line-2); overflow: hidden; }
   .fr-bar i { display: block; height: 100%; width: 100%; background: var(--accent); border-radius: 4px; transform-origin: 0 50%; transform: scaleX(0); }
   .fr-state { display: grid; } .fr-state > span { grid-area: 1 / 1; opacity: 0; }
@@ -118,7 +125,7 @@ const rows = [['4320p', '8K'], ['2160p60', '4K'], ['1440p60', '2K'], ['1080p60',
   @keyframes show-stay { from { opacity: 0; } to { opacity: 1; } }
 
   /* Fast: four parts at once */
-  .ff { width: 100%; max-width: 230px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .ff { width: 100%; max-width: 230px; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2xs); }
   .ff-seg { height: 44px; border-radius: 8px; background: var(--line-2); overflow: hidden; }
   .ff-seg i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
   .play .ff-seg i { animation: fill 2.4s calc(.2s + var(--k) * .08s) cubic-bezier(.4, 0, .3, 1) both; }
@@ -126,14 +133,14 @@ const rows = [['4320p', '8K'], ['2160p60', '4K'], ['1440p60', '2K'], ['1080p60',
   @keyframes fill { to { transform: scaleX(1); } }
 
   /* Your video comes first */
-  .fy { width: 100%; max-width: 230px; display: grid; gap: 8px; }
-  .fy-player { position: relative; height: 96px; border-radius: 8px; background: linear-gradient(160deg, #3c5a9e, #12203f 80%); overflow: hidden; }
-  :global([data-theme="light"]) .fy-player { background: linear-gradient(160deg, #c9d8fb, #8eaaf0 80%); }
-  .fy-buf { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(255 255 255 / 0.5); transform-origin: 0 50%; transform: scaleX(.7); }
-  .fy-head { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: #fff; transform-origin: 0 50%; transform: scaleX(.2); }
+  .fy { width: 100%; max-width: 230px; display: grid; gap: var(--space-xs); }
+  .fy-player { position: relative; height: 96px; border-radius: 8px; background: linear-gradient(160deg, var(--ft-1), var(--ft-2) 80%); overflow: hidden; }
+  :global([data-theme="light"]) .fy-player { background: linear-gradient(160deg, var(--ft-3), var(--ft-4) 80%); }
+  .fy-buf { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ft-5); transform-origin: 0 50%; transform: scaleX(.7); }
+  .fy-head { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--ft-6); transform-origin: 0 50%; transform: scaleX(.2); }
   .fy-row { display: flex; justify-content: space-between; }
-  .fy-ok { color: #4CC38A !important; }
-  :global([data-theme="light"]) .fy-ok { color: #0B6E41 !important; } /* 5.0:1 on the light card; the dark green was 2.2:1 */
+  .fy-ok { color: var(--ft-7) !important; }
+  :global([data-theme="light"]) .fy-ok { color: var(--ft-8) !important; } /* 5.0:1 on the light card; the dark green was 2.2:1 */
   .fy-dl { height: 12px; border-radius: 6px; background: var(--line-2); overflow: hidden; }
   .fy-dl i { display: block; height: 100%; width: 200%; background: repeating-linear-gradient(90deg, var(--accent) 0 10px, var(--accent-hi) 10px 20px); }
   .fy-slow { display: grid; } .fy-slow > span { grid-area: 1 / 1; } .fy-slow .b { opacity: 0; color: var(--accent-hi); }
@@ -151,11 +158,11 @@ const rows = [['4320p', '8K'], ['2160p60', '4K'], ['1440p60', '2K'], ['1080p60',
   .fm { width: 100%; max-width: 230px; display: grid; gap: 10px; padding: 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
   .fm-title { font-weight: 550; }
   .fm-chips { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.6875rem; font-weight: 600; }
-  .fm-chips > span { height: 20px; padding: 0 8px; border-radius: 10px; display: inline-flex; align-items: center; }
+  .fm-chips > span { height: 20px; padding: 0 var(--space-xs); border-radius: 10px; display: inline-flex; align-items: center; }
   .chip-age { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
-  .chip-st { display: inline-grid !important; padding: 0 !important; } .chip-st > span { grid-area: 1 / 1; height: 20px; padding: 0 8px; border-radius: 10px; display: inline-flex; align-items: center; }
+  .chip-st { display: inline-grid !important; padding: 0 !important; } .chip-st > span { grid-area: 1 / 1; height: 20px; padding: 0 var(--space-xs); border-radius: 10px; display: inline-flex; align-items: center; }
   .chip-st .a { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent-hi); }
-  .chip-st .b { background: color-mix(in srgb, #4CC38A 18%, transparent); color: #6fd6a0; opacity: 0; }
+  .chip-st .b { background: color-mix(in srgb, var(--ft-7) 18%, transparent); color: var(--ft-9); opacity: 0; }
   .fm-bar { height: 6px; border-radius: 3px; background: var(--line-2); overflow: hidden; }
   .fm-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(.1); }
   .play .fm-bar i { animation: fill 3s .2s cubic-bezier(.4, 0, .3, 1) both; }
@@ -163,7 +170,7 @@ const rows = [['4320p', '8K'], ['2160p60', '4K'], ['1440p60', '2K'], ['1080p60',
   @keyframes show-out2 { to { opacity: 0; } }
 
   /* Updates itself */
-  .fu { width: 100%; max-width: 240px; display: grid; gap: 8px; }
+  .fu { width: 100%; max-width: 240px; display: grid; gap: var(--space-xs); }
   .fu-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 0.8125rem; }
   .fu-btn { display: inline-grid; place-items: center; min-width: 74px; height: 30px; border-radius: 8px; background: var(--accent-fill); color: var(--on-accent); font-weight: 600; font-size: 0.75rem; }
   .fu-btn > span { grid-area: 1 / 1; }
@@ -178,16 +185,16 @@ const rows = [['4320p', '8K'], ['2160p60', '4K'], ['1440p60', '2K'], ['1080p60',
   .play .fu-dot { animation: dot .4s 2.5s both; }
   @keyframes toast-in { from { opacity: 0; transform: translateY(-10px); } }
   @keyframes press { 50% { transform: scale(.92); } }
-  @keyframes dot { to { background: #4CC38A; box-shadow: 0 0 0 3px color-mix(in srgb, #4CC38A 30%, transparent); } }
+  @keyframes dot { to { background: var(--ft-7); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ft-7) 30%, transparent); } }
 
-  .chips { list-style: none; margin: clamp(28px, 4vw, 40px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); font-size: 0.9375rem; color: var(--text);
+  .chips { list-style: none; margin: clamp(28px, 4vw, var(--space-xl)) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: var(--space-xs); height: 40px; padding: 0 var(--space-md) 0 var(--space-sm); border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); font-size: 0.9375rem; color: var(--text);
     transition: border-color .2s, transform .3s var(--ease-out); }
   .chip:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
   .chip :global(.ai) { width: 18px; height: 18px; color: var(--accent-hi); }
   /* Page-level hooks (.js, the motion setting) sit on <html>: :global, or Astro's scoping makes them never match. */
-  :global(.js) .chips .chip { opacity: 0; transform: translateY(10px); }
-  :global(.js) .chips.play .chip { opacity: 1; transform: none; transition: opacity .5s var(--ease-out), transform .5s var(--ease-out), border-color .2s; transition-delay: calc(var(--i) * 60ms); }
+  :global([data-js]) .chips .chip { opacity: 0; transform: translateY(10px); }
+  :global([data-js]) .chips.play .chip { opacity: 1; transform: none; transition: opacity .5s var(--ease-out), transform .5s var(--ease-out), border-color .2s; transition-delay: calc(var(--i) * 60ms); }
   :global([data-motion="reduced"]) .chips .chip { opacity: 1 !important; transform: none !important; }
 </style>
 

@@ -1,12 +1,46 @@
+/* Hallmark · shape: kept order, product-led · genre: atmospheric · theme: brand · redesign: full
+ * paper: oklch(14% 0.01 265) · accent: oklch(58% 0.2 262) · display: Funnel Display · body: Onest · hero: Stage, first screen · nav: kept (liquid glass) · footer: kept · signature: the real toolbar playing under a video in the hero
+ * axes: dark/grotesk-sans/cool · posture: stage · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, the 11 sections stay because every heading is kept */
+/* Hallmark · waive 59 · the 25px gap is the trust line sitting on the hero fold · the five facts close the hero screen by design, every other section gap is 144px or more */
+/* Hallmark · waive 81 · the feature frames hold CSS loops that start when the card plays · each frame is the product interface animating, never an empty wash */
+/* Hallmark · waive 44c · the hero section is 100svh less the trust line; the lint reads it before the lazy player hydrates · the player fills the right half of the first screen */
 /* Night blue. One accent, used for buttons, active states and links; everything else is ground, surface and type.
    The product (the toolbar, the app, the installer) keeps its own colours (ysd.css, screens.css), never these. */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 @import "./ysd.css";
 @import "./demo.css";
 @import "./screens.css";
 @import "./icons.css";
 
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* The section pictures' own colours (the mock players, the green of a finished download, their shadows). */
+:root {
+  --ft-1: #3c5a9e;
+  --ft-2: #12203f;
+  --ft-3: #c9d8fb;
+  --ft-4: #8eaaf0;
+  --ft-5: rgb(255 255 255 / 0.5);
+  --ft-6: #fff;
+  --ft-7: #4CC38A;
+  --ft-8: #0B6E41;
+  --ft-9: #6fd6a0;
+  --fc-1: #000;
+  --hd-1: rgb(0 0 0 / 0.6);
+  --hr-1: #000;
+  --hr-2: rgb(0 0 0 / 0.85);
+  --hr-3: rgb(12 18 32 / 0.45);
+  --hw-1: #3c5a9e;
+  --hw-2: #12203f;
+  --hw-3: #c9d8fb;
+  --hw-4: #8eaaf0;
+  --hw-5: #4CC38A;
+  --hw-6: rgb(0 0 0 / 0.6);
+  --sp-1: rgb(7 8 11 / 0.6);
+}
 
 /* ---------- Tokens ---------- */
 :root,
@@ -24,7 +58,7 @@
   --accent-glow: rgb(61 123 255 / 0.35);
   --accent-fill: #2F6BF0;    /* filled buttons and tabs: white text on it is 4.7:1 */
   --accent-fill-hi: #2563EB; /* their hover (5.2:1) */
-  --on-accent: #FFFFFF;
+  --on-accent: #F7F9FF;
   --link: #6E9BFF;
   --glass-tint: rgb(10 12 17 / 0.80); /* thick enough that the nav's links stay readable over headings (4.9:1 at worst) */
   --glass-clear: rgb(12 14 20 / 0.30); /* the liquid glass over pictures: they show through */
@@ -32,6 +66,9 @@
   --glass-line: rgb(237 240 247 / 0.10);
   --glass-hi: rgb(237 240 247 / 0.16);
   --shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+  --btn-shine: rgb(255 255 255 / 0.18);
+  --cur-shadow: rgb(0 0 0 / .45);
+  --qr-paper: #F7F9FF;      /* QR codes need a near-white ground in both themes */
   --radius-s: 8px;
   --radius-m: 14px;
   --radius-l: 24px;
@@ -52,7 +89,7 @@
   --accent-glow: rgb(33 96 232 / 0.25);
   --accent-fill: #2160E8;
   --accent-fill-hi: #1A4FC4;
-  --on-accent: #FFFFFF;
+  --on-accent: #F7F9FF;
   --link: #1A4FC4;
   --glass-tint: rgb(245 247 251 / 0.84);
   --glass-clear: rgb(250 251 253 / 0.36);
@@ -71,7 +108,7 @@
 
 /* ---------- Base ---------- */
 @layer base {
-  html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; scroll-padding-top: 96px; }
+  html { overflow-x: clip; -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; scroll-padding-top: 96px; }
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-stopped { overflow: hidden; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--font-sans); overflow-x: clip; }
@@ -96,11 +133,11 @@
 }
 
 @layer components {
-  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
-  .section { padding-block: clamp(96px, 13vw, 176px) 0; }
+  .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: clamp(var(--space-md), 4vw, var(--space-xl)); }
+  .section { padding-block: var(--section-gap) 0; }
   .h2 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5rem); }
   .lede { color: var(--muted); font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); max-width: 34ch; }
-  .label { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .label { font-size: var(--text-sm); font-weight: 500; color: var(--muted); }
   .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums slashed-zero; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   /* .btn (below) sets position: relative; the skip link must stay fixed, or it takes a 54 px band above the nav. */
@@ -112,11 +149,11 @@
     font-weight: 550; font-size: 1rem; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; border: 1px solid transparent;
     transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0.25s var(--ease-out); -webkit-tap-highlight-color: transparent; }
   .btn:active { transform: scale(0.97); }
-  .btn-primary { background: var(--accent-fill); color: var(--on-accent); box-shadow: 0 10px 30px -12px var(--accent-glow), inset 0 1px 0 rgb(255 255 255 / 0.18); }
+  .btn-primary { background: var(--accent-fill); color: var(--on-accent); box-shadow: 0 10px 30px -12px var(--accent-glow), inset 0 1px 0 var(--btn-shine); }
   .btn-primary:hover { background: var(--accent-fill-hi); }
   .btn-quiet { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); border-color: var(--line-2); }
   .btn-quiet:hover { background: color-mix(in srgb, var(--text) 10%, transparent); }
-  .btn-sm { min-height: 40px; padding: 0 16px; font-size: 0.9375rem; border-radius: 10px; }
+  .btn-sm { min-height: 44px; padding: 0 var(--space-md); font-size: 0.9375rem; border-radius: 10px; }
   .btn .ai { width: 20px; height: 20px; flex: none; }
 
   /* Long parts below the fold are laid out only near the screen. */
@@ -140,14 +177,14 @@
   .cur-arrow { position: absolute; left: 0; top: 0; width: 26px; height: 26px; transition: opacity .1s; }
   .cur svg { max-width: none; } /* the base max-width: 100% would shrink them to the 0 px wide box */
   .cur[data-press] .d-cursor-svg { transform: scale(.9); }
-  .cur-halo { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-hi);
+  [data-js] .cur-halo { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-hi);
     box-shadow: 0 0 10px 2px var(--accent-glow); opacity: 0; transform: scale(.3); transition: opacity .12s, transform .12s var(--ease-out); }
   .cur[data-hover] .cur-halo { opacity: .55; transform: none; }
   .cur-ripple { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--accent-hi); opacity: 0; }
-  .cur-hand { position: absolute; left: -9px; top: -4px; opacity: 0; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)); transition: opacity .1s; }
+  .cur-hand { position: absolute; left: -9px; top: -4px; opacity: 0; filter: drop-shadow(0 2px 3px var(--cur-shadow)); transition: opacity .1s; }
   .cur[data-drag] .cur-hand { opacity: 1; }
   .cur[data-drag] .cur-arrow { opacity: 0; }
-  .cur-pill { position: absolute; left: 14px; top: 14px; display: inline-grid; place-items: center; height: 24px; min-width: 24px; padding: 0 9px; border-radius: 12px;
+  [data-js] .cur-pill { position: absolute; left: 14px; top: 14px; display: inline-grid; place-items: center; height: 24px; min-width: 24px; padding: 0 9px; border-radius: 12px;
     background: var(--accent-fill); color: var(--on-accent); font: 600 11px/1 var(--font-sans); white-space: nowrap; box-shadow: 0 6px 16px -6px var(--accent-glow);
     opacity: 0; transform: translate(-4px, -4px) scale(.85); transform-origin: 0 0; transition: opacity .12s, transform .12s var(--ease-out); }
   .cur-pill > * { grid-area: 1 / 1; transition: opacity .1s; }

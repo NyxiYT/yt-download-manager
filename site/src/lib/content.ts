@@ -39,12 +39,11 @@ export const nav = [
 export const navDownload = 'Download';
 
 export const hero = {
-  eyebrow: 'Free for Windows · Open source',
   title: ['Save any YouTube video.', 'Up to 8K.'],
-  sub: 'A download button under every video. Pick the quality, click, done.',
+  sub: 'A download button under every video. Pick the quality and click.',
   primary: 'Download for Windows',
   secondary: 'Watch it work',
-  small: 'Windows 10 and 11 · Chrome, Edge, Brave, Opera, Vivaldi',
+  small: 'Free and open source. Windows 10 and 11 with Chrome, Edge, Brave, Opera or Vivaldi.',
   // Linux or macOS: the extension on its own. Phones: the page is for a PC.
   extension: 'Get the browser extension',
   phone: 'Open this page on your PC',
@@ -74,7 +73,7 @@ export const how = {
     { id: 'app', name: 'Windows app', text: 'Downloads in the background, even after you close the tab.' },
     { id: 'folder', name: 'Your folder', text: 'Files land in Downloads, or wherever you choose.' },
   ],
-  foot: 'They find each other on their own.',
+  foot: 'The extension finds the app by itself.',
   // The app window's own words (manager/YTDownloadManager/Ui/Strings.cs: HomeNotConnected, HomeConnected).
   before: 'Not connected',
   after: 'Connected',
@@ -88,7 +87,7 @@ export const features = {
     { id: 'fast', title: 'Fast', text: 'Big files download in several parts at once.' },
     { id: 'yield', title: 'Your video comes first', text: 'Downloads slow down so your video never stutters.' },
     { id: 'members', title: 'Members and age-restricted', text: 'If your account can watch it, the app can save it.' },
-    { id: 'update', title: 'Updates itself', text: 'One click installs new versions. The extension follows.' },
+    { id: 'update', title: 'Updates itself', text: 'Click once to install a new version. The extension updates with it.' },
   ],
   chips: ['Thumbnails', 'Subtitles', 'Screenshots', 'Shorts in picture-in-picture', 'Big Picture', 'Loop', 'Light or dark'],
 } as const;

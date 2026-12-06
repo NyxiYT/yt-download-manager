@@ -26,8 +26,8 @@ const mask = `tm-cut-${where}`;
 </div>
 
 <style>
-  .tg { display: flex; align-items: center; gap: 2px; }
-  .tg-btn { position: relative; display: inline-flex; align-items: center; gap: 12px; border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 10px; transition: color .15s, background-color .15s; }
+  .tg { display: flex; align-items: center; gap: var(--space-3xs); }
+  .tg-btn { position: relative; display: inline-flex; align-items: center; gap: var(--space-sm); border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 10px; transition: color .15s, background-color .15s; }
   .tg-nav .tg-btn { justify-content: center; width: 40px; height: 40px; }
   .tg-btn:hover { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
   .tg-btn[aria-pressed="true"] { color: var(--accent-hi); }
@@ -45,7 +45,7 @@ const mask = `tm-cut-${where}`;
   .tm-cut { transform: translate(9px, -9px); }
   :global([data-theme="light"]) .tm-core { transform: scale(1); }
   :global([data-theme="light"]) .tm-cut { transform: none; }
-  :global([data-theme="light"]) .tm-rays { transform: rotate(-60deg) scale(0.4); opacity: 0; }
+  :global([data-js][data-theme="light"]) .tm-rays { transform: rotate(-60deg) scale(0.4); opacity: 0; }
   .tg-btn:hover .tm-rays { transform: rotate(30deg); }
   :global([data-theme="light"]) .tg-btn:hover .tm-core { transform: scale(1) rotate(-12deg); }
 
@@ -58,6 +58,6 @@ const mask = `tm-cut-${where}`;
   [aria-pressed="true"] .mo-ball { transform: translateX(-3.5px); }
 
   /* Phone menu: full rows with their label. */
-  .tg-sheet { flex-direction: column; align-items: stretch; gap: 0; margin-top: 4px; }
-  .tg-sheet .tg-btn { width: 100%; padding: 14px 12px; border-top: 1px solid var(--line); border-radius: 0; font-size: 1.0625rem; color: var(--text); text-align: left; }
+  .tg-sheet { flex-direction: column; align-items: stretch; gap: 0; margin-top: var(--space-2xs); }
+  .tg-sheet .tg-btn { width: 100%; padding: 14px var(--space-sm); border-top: 1px solid var(--line); border-radius: 0; font-size: 1.0625rem; color: var(--text); text-align: left; }
 </style>

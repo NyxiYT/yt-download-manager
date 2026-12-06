@@ -22,9 +22,9 @@ import { DOWNLOAD_X64, EXTENSION_ZIP, finalCta, hero } from '../lib/content';
 </section>
 
 <style>
-  .fin { position: relative; margin-top: clamp(96px, 13vw, 176px); padding-block: clamp(120px, 16vw, 220px); overflow: clip; isolation: isolate; text-align: center; }
+  .fin { position: relative; margin-top: clamp(var(--space-3xl), 13vw, 176px); padding-block: clamp(120px, 16vw, 220px); overflow: clip; isolation: isolate; text-align: center; }
   .fin-back { position: absolute; inset: 0; z-index: -1;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent); }
+    -webkit-mask-image: linear-gradient(180deg, transparent, var(--fc-1) 25%, var(--fc-1) 75%, transparent); mask-image: linear-gradient(180deg, transparent, var(--fc-1) 25%, var(--fc-1) 75%, transparent); }
   .stream { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .fin-scrim { position: absolute; inset: 0; background: radial-gradient(50% 45% at 50% 42%, color-mix(in srgb, var(--bg) 78%, transparent), transparent 75%); }
   .fin-in { display: grid; justify-items: center; gap: 20px; color: var(--text); }

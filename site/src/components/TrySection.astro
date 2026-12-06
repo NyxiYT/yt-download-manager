@@ -19,18 +19,18 @@ import { cover, film } from '../lib/media';
 </section>
 
 <style>
-  .try-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; margin-bottom: clamp(32px, 4vw, 48px); }
+  .try-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-lg) 48px; flex-wrap: wrap; margin-bottom: clamp(32px, 4vw, 48px); }
   .try-head .lede { padding-bottom: 0.5rem; }
   :global(.try) { display: grid; gap: 18px; }
-  :global(.try-tabs) { display: inline-flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); justify-self: start; max-width: 100%; }
+  :global(.try-tabs) { display: inline-flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: none; padding: var(--space-2xs); border-radius: 14px; background: var(--surface); border: 1px solid var(--line); justify-self: start; max-width: 100%; }
   :global(.try-tab) { flex: none; height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: none; color: var(--muted); font-weight: 550; font-size: 0.9375rem; cursor: pointer; transition: color 0.15s, background-color 0.2s; }
   :global(.try-tab:hover) { color: var(--text); }
   :global(.try-tab[data-state="active"]) { background: var(--accent-fill); color: var(--on-accent); }
-  :global(.try-panel) { display: grid; gap: 16px; max-width: 1040px; }
+  :global(.try-panel) { display: grid; gap: var(--space-md); max-width: 1040px; }
   :global(.try-panel:focus-visible) { outline-offset: 6px; }
-  :global(.try-foot) { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  :global(.try-foot) { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
   :global(.try-caption) { color: var(--muted); font-size: 1rem; }
-  :global(.try-resume) { flex: none; color: var(--accent-hi); font-size: 0.8125rem; opacity: 0; transform: translateY(4px); transition: opacity .25s var(--ease-out), transform .25s var(--ease-out); }
+  :global([data-js] .try-resume) { flex: none; color: var(--accent-hi); font-size: 0.8125rem; opacity: 0; transform: translateY(4px); transition: opacity .25s var(--ease-out), transform .25s var(--ease-out); }
   :global(.try-resume[data-on]) { opacity: 1; transform: none; }
-  @media (max-width: 520px) { :global(.try-tab) { padding: 0 12px; } }
+  @media (max-width: 520px) { :global(.try-tab) { padding: 0 var(--space-sm); } }
 </style>
