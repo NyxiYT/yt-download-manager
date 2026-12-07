@@ -1,0 +1,60 @@
+name: Build
+
+# Builds what a release ships: both installers, the extension zip and the userscript, into the "dist"
+# artifact. Checks the extension first (lint, generated files up to date, every file parses). Used by
+# release.yml and compat.yml. Downloads of yt-dlp, FFmpeg and the JavaScript runtimes are cached by
+# manager/components.lock.json; fetch-components.ps1 checks each one against it again either way.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/cache@v4
+        with:
+          path: manager/vendor/dl
+          key: components-${{ hashFiles('manager/components.lock.json') }}
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ hashFiles('manager/**/*.csproj') }}
+
+      - name: Check the extension
+        shell: pwsh
+        run: |
+          npm ci --no-fund --no-audit
+          npm run lint
+          if ($LASTEXITCODE) { throw 'lint failed' }
+          python extension-build/convert.py
+          git diff --exit-code -- extension/content
+          if ($LASTEXITCODE) { throw 'extension/content is out of date: run python extension-build/convert.py' }
+          foreach ($f in Get-ChildItem extension -Recurse -Filter *.js) { node --check $f.FullName; if ($LASTEXITCODE) { throw "$($f.Name) has a syntax error" } }
+
+      - name: Build
+        shell: cmd
+        run: manager\build.cmd
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7

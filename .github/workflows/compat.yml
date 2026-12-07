@@ -5,10 +5,22 @@ name: Compatibility
 # 32-bit installers), and the browser extension in Chrome, Edge, Brave, Opera, Vivaldi and Chromium on Ubuntu
 # 22.04 and 24.04, Debian 12, Fedora, Arch and Linux Mint, as distribution packages, Snap and Flatpak, on X11
 # and Wayland, and under GNOME and KDE. Firefox is linted. Each run leaves a result file; the report job
-# merges them into a table. Runs before every release (release.yml publishes only when this passes), every
-# Monday, and on demand.
+# merges them into a table. About 130 runner minutes, so not part of a release (release.yml builds, runs the
+# smoke test and publishes): it runs on pull requests that change what ships, every Monday, and on demand
+# (run it by hand before tagging a release that changes the app or the extension).
 on:
-  workflow_call:
+  pull_request:
+    paths:
+      - "manager/**"
+      - "extension/**"
+      - "extension-build/**"
+      - "yt-standalone-downloader.user.js"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/compat/**"
+      - ".github/smoke-test.ps1"
+      - ".github/workflows/build.yml"
+      - ".github/workflows/compat.yml"
   workflow_dispatch:
   schedule:
     - cron: "17 4 * * 1"
@@ -16,39 +28,14 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same pull request replaces the run in progress.
+concurrency:
+  group: compat-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
-    runs-on: windows-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 8.0.x
-
-      - name: Check the extension
-        shell: pwsh
-        run: |
-          npm ci --no-fund --no-audit
-          npm run lint
-          if ($LASTEXITCODE) { throw 'lint failed' }
-          python extension-build/convert.py
-          git diff --exit-code -- extension/content
-          if ($LASTEXITCODE) { throw 'extension/content is out of date: run python extension-build/convert.py' }
-          foreach ($f in Get-ChildItem extension -Recurse -Filter *.js) { node --check $f.FullName; if ($LASTEXITCODE) { throw "$($f.Name) has a syntax error" } }
-
-      - name: Build
-        shell: cmd
-        run: manager\build.cmd
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist/
-          retention-days: 7
+    uses: ./.github/workflows/build.yml
 
   windows:
     needs: build

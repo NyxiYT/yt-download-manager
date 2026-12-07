@@ -1,9 +1,10 @@
 name: Release
 
-# A version tag (v1.6.0) checks the versions, then runs compat.yml: it builds both installers, the extension zip
-# and the userscript, and installs and runs them on every supported version of Windows, Linux distribution and
-# browser. Only when every one of those runs passes are the same files published. Then packages.yml updates
-# Scoop and winget. Installed apps notice the new release on their own.
+# A version tag (v1.6.0) checks the versions, builds both installers, the extension zip and the userscript
+# (build.yml), installs each installer and checks that it works (smoke-test.ps1), then publishes those same
+# files with their signed checksums. Then packages.yml updates Scoop and winget. Installed apps notice the new
+# release on their own. The full compatibility matrix (compat.yml) runs on pull requests, every Monday and
+# on demand, not here: run it by hand before tagging a release that changes the app or the extension.
 on:
   push:
     tags: ["v*.*.*"]
@@ -11,9 +12,15 @@ on:
 permissions:
   contents: read
 
+# One release at a time per tag; a run that has started publishing is never cancelled.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   versions:
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     outputs:
       version: ${{ steps.check.outputs.version }}
     steps:
@@ -31,14 +38,45 @@ jobs:
             if ($have -ne $v) { throw "$p has version $have, the tag says $v" }
           }
           if (-not (Select-String -Path CHANGELOG.md -SimpleMatch "## [$v]" -Quiet)) { throw "CHANGELOG.md has no entry for $v" }
+          # The extension has its own version; its manifest and the userscript must agree on it.
+          $m = Get-Content extension/manifest.json -Raw | ConvertFrom-Json
+          if ($m.manifest_version -ne 3 -or -not $m.version) { throw 'extension/manifest.json is not a Manifest V3 file with a version' }
+          $us = (Select-String -Path yt-standalone-downloader.user.js -Pattern '^// @version\s+(\S+)').Matches[0].Groups[1].Value
+          if ($us -ne $m.version) { throw "The userscript has version $us, extension/manifest.json $($m.version)" }
           "version=$v" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
 
-  compat:
+  build:
     needs: versions
-    uses: ./.github/workflows/compat.yml
+    uses: ./.github/workflows/build.yml
+
+  # Each installer installs, its tools run and are built for its kind of Windows, the app starts, answers
+  # with the tag's version and carries this extension, and it uninstalls cleanly.
+  smoke:
+    needs: [versions, build]
+    strategy:
+      matrix:
+        arch: [x64, x86]
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      VERSION: ${{ needs.versions.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Smoke test
+        shell: pwsh
+        run: ./.github/smoke-test.ps1 -Setup "dist/YTDownloadManager-Setup-${{ matrix.arch }}.exe" -Arch ${{ matrix.arch }}
 
   publish:
-    needs: [versions, compat]
+    needs: [versions, smoke]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -52,11 +90,27 @@ jobs:
         with:
           persist-credentials: false
 
-      # The files the compatibility runs tested.
+      # The files the smoke test installed.
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist
+
+      - name: Check the packages
+        shell: pwsh
+        run: |
+          $ext = (Get-Content extension/manifest.json -Raw | ConvertFrom-Json).version
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead("$PWD/dist/YTStandaloneDownloader-Extension.zip")
+          try {
+            $entry = $zip.Entries | Where-Object FullName -eq 'manifest.json'
+            if (-not $entry) { throw 'The extension zip has no manifest.json at its top' }
+            $r = [IO.StreamReader]::new($entry.Open())
+            try { $zv = ($r.ReadToEnd() | ConvertFrom-Json).version } finally { $r.Dispose() }
+          } finally { $zip.Dispose() }
+          if ($zv -ne $ext) { throw "The extension zip carries version $zv, extension/manifest.json $ext" }
+          if ((Get-FileHash dist/yt-standalone-downloader.user.js).Hash -ne (Get-FileHash yt-standalone-downloader.user.js).Hash) { throw 'dist has another userscript than the tag' }
+          "extension $ext and the userscript match the tag"
 
       - name: Checksums
         shell: pwsh

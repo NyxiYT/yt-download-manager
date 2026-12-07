@@ -1,17 +1,24 @@
 name: Checks
 
 # Every push and pull request: the JavaScript lint, the generated extension files, the app's build
-# (with the code style rules) and its tests. Releases run their own, fuller workflow. Started by hand too:
-# components.yml does that for its pull requests, which GitHub doesn't check on its own (they are opened
-# with the workflow's token).
+# (with the code style rules) and its tests. Changes to the website and documentation alone don't start it.
+# Releases run their own workflow. Started by hand too: components.yml does that for its pull requests,
+# which GitHub doesn't check on its own (they are opened with the workflow's token).
 on:
   push:
     branches: [main]
+    paths-ignore: ["site/**", "docs/**", "**/*.md"]
   pull_request:
+    paths-ignore: ["site/**", "docs/**", "**/*.md"]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# A newer push to the same branch or pull request replaces the run in progress.
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   checks:
@@ -25,6 +32,16 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ hashFiles('manager/**/*.csproj') }}
 
       - name: Lint the JavaScript
         shell: pwsh
