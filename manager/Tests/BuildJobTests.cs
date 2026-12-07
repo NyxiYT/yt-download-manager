@@ -234,6 +234,22 @@ namespace YTDM.Tests
         }
 
         [TestMethod]
+        public void KeepsTheAudioTrackInOneSpelling()
+        {
+            var j = Build(Audio("mp3", "\"audio\":\"lang=de:acont=dubbed:drc=1\""));
+            Assert.AreEqual("acont=dubbed:lang=de", j.Opts["audio"]);
+            Assert.AreEqual("aqz-KE-bpKQ|a|||acont=dubbed:lang=de", j.Dedupe); // another language is another download
+            Assert.IsFalse(Build(Audio("thumb", "\"thumb\":\"hqdefault\",\"audio\":\"acont=dubbed:lang=de\"")).Opts.ContainsKey("audio"));
+            Assert.IsFalse(Build(Audio("mp3", "")).Opts.ContainsKey("audio"));
+        }
+
+        [DataTestMethod]
+        [DataRow("\"audio\":\"acont=dubbed:lang=de/../x\"")]
+        [DataRow("\"audio\":\"lang=de\\nx=1\"")]
+        [DataRow("\"audio\":\"lang=d e\"")]
+        public void RefusesBadAudioTracks(string opts) => Refused(Audio("mp3", opts));
+
+        [TestMethod]
         public void LongTextsAreCut()
         {
             var b = Json.ParseObj(Video());

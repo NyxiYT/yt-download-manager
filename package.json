@@ -4,7 +4,7 @@
   "description": "Development tools only: the project itself has no npm dependencies.",
   "scripts": {
     "lint": "eslint .",
-    "test": "node --test extension-build/test/service-worker.test.js"
+    "test": "node --test extension-build/test/service-worker.test.js extension-build/test/tracks.test.js"
   },
   "devDependencies": {
     "eslint": "^9.39.5",

@@ -55,9 +55,12 @@ YT Download Manager has two parts that work together:
   where YouTube offers them. The highest one is picked for you. 1440p, 4K and 8K need the Windows app (see
   [compatibility](#system-requirements-and-compatibility)).
 - **YouTube to MP3.** Save just the audio as MP3 or M4A (with the video's picture as cover art, if you like), Opus or WAV.
+- **The language you hear.** On videos with several audio tracks (dubbed, original, audio description), the
+  download has the one the player is playing.
 - **Only the part you need.** Set a start and end time to download a short clip instead of the whole video.
 - **Thumbnails.** Save a video's preview picture in full size. Shorts also offer their tall portrait picture.
-- **Subtitles.** Save the video's subtitles as a file.
+- **Subtitles.** Save the video's subtitles as a file: the track on screen is picked for you, also when the
+  player translates it. The player and its captions don't change while you download.
 - **Screenshots.** Save the exact frame you are watching as a picture.
 - **YouTube Shorts.** Every Short gets a Download button beside it, with the same choices as normal videos.
 - **Age-restricted and members-only videos.** If your YouTube account may watch a video, the app can download

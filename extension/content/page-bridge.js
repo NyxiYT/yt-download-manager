@@ -1,6 +1,7 @@
 // Runs in YouTube's own JavaScript world (the manifest's "world": "MAIN") and answers the content
 // script's few questions that only YouTube's scripts can: its config (visitor data), the player's
-// caption list and caption token (and loading a track), the Appearance switch, opening a Short, and the picture-in-picture window's previous and
+// caption list and caption token (and loading a track unseen), the audio and caption tracks it plays, the
+// Appearance switch, opening a Short, and the picture-in-picture window's previous and
 // next buttons on Shorts. Requests and answers are JSON strings in DOM events, which both worlds see
 // synchronously. Only the operations below exist; nothing else is reachable.
 (() => {
@@ -31,11 +32,21 @@
 
   const ops = {
     captionPot: (vid) => pots.get(String(vid)) || null,
-    // The player loads a caption track for a moment, which makes it ask with its token; its captions go back.
+    // The last way to the token: the player loads the track for a moment, unseen (its caption window and the CC
+    // button kept as it was), which makes it ask with its token. Its captions and the viewer's caption settings
+    // (YouTube keeps them in localStorage) go back to how they were.
     primeCaptions: (lang) => {
       const p = player();
       if (!p?.loadModule || !p.setOption || !/^[\w-]{1,32}$/.test(String(lang))) return false;
       const was = p.getOption?.('captions', 'track');
+      const saved = Object.keys(localStorage).filter((k) => k.startsWith('yt-player-caption')).map((k) => [k, localStorage.getItem(k)]);
+      const hide = document.createElement('style');
+      hide.textContent = '.ytp-caption-window-container{visibility:hidden!important}.ytp-subtitles-button:not(.ysd-cc-stand-in){display:none!important}';
+      // The CC button would show the track switched on: a copy of it as it is now stands in meanwhile.
+      const cc = p.querySelector('.ytp-subtitles-button');
+      const stand = cc?.cloneNode(true);
+      if (stand) { stand.classList.add('ysd-cc-stand-in'); stand.removeAttribute('id'); stand.addEventListener('click', () => cc.click()); cc.after(stand); }
+      document.head.append(hide);
       p.loadModule('captions');
       p.setOption('captions', 'track', { languageCode: String(lang) });
       setTimeout(() => {
@@ -43,8 +54,24 @@
           if (was?.languageCode) p.setOption('captions', 'track', was);
           else p.unloadModule?.('captions');
         } catch { /* the player has moved on */ }
-      }, 2500);
+        setTimeout(() => {
+          for (const k of Object.keys(localStorage)) if (k.startsWith('yt-player-caption')) localStorage.removeItem(k);
+          for (const [k, v] of saved) localStorage.setItem(k, v);
+          hide.remove();
+          stand?.remove();
+        }, 300);
+      }, 1200);
       return true;
+    },
+    // What the player plays and shows: the audio track's id ("251;" + its tags, base64-coded) and the caption
+    // track on screen (null with captions off).
+    tracks: () => {
+      const p = player();
+      const c = p?.getOption?.('captions', 'track');
+      return {
+        audio: String(p?.getAudioTrack?.()?.id || ''),
+        caption: c?.languageCode ? { lang: String(c.languageCode), vss: String(c.vss_id || ''), tlang: String(c.translationLanguage?.languageCode || ''), tname: String(c.translationLanguage?.languageName || '') } : null,
+      };
     },
     ytcfg: (key) => window.ytcfg?.get?.(String(key)),
     captions: () => document.querySelector(location.pathname.startsWith('/shorts/') ? '#shorts-player' : '#movie_player')

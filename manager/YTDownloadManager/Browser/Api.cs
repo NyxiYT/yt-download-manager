@@ -541,6 +541,13 @@ namespace YTDM
                     break;
             }
             if (src.Bool("auth")) opts["auth"] = true; // only available to the signed-in user
+            // The audio track playing in the browser (YouTube's tags for it, "acont=dubbed:lang=de").
+            var track = Media.NormTrack(src.Str("audio"));
+            if (track.Length > 0 && kind != "thumb" && kind != "subs")
+            {
+                if (!Regex.IsMatch(track, "^[A-Za-z0-9=:._-]{1,100}\\z")) throw new ApiError(400, "errGeneric");
+                opts["audio"] = track;
+            }
             var trim = src.Obj("trim");
             string trimKey = "";
             if (trim != null && kind != "thumb" && kind != "subs")
@@ -552,6 +559,7 @@ namespace YTDM
             }
             var dedupe = string.Join("|", vid, key, trimKey, opts.Str("subFormat") ?? "");
             if (opts.ContainsKey("cover") && !opts.Bool("cover")) dedupe += "|plain"; // another file than the one with a cover
+            if (opts.ContainsKey("audio")) dedupe += "|" + opts.Str("audio"); // another language is another file
             return new Job
             {
                 Id = Rand.Id(), Vid = vid, Kind = kind, Key = key, Opts = opts, At = Time.Now,

@@ -484,30 +484,90 @@
     return !!page('primeCaptions', lang);
   }
   const POT_KEYS = ['pot', 'potc', 'c', 'cver', 'cplayer', 'cos', 'cosver', 'cplatform'];
-  // The link for a subtitle track as YouTube's player would ask for it: the page player's own track (its client
-  // is the one the token is for) with the token, in format `fmt`. Without the player's track (another video
-  // than the one open) the track's own link stays as it is.
-  async function subsUrl(vid, track, fmt, ctl) {
-    const own = vid === videoId() ? pageCaptions().find((t) => t.languageCode === track.lang && (t.kind === 'asr') === !!track.auto) : null;
-    let pot = own ? captionPot(vid) : null;
-    if (own && !pot && primeCaptions(track.lang)) {
-      for (let i = 0; i < 24 && !(pot = captionPot(vid)); i++) await sleep(250, ctl);
-    }
+  // The link for a subtitle track: the page player's own track when it is this video (its client is the one a
+  // token is for), in format `fmt`, translated when `track.tlang` says so, with the token when `pot` is given.
+  function subsUrl(vid, track, fmt, pot) {
+    const own = vid === videoId() ? pageCaptions().find((t) => (track.vss ? t.vssId === track.vss : t.languageCode === track.lang && (t.kind === 'asr') === !!track.auto)) : null;
     const u = new URL(own ? own.baseUrl : track.baseUrl, location.href);
     if (pot) {
       const got = new URL(pot).searchParams;
       for (const k of POT_KEYS) if (got.has(k)) u.searchParams.set(k, got.get(k));
     }
+    if (track.tlang) u.searchParams.set('tlang', track.tlang);
     u.searchParams.set('fmt', fmt);
     return u.href;
   }
-  // The subtitles as a file, fetched in this page as the player does. `track`: { lang, auto, baseUrl }.
+  // Subtitles already fetched in this page: a second download of the same track asks YouTube nothing.
+  const subsCache = new Map();
+  // The subtitles as a file, fetched in this page, without touching the player when YouTube allows: the plain
+  // link first; then with a token the player already used for this video; only then with one it is made to fetch
+  // (primeCaptions). `track`: { lang, auto, vss, tlang, baseUrl }.
   async function fetchSubs(vid, track, subFormat, ctl) {
     if (!track.baseUrl && vid !== videoId()) throw new UserError('errNoSubs');
-    const url = await subsUrl(vid, track, subFormat === 'srt' ? 'json3' : subFormat, ctl);
-    const text = await withRetry(() => fetchText(url, ctl), ctl);
-    if (!text) throw new UserError('errNoSubs');
+    const fmt = subFormat === 'srt' ? 'json3' : subFormat;
+    const id = [vid, track.vss || `${track.lang}.${track.auto ? 'a' : 'm'}`, track.tlang || '', fmt].join('|');
+    let text = subsCache.get(id);
+    if (!text) {
+      const get = (pot) => withRetry(() => fetchText(subsUrl(vid, track, fmt, pot), ctl), ctl);
+      // Once, without retries: where YouTube wants a token it answers 429 or with an empty file.
+      text = await fetchText(subsUrl(vid, track, fmt, null), ctl).catch((e) => { if (e?.name === 'Canceled') throw e; return ''; });
+      let pot = !text && vid === videoId() ? captionPot(vid) : null;
+      if (!text && pot) text = await get(pot);
+      if (!text && vid === videoId() && primeCaptions(track.lang)) {
+        const was = pot;
+        for (let i = 0; i < 24 && (!(pot = captionPot(vid)) || pot === was); i++) await sleep(250, ctl);
+        if (pot && pot !== was) text = await get(pot);
+      }
+      if (!text) throw new UserError('errNoSubs');
+      if (subsCache.size > 30) subsCache.delete(subsCache.keys().next().value);
+      subsCache.set(id, text);
+    }
     return subFormat === 'srt' ? json3ToSrt(JSON.parse(text)) : text;
+  }
+
+  // What the player plays and shows. audio: the playing audio track's id ("251;" + its tags, base64-coded; read
+  // with trackTags). caption: the caption track on screen, or null with captions off.
+  function playerTracks() {
+    return page('tracks') || { audio: '', caption: null };
+  }
+  // Audio-track tags in one spelling (the app's Media.NormTrack): what names the track, sorted; the marks of the
+  // volume-levelled and AI-upscaled copies left out.
+  const normTrack = (s) => String(s || '').split(':').filter((p) => p.includes('=') && !/^(drc|sr)=/.test(p)).sort().join(':');
+  // The tags of a player track id: after the ";" a base64-coded list of key/value pairs (protobuf: field 1 holds
+  // { 1: key, 2: value }), e.g. acont=dubbed and lang=de.
+  function trackTags(id) {
+    const b64 = String(id || '').split(';')[1];
+    if (!b64) return '';
+    try {
+      const u8 = Uint8Array.from(atob(b64.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (b64.length % 4)) % 4)), (c) => c.charCodeAt(0));
+      const dec = new TextDecoder();
+      let i = 0;
+      const varint = () => { let v = 0; let s = 0; let b; do { b = u8[i++]; v |= (b & 0x7f) << s; s += 7; } while (b & 0x80 && i < u8.length); return v; };
+      const pairs = [];
+      while (i < u8.length) {
+        const tag = varint();
+        const len = varint();
+        const end = i + len;
+        if ((tag & 7) !== 2 || end > u8.length) return '';
+        if (tag >> 3 === 1) {
+          const kv = {};
+          while (i < end) { const t = varint(); const l = varint(); kv[t >> 3] = dec.decode(u8.subarray(i, i + l)); i += l; }
+          if (kv[1]) pairs.push(`${kv[1]}=${kv[2] || ''}`);
+        }
+        i = end;
+      }
+      return normTrack(pairs.join(':'));
+    } catch { return ''; }
+  }
+  // The stream of audio track `track` in the same container as `af`. A video with one track keeps `af`; one with
+  // several but not that one in this container fails with errTrackGone rather than taking another language.
+  function withTrack(info, af, track) {
+    const kind = (f) => f.mimeType.split(';')[0];
+    const all = info.formats.filter((f) => f.mimeType.startsWith('audio/'));
+    if (!all.some((f) => normTrack(xtags(f)))) return af;
+    const same = all.filter((f) => kind(f) === kind(af) && normTrack(xtags(f)) === track);
+    if (!same.length) throw new UserError('errTrackGone');
+    return same.sort((a, b) => isDrc(a) - isDrc(b) || b.bitrate - a.bitrate)[0];
   }
 
   // Videos with dubbed audio carry each audio format once per language track (plus a volume-levelled
@@ -585,10 +645,15 @@
 
     let tracks = player.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
     if (!tracks.length) tracks = pageCaptions();
+    const keys = new Set();
     const subs = tracks.map((tr) => {
       const auto = tr.kind === 'asr';
       const name = (tr.name?.simpleText || tr.name?.runs?.map((r) => r.text).join('') || tr.languageCode).replace(/\s*\([^)]*\)\s*$/, (m) => (auto ? '' : m));
-      return { kind: 'subs', key: `sub-${tr.languageCode}-${auto ? 'a' : 'm'}`, format: 'SRT', quality: tr.languageCode, label: name, auto, lang: tr.languageCode, baseUrl: tr.baseUrl };
+      // Two tracks in one language (an uploader's own and a second one) each get a key of their own.
+      let key = `sub-${tr.languageCode}-${auto ? 'a' : 'm'}`;
+      for (let n = 2; keys.has(key); n++) key = `sub-${tr.languageCode}-${auto ? 'a' : 'm'}-${n}`;
+      keys.add(key);
+      return { kind: 'subs', key, format: 'SRT', quality: tr.languageCode, label: name, auto, lang: tr.languageCode, vss: tr.vssId || '', baseUrl: tr.baseUrl };
     });
 
     return {
@@ -644,8 +709,15 @@
       const x = THUMBS.find((y) => `thumb-${y.key}` === key);
       return x ? thumbOpt(x) : null;
     }
+    const tr = /^(sub-.+)-to-([\w-]{1,20})$/.exec(key || '');
+    if (tr) {
+      const o = info.subs.find((s) => s.key === tr[1]);
+      return o ? translatedSub(o, tr[2]) : null;
+    }
     return [...info.video, ...info.audio, ...info.subs].find((o) => o.key === key) || null;
   }
+  // A subtitle track as YouTube translates it into `tlang` (the player's own caption translation).
+  const translatedSub = (o, tlang, tname) => ({ ...o, key: `${o.key}-to-${tlang}`, tlang, quality: tlang, label: `${o.label} → ${tname || tlang}` });
 
   // ---------- pause / resume / cancel ----------
   function makeCtl() {
@@ -1975,7 +2047,7 @@ onmessage = async ({ data: m }) => {
   };
   const jobStatus = (j) => (j.paused ? 'paused' : j.status);
   const running = () => [...jobs.values()].filter((j) => j.started);
-  const jobKey = (vid, key, o = {}) => [vid, key, o.trim ? `${o.trim.start}-${o.trim.end}` : '', o.subFormat || '', ...(o.cover === false ? ['plain'] : [])].join('|');
+  const jobKey = (vid, key, o = {}) => [vid, key, o.trim ? `${o.trim.start}-${o.trim.end}` : '', o.subFormat || '', ...(o.cover === false ? ['plain'] : []), ...(o.audio ? [o.audio] : [])].join('|');
 
   function runJob(meta, work, folderPerm) {
     const job = { id: uid(), at: Date.now(), status: 'queued', pct: 0, detail: '', ctl: makeCtl(), work, folderPerm, ...meta };
@@ -2116,7 +2188,8 @@ onmessage = async ({ data: m }) => {
   // Pipeline: plan (what to fetch; nothing if the stream is cached) -> download (resumable ranges) ->
   // process locally (FFmpeg or the built-in muxer) -> save. Audio-only and video downloads share it.
   // cover: the video's thumbnail goes into the file as its cover art (MP3, M4A).
-  function optionWork(opt0, info0, { trim = null, subFormat = 'srt', cover = false } = {}) {
+  // audio: the audio track to take (trackTags form), when it isn't the video's own choice.
+  function optionWork(opt0, info0, { trim = null, subFormat = 'srt', cover = false, audio = '' } = {}) {
     let opt = opt0;
     let info = info0;
     return async (job) => {
@@ -2133,6 +2206,7 @@ onmessage = async ({ data: m }) => {
         if (state.vid === info.vid) state.info = fresh;
         setJob(job, { notice: null });
       }
+      if (audio && opt.af) opt = { ...opt, af: withTrack(info, opt.af, audio) };
       const base = safeName(info.title);
       const clipTag = trim ? ` (${fmtClock(trim.start).replace(/:/g, '.')}-${fmtClock(trim.end).replace(/:/g, '.')})` : '';
 
@@ -2154,7 +2228,7 @@ onmessage = async ({ data: m }) => {
         const sf = SUB_FORMATS[subFormat] || SUB_FORMATS.srt;
         setJob(job, { detail: 'fetchingSubs', indet: true });
         const body = await fetchSubs(info.vid, opt, subFormat, ctl);
-        return { blob: new Blob([body], { type: sf.type }), name: `${base}.${opt.lang}.${sf.ext}` };
+        return { blob: new Blob([body], { type: sf.type }), name: `${base}.${opt.tlang || opt.lang}.${sf.ext}` };
       }
 
       // Audio/video streams. job.partial keeps the plan and every finished byte range, so pausing,
@@ -2275,6 +2349,8 @@ onmessage = async ({ data: m }) => {
     // Cover art is decided here, for either way: a retry of a download from before the switch keeps what it
     // had (MP3 with, M4A without).
     const opts = { ...opts0, cover: coverFits(opt) ? opts0.cover ?? opt.kind === 'mp3' : undefined };
+    // The audio track playing now (a dub, the original, another language) goes into the file; a retry keeps its own.
+    if (opts.audio === undefined && opt.kind !== 'thumb' && opt.kind !== 'subs' && info.vid === videoId()) opts.audio = trackTags(playerTracks().audio) || undefined;
     const dmOpts = { ...opts, trim: opt.trimmable && opts.trim ? opts.trim : null };
     if (dmOn()) return dmStartOption(opt, info, dmOpts);
     const perm = folderPerm ?? requestFolderAccess(); // needs the click, so before anything that waits
@@ -2721,7 +2797,7 @@ onmessage = async ({ data: m }) => {
       failNote(t(ei.key, ei.vars));
       return;
     }
-    const name = `${safeName(info.title)}.${opt.lang}.${sf.ext}`;
+    const name = `${safeName(info.title)}.${opt.tlang || opt.lang}.${sf.ext}`;
     const blob = new Blob([body], { type: sf.type });
     const inBrowser = () => { browserDownload(blob, name); markDone(); };
     if (!(await dmEnsure())) { inBrowser(); return; }
@@ -2745,7 +2821,7 @@ onmessage = async ({ data: m }) => {
       opts: {
         height: opt.height, kbps: opt.kbps, ext: opt.ext, thumb: opt.thumb, lang: opt.lang, auto: opt.auto,
         subFormat: opt.kind === 'subs' ? o.subFormat || 'srt' : undefined, trim: o.trim || undefined,
-        cover: o.cover, auth: info.auth || undefined,
+        cover: o.cover, audio: o.audio, auth: info.auth || undefined,
       },
     };
     const send = async (force) => {
@@ -3395,15 +3471,20 @@ onmessage = async ({ data: m }) => {
     if (gate) return [head, popBody(...gate)];
     const info = state.info;
     if (!info.subs.length) return [head, popBody(msgRow('info', t('noSubs')))];
-    const opt = info.subs.find((s) => s.key === settings.subsKey) || info.subs.find((s) => !s.auto) || info.subs[0];
+    // The track on screen comes first, translated when the player translates it; one picked here wins over it.
+    const cap = info.vid === videoId() ? playerTracks().caption : null;
+    const shown = cap && info.subs.find((s) => (cap.vss && s.vss ? s.vss === cap.vss : s.lang === cap.lang));
+    const list = shown && cap.tlang ? [translatedSub(shown, cap.tlang, cap.tname), ...info.subs] : info.subs;
+    const picked = state.subsPick?.vid === info.vid ? list.find((s) => s.key === state.subsPick.key) : null;
+    const opt = picked || (shown && (cap.tlang ? list[0] : shown)) || list.find((s) => s.key === settings.subsKey) || list.find((s) => !s.auto) || list[0];
     const fmt = SUB_FORMATS[settings.subFmt] ? settings.subFmt : 'srt';
     const seg = h('div', { class: 'ysd-seg', role: 'radiogroup', 'aria-label': t('fileFormat') }, Object.entries(SUB_FORMATS).map(([k, f]) =>
       h('button', { type: 'button', role: 'radio', 'aria-checked': String(k === fmt), class: k === fmt ? 'ysd-sel' : '',
         onclick: () => { settings.subFmt = k; saveSettings(); renderPopover(); } }, f.label)));
     return [head, popBody(
       h('div', {},
-        selectField(t('language'), info.subs.map((s) => ({ value: s.key, label: s.label, icon: s.auto ? 'auto' : null, hint: s.lang })), opt.key,
-          (k) => { settings.subsKey = k; saveSettings(); renderPopover(); }),
+        selectField(t('language'), list.map((s) => ({ value: s.key, label: s.label, icon: s.auto ? 'auto' : null, hint: s.tlang || s.lang })), opt.key,
+          (k) => { state.subsPick = { vid: info.vid, key: k }; if (!k.includes('-to-')) { settings.subsKey = k; saveSettings(); } renderPopover(); }),
         info.subs.some((s) => s.auto) ? h('div', { class: 'ysd-note', style: 'margin-top:8px' }, icon('auto', 16), t('autoSubsNote')) : null),
       h('div', {}, h('div', { class: 'ysd-label' }, t('fileFormat')), seg),
       popFoot(`${SUB_FORMATS[fmt].label} \u00b7 ${opt.label}`, () => startOption(opt, info, { subFormat: fmt })))];
@@ -4465,11 +4546,23 @@ onmessage = async ({ data: m }) => {
   let shortsMO = null;
   let shortsLoad = 0;
   const sb = {};
+  // YouTube shows Shorts in one of two layouts. The feed: one slot per Short (.reel-video-in-sequence-new), the
+  // player moving between them, scrolled in #shorts-container. The carousel (since late 2026): one picture per Short
+  // (.ytdShortsCarouselSlide), the active one marked, scrolled in ytd-shorts-carousel, the player in a slide of its
+  // own (#carousel-player-slide) placed over the active one.
+  const REEL = 'ytd-reel-video-renderer, ytd-reel-video-renderer-cow';
+  const shortsSlots = () => {
+    const c = document.querySelectorAll('ytd-shorts-carousel .ytdShortsCarouselSlide');
+    return [...(c.length ? c : document.querySelectorAll('.reel-video-in-sequence-new'))];
+  };
+  const shortsFeed = () => document.querySelector('ytd-shorts-carousel') || document.querySelector('#shorts-container');
+  // The slot the player is in, or plays over.
+  const playerSlot = (slots) => slots.find((sl) => sl.contains(playerEl()) || sl.querySelector('.ytdShortsCarouselActiveThumbnail'));
   const shortsColumn = () => {
     // The renderer around the player; one without a player (YouTube asks to sign in first: age-restricted
     // Shorts, or a check) is the only renderer there is.
-    const all = document.querySelectorAll('ytd-reel-video-renderer');
-    const reel = document.querySelector('#shorts-player')?.closest('ytd-reel-video-renderer') || document.querySelector('ytd-reel-video-renderer[is-active]')
+    const all = document.querySelectorAll(REEL);
+    const reel = document.querySelector('#shorts-player')?.closest(REEL) || document.querySelector('ytd-reel-video-renderer[is-active]')
       || (all.length === 1 ? all[0] : null);
     return reel?.querySelector('reel-action-bar-view-model') || reel?.querySelector('#actions') || null;
   };
@@ -4563,7 +4656,9 @@ onmessage = async ({ data: m }) => {
       if (slotFix?.el.isConnected) slotFix.el.style.setProperty('--ytd-shorts-player-ratio', slotFix.orig);
       slotFix = null;
     };
-    if (!onShorts() || !slot || shortIdOf(slot) === videoId()) { restore(); return; } // its own Short: YouTube's shape
+    // The carousel's player slide shows the active picture's Short.
+    const own = slot?.id === 'carousel-player-slide' ? shortIdOf(playerSlot(shortsSlots())) : shortIdOf(slot);
+    if (!onShorts() || !slot || own === videoId()) { restore(); return; } // its own Short: YouTube's shape
     if (slotFix && slotFix.el !== slot) restore();
     const v = docPip?.video || sp.querySelector('video');
     if (!v?.videoWidth) return;
@@ -4615,20 +4710,20 @@ onmessage = async ({ data: m }) => {
 
   // ---------- Shorts: one history for the session, like a browser's ----------
   // Every Short watched in this tab, in order, and where we are in that list. Back goes back through it and
-  // forward replays it in the same order; only past its end comes a new Short: the next one in YouTube's feed
-  // not watched in this session yet. A Short goes on where it was left. The page (scrolling, the arrow keys,
+  // forward replays it in the same order; only past its end comes a new Short: the next one in YouTube's feed.
+  // Every step moves one Short, never more on its own. A Short goes on where it was left. The page (scrolling, the arrow keys,
   // YouTube's arrows) and the picture-in-picture window (scrolling, its arrows and buttons) all go through it.
   // YouTube's feed alone can't be relied on for that: a Short opened directly (the only way while the tab is
   // in the background) gets a new feed after it, which may hold Shorts already watched, and going back and
   // forward then no longer follows what was watched.
-  const shortIdOf = (slot) => /\/vi\/([\w-]{11})\//.exec(slot?.querySelector('.reel-video-in-sequence-thumbnail')?.style.backgroundImage || '')?.[1] || null;
+  const shortIdOf = (slot) => /\/vi\/([\w-]{11})\//.exec(slot?.querySelector('.reel-video-in-sequence-thumbnail, .ytdShortsCarouselThumbnail')?.style.backgroundImage || '')?.[1] || null;
   // pending: on the way to a Short (the list already points at it); seek: where the Short coming back goes on.
-  const shortsHist = { list: [], pos: -1, cur: null, seen: new Set(), at: new Map(), pending: null, skips: 0, since: 0, seek: null };
+  const shortsHist = { list: [], pos: -1, cur: null, at: new Map(), pending: null, since: 0, seek: null };
   const histIndex = (vid) => shortsHist.list.reduce((best, id, j) => (id === vid && (best < 0 || Math.abs(j - shortsHist.pos) < Math.abs(best - shortsHist.pos)) ? j : best), -1);
 
   // When YouTube's feed of Shorts last moved (our scrolling, YouTube's, a swipe on a touch screen).
   let feedMovedAt = 0;
-  document.addEventListener('scroll', (e) => { if (e.target.id === 'shorts-container') feedMovedAt = Date.now(); }, { capture: true, passive: true });
+  document.addEventListener('scroll', (e) => { if (e.target === shortsFeed()) feedMovedAt = Date.now(); }, { capture: true, passive: true });
 
   // A step is on its way while its Short hasn't come and the feed still moves (one opened directly: for up to
   // 3 s); after it came, while the feed settles. A step whose scrolling stopped short is lost, not on its way.
@@ -4681,9 +4776,9 @@ onmessage = async ({ data: m }) => {
     } else if (hs.pos < hs.list.length - 1) {
       vid = hs.list[++hs.pos];
     } else {
-      vid = nextUnseen();
-      if (!vid) { // not known yet: YouTube's own next, checked when it comes
-        hs.pending = { fresh: true, at: Date.now() };
+      vid = nextInFeed();
+      if (!vid) { // not known yet: YouTube's own next
+        hs.pending = { at: Date.now() };
         document.querySelector('#navigation-button-down button')?.click();
         return;
       }
@@ -4708,12 +4803,6 @@ onmessage = async ({ data: m }) => {
     hs.pending = null;
     hs.cur = vid;
     hs.since = Date.now();
-    if (p?.fresh && hs.seen.has(vid) && hs.skips < 5) {
-      hs.skips++; // YouTube's next was one already watched (not only listed): on to the one after it
-      shortsStep(1, true);
-      return;
-    }
-    hs.skips = 0;
     if (hs.list[hs.pos] !== vid) {
       // Came another way (YouTube's own next, a swipe, a link).
       let again = true;
@@ -4728,36 +4817,29 @@ onmessage = async ({ data: m }) => {
       const left = again ? hs.at.get(vid) : null;
       if (left?.t > 1) hs.seek = { vid, ...left, until: Date.now() + 5000 };
     }
-    hs.seen.add(vid);
   }
 
-  // The next Short in YouTube's feed after the one the history is at, not watched yet.
-  function nextUnseen() {
+  // The next Short in YouTube's feed after the one the history is at (never one further: that skips a Short).
+  function nextInFeed() {
     const hs = shortsHist;
-    const slots = [...document.querySelectorAll('.reel-video-in-sequence-new')];
+    const slots = shortsSlots();
     let i = slots.findIndex((sl) => shortIdOf(sl) === hs.list[hs.pos]);
-    if (i < 0) i = slots.findIndex((sl) => sl.contains(playerEl()));
-    if (i < 0) return null;
-    for (let j = i + 1; j < slots.length; j++) {
-      const id = shortIdOf(slots[j]);
-      if (!id) return null;
-      if (!hs.seen.has(id)) return id; // watched, not just listed (a step that never arrived)
-    }
-    return null;
+    if (i < 0) i = slots.indexOf(playerSlot(slots));
+    return i < 0 ? null : shortIdOf(slots[i + 1]);
   }
 
   // A Short in the feed is scrolled to (YouTube plays the one in view; the neighbour glides in like with
   // YouTube's arrows). One that isn't there, or any while the tab is in the background (a feed that isn't
   // drawn doesn't move), is opened directly.
   function openShortHere(vid) {
-    const slots = [...document.querySelectorAll('.reel-video-in-sequence-new')];
+    const slots = shortsSlots();
     const target = slots.find((sl) => shortIdOf(sl) === vid);
-    const feed = document.querySelector('#shorts-container');
+    const feed = shortsFeed();
     const mid = innerHeight / 2;
     const inView = slots.find((sl) => { const r = sl.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
     // YouTube's feed moves one Short per scroll at most: only the neighbour of the one in view is scrolled to.
     if (!document.hidden && target && inView && feed && Math.abs(slots.indexOf(target) - slots.indexOf(inView)) === 1) {
-      const synced = inView.contains(playerEl()) && shortIdOf(inView) === videoId();
+      const synced = inView === playerSlot(slots) && shortIdOf(inView) === videoId();
       feed.scrollBy({ top: target.getBoundingClientRect().top - inView.getBoundingClientRect().top, behavior: synced ? 'smooth' : 'instant' });
     } else {
       if (shortsHist.pending) shortsHist.pending.nav = true;

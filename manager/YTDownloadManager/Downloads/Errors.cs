@@ -80,7 +80,7 @@ namespace YTDM
         public static readonly HashSet<string> Final = new HashSet<string>
         {
             "errUnavailable", "errPrivate", "errMembers", "errAge", "errGeo", "errLive", "errFormatGone", "errReason",
-            "errAgeAccount", "errMembersAccount", "errPrivateAccount", "errNoDownload", "errDrm",
+            "errAgeAccount", "errMembersAccount", "errPrivateAccount", "errNoDownload", "errDrm", "errTrackGone",
         };
 
         static bool Has(string s, string pattern) => Regex.IsMatch(s, pattern, RegexOptions.IgnoreCase);
@@ -145,6 +145,7 @@ namespace YTDM
                 case "errGeo": return "This video isn't available in your country.";
                 case "errLive": return "Live streams and premieres can be downloaded once they have ended.";
                 case "errFormatGone": return "This format is no longer available.";
+                case "errTrackGone": return "The audio track you're listening to can't be downloaded for this video. Pick another one in the player's settings.";
                 case "errNoDownload": return "YouTube doesn't offer this video for download.";
                 case "errDrm": return "This video is copy-protected, so it can't be downloaded.";
                 case "errSessionExpired": return "Your YouTube sign-in has changed. Reload the YouTube page, then try again.";

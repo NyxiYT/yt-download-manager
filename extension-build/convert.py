@@ -315,6 +315,8 @@ body = b + "  function pageCaptions() {" + NL + "    return page('captions') || 
 b, block, a = cut(body, "  const potUrls = new Map();", "  const POT_KEYS", inclusive=False)
 body = b + ("  function captionPot(vid) {" + NL + "    return page('captionPot', vid) || null;" + NL + "  }" + NL +
             "  function primeCaptions(lang) {" + NL + "    return !!page('primeCaptions', lang);" + NL + "  }" + NL) + a
+b, block, a = cut(body, "  function playerTracks() {", NL + "  }" + NL)
+body = b + "  function playerTracks() {" + NL + "    return page('tracks') || { audio: '', caption: null };" + NL + "  }" + NL + a
 body = rep(body, "const pickerHost = typeof pageWin.showDirectoryPicker === 'function' ? pageWin : typeof window.showDirectoryPicker === 'function' ? window : null;",
            "const pickerHost = typeof window.showDirectoryPicker === 'function' ? window : null;")
 b, block, a = cut(body, "  function pipWindowBounds(match, to, animate) {", NL + "  }" + NL)

@@ -31,6 +31,10 @@ namespace YTDM
         // link that has the same fingerprint (YouTube sometimes re-encodes a stream).
         public string Fp => (Param("itag").Length > 0 ? Param("itag") : Id.Split('-')[0]) + "|" + Param("clen") + "|" + Param("lmt");
 
+        // The audio track a stream belongs to, as YouTube tags it in the link ("acont=dubbed:lang=de"); empty for a
+        // video with one track. The same tags name the track the browser's player plays.
+        public string Track => Media.NormTrack(Uri.UnescapeDataString(Param("xtags")));
+
         // The exact length in bytes when the link states it (clen); `Size` can be an estimate.
         public long ExactSize => long.TryParse(Param("clen"), NumberStyles.None, CultureInfo.InvariantCulture, out var n) ? n : 0;
         public bool HasAudio => !string.IsNullOrEmpty(ACodec) && ACodec != "none";
@@ -516,11 +520,25 @@ namespace YTDM
         // Closer to the wanted height wins: at or below it the higher, above it the lower.
         static int Fit(Fmt f, int height) => f == null ? int.MinValue : f.Short <= height ? f.Short : -f.Short;
 
+        // Audio-track tags in one spelling: the parts that name the track (content type, language), sorted. The
+        // marks for the volume-levelled and AI-upscaled copies (drc, sr) are left out: they aren't another track.
+        public static string NormTrack(string xtags) => string.Join(":", (xtags ?? "").Split(':')
+            .Where(p => p.Contains("=") && !p.StartsWith("drc=", StringComparison.Ordinal) && !p.StartsWith("sr=", StringComparison.Ordinal))
+            .OrderBy(p => p, StringComparer.Ordinal));
+
         // yt-dlp lists formats from worst to best by its own ranking (which already puts the original
-        // language first), so the last matching entry is the one to take.
-        public static Fmt PickAudio(Info i, string codecPrefix)
+        // language first), so the last matching entry is the one to take. `track`: the audio track the user
+        // listens to in the browser (NormTrack form); when the video has several and that one isn't among them,
+        // the download fails with errTrackGone instead of quietly taking another language.
+        public static Fmt PickAudio(Info i, string codecPrefix, string track = null)
         {
             var list = i.Formats.Where(f => !f.HasVideo && f.HasAudio && f.Http && (codecPrefix == null || (f.ACodec ?? "").StartsWith(codecPrefix))).ToList();
+            if (!string.IsNullOrEmpty(track) && list.Any(f => f.Track.Length > 0))
+            {
+                var same = list.Where(f => f.Track == track).ToList();
+                if (same.Count == 0 && i.Formats.Any(f => f.Track == track)) return null; // the track is there, in another codec
+                list = same.Count > 0 ? same : throw new Fail("errTrackGone");
+            }
             var plain = list.Where(f => !f.Drc).ToList();
             if (plain.Count > 0) list = plain;
             return list.LastOrDefault();
@@ -556,12 +574,13 @@ namespace YTDM
             var parts = new List<StreamPart>();
             StreamPart Part(string role, Fmt f) => new StreamPart { Role = role, FormatId = f.Id, Ext = f.Ext, Size = f.Size, Codec = role == "audio" ? f.ACodec : f.VCodec };
             if (Score(i) == 0) throw new Fail(NothingKey(i));
+            var track = j.Opts.Str("audio");
             switch (j.Kind)
             {
                 case "video":
                 {
                     var h = j.Opts.Int("height", 1080);
-                    var a = PickAudio(i, "mp4a") ?? PickAudio(i, null);
+                    var a = PickAudio(i, "mp4a", track) ?? PickAudio(i, null, track);
                     var v = a != null ? PickVideo(i, h) : null;
                     var c = PickCombined(i, h);
                     if (v != null && Fit(v, h) >= Fit(c, h))
@@ -575,13 +594,13 @@ namespace YTDM
                 }
                 case "opus":
                 {
-                    var a = PickAudio(i, "opus") ?? throw new Fail("errFormatGone");
+                    var a = PickAudio(i, "opus", track) ?? throw new Fail(string.IsNullOrEmpty(track) ? "errFormatGone" : "errTrackGone");
                     parts.Add(Part("audio", a));
                     break;
                 }
                 default: // mp3, m4a, wav; from a combined stream when there is no separate sound
                 {
-                    var a = PickAudio(i, "mp4a") ?? PickAudio(i, null) ?? PickCombinedAudio(i) ?? throw new Fail("errFormatGone");
+                    var a = PickAudio(i, "mp4a", track) ?? PickAudio(i, null, track) ?? PickCombinedAudio(i) ?? throw new Fail("errFormatGone");
                     parts.Add(Part("audio", a));
                     break;
                 }

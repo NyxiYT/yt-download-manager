@@ -237,6 +237,7 @@
       errFormats: "Couldn't load the formats for this video.",
       errNoThumb: 'No thumbnail is available for this video.',
       errNoSubs: 'YouTube returned empty subtitles.',
+      errTrackGone: "The audio track you're listening to can't be downloaded for this video. Pick another one in the player's settings.",
       errClip: 'The selected clip is outside the video.',
       errNotReady: "The video isn't ready yet.",
       errFrame: "Couldn't capture this frame.",
@@ -361,6 +362,7 @@
       errFormats: 'Die Formate f\u00fcr dieses Video konnten nicht geladen werden.',
       errNoThumb: 'F\u00fcr dieses Video ist kein Vorschaubild verf\u00fcgbar.',
       errNoSubs: 'YouTube hat leere Untertitel geliefert.',
+      errTrackGone: 'Die Tonspur, die du gerade h\u00f6rst, l\u00e4sst sich bei diesem Video nicht herunterladen. W\u00e4hle in den Player-Einstellungen eine andere.',
       errClip: 'Der gew\u00e4hlte Clip liegt au\u00dferhalb des Videos.',
       errNotReady: 'Das Video ist noch nicht bereit.',
       errFrame: 'Dieses Bild konnte nicht aufgenommen werden.',
@@ -485,6 +487,7 @@
       errFormats: 'No se pudieron cargar los formatos de este v\u00eddeo.',
       errNoThumb: 'No hay miniatura disponible para este v\u00eddeo.',
       errNoSubs: 'YouTube devolvi\u00f3 subt\u00edtulos vac\u00edos.',
+      errTrackGone: 'La pista de audio que est\u00e1s escuchando no se puede descargar en este v\u00eddeo. Elige otra en la configuraci\u00f3n del reproductor.',
       errClip: 'El clip seleccionado est\u00e1 fuera del v\u00eddeo.',
       errNotReady: 'El v\u00eddeo a\u00fan no est\u00e1 listo.',
       errFrame: 'No se pudo capturar este fotograma.',
@@ -609,6 +612,7 @@
       errFormats: 'Impossible de charger les formats de cette vid\u00e9o.',
       errNoThumb: 'Aucune miniature disponible pour cette vid\u00e9o.',
       errNoSubs: 'YouTube a renvoy\u00e9 des sous-titres vides.',
+      errTrackGone: 'La piste audio que vous \u00e9coutez ne peut pas \u00eatre t\u00e9l\u00e9charg\u00e9e pour cette vid\u00e9o. Choisissez-en une autre dans les param\u00e8tres du lecteur.',
       errClip: "L'extrait choisi est en dehors de la vid\u00e9o.",
       errNotReady: "La vid\u00e9o n'est pas encore pr\u00eate.",
       errFrame: 'Impossible de capturer cette image.',
@@ -733,6 +737,7 @@
       errFormats: 'Impossibile caricare i formati di questo video.',
       errNoThumb: 'Nessuna miniatura disponibile per questo video.',
       errNoSubs: 'YouTube ha restituito sottotitoli vuoti.',
+      errTrackGone: "La traccia audio che stai ascoltando non si pu\u00f2 scaricare per questo video. Scegline un'altra nelle impostazioni del player.",
       errClip: 'La clip selezionata \u00e8 fuori dal video.',
       errNotReady: 'Il video non \u00e8 ancora pronto.',
       errFrame: 'Impossibile catturare questo fotogramma.',
@@ -857,6 +862,7 @@
       errFormats: 'N\u00e3o foi poss\u00edvel carregar os formatos deste v\u00eddeo.',
       errNoThumb: 'Nenhuma miniatura dispon\u00edvel para este v\u00eddeo.',
       errNoSubs: 'O YouTube retornou legendas vazias.',
+      errTrackGone: 'A faixa de \u00e1udio que voc\u00ea est\u00e1 ouvindo n\u00e3o pode ser baixada neste v\u00eddeo. Escolha outra nas configura\u00e7\u00f5es do player.',
       errClip: 'O clipe selecionado est\u00e1 fora do v\u00eddeo.',
       errNotReady: 'O v\u00eddeo ainda n\u00e3o est\u00e1 pronto.',
       errFrame: 'N\u00e3o foi poss\u00edvel capturar este quadro.',
@@ -981,6 +987,7 @@
       errFormats: 'Nie uda\u0142o si\u0119 wczyta\u0107 format\u00f3w tego filmu.',
       errNoThumb: 'Brak miniatury dla tego filmu.',
       errNoSubs: 'YouTube zwr\u00f3ci\u0142 puste napisy.',
+      errTrackGone: '\u015acie\u017cki d\u017awi\u0119kowej, kt\u00f3rej s\u0142uchasz, nie da si\u0119 pobra\u0107 z tego filmu. Wybierz inn\u0105 w ustawieniach odtwarzacza.',
       errClip: 'Wybrany klip wykracza poza film.',
       errNotReady: 'Film nie jest jeszcze gotowy.',
       errFrame: 'Nie uda\u0142o si\u0119 przechwyci\u0107 tej klatki.',
@@ -1105,6 +1112,7 @@
       errFormats: '\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044c \u0444\u043e\u0440\u043c\u0430\u0442\u044b \u044d\u0442\u043e\u0433\u043e \u0432\u0438\u0434\u0435\u043e.',
       errNoThumb: '\u0414\u043b\u044f \u044d\u0442\u043e\u0433\u043e \u0432\u0438\u0434\u0435\u043e \u043d\u0435\u0442 \u043e\u0431\u043b\u043e\u0436\u043a\u0438.',
       errNoSubs: 'YouTube \u0432\u0435\u0440\u043d\u0443\u043b \u043f\u0443\u0441\u0442\u044b\u0435 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u044b.',
+      errTrackGone: '\u0410\u0443\u0434\u0438\u043e\u0434\u043e\u0440\u043e\u0436\u043a\u0443, \u043a\u043e\u0442\u043e\u0440\u0443\u044e \u0432\u044b \u0441\u043b\u0443\u0448\u0430\u0435\u0442\u0435, \u043d\u0435\u043b\u044c\u0437\u044f \u0441\u043a\u0430\u0447\u0430\u0442\u044c \u0434\u043b\u044f \u044d\u0442\u043e\u0433\u043e \u0432\u0438\u0434\u0435\u043e. \u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044e \u0432 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u0445 \u043f\u043b\u0435\u0435\u0440\u0430.',
       errClip: '\u0412\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0439 \u0444\u0440\u0430\u0433\u043c\u0435\u043d\u0442 \u0432\u044b\u0445\u043e\u0434\u0438\u0442 \u0437\u0430 \u043f\u0440\u0435\u0434\u0435\u043b\u044b \u0432\u0438\u0434\u0435\u043e.',
       errNotReady: '\u0412\u0438\u0434\u0435\u043e \u0435\u0449\u0451 \u043d\u0435 \u0433\u043e\u0442\u043e\u0432\u043e.',
       errFrame: '\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0437\u0430\u0445\u0432\u0430\u0442\u0438\u0442\u044c \u044d\u0442\u043e\u0442 \u043a\u0430\u0434\u0440.',
@@ -1229,6 +1237,7 @@
       errFormats: '\u3053\u306e\u52d5\u753b\u306e\u5f62\u5f0f\u3092\u8aad\u307f\u8fbc\u3081\u307e\u305b\u3093\u3067\u3057\u305f\u3002',
       errNoThumb: '\u3053\u306e\u52d5\u753b\u306b\u306f\u30b5\u30e0\u30cd\u30a4\u30eb\u304c\u3042\u308a\u307e\u305b\u3093\u3002',
       errNoSubs: 'YouTube \u304b\u3089\u7a7a\u306e\u5b57\u5e55\u304c\u8fd4\u3055\u308c\u307e\u3057\u305f\u3002',
+      errTrackGone: '\u518d\u751f\u4e2d\u306e\u97f3\u58f0\u30c8\u30e9\u30c3\u30af\u306f\u3053\u306e\u52d5\u753b\u3067\u306f\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u3067\u304d\u307e\u305b\u3093\u3002\u30d7\u30ec\u30fc\u30e4\u30fc\u306e\u8a2d\u5b9a\u3067\u5225\u306e\u30c8\u30e9\u30c3\u30af\u3092\u9078\u3093\u3067\u304f\u3060\u3055\u3044\u3002',
       errClip: '\u9078\u629e\u3057\u305f\u30af\u30ea\u30c3\u30d7\u304c\u52d5\u753b\u306e\u7bc4\u56f2\u5916\u3067\u3059\u3002',
       errNotReady: '\u52d5\u753b\u306e\u6e96\u5099\u304c\u3067\u304d\u3066\u3044\u307e\u305b\u3093\u3002',
       errFrame: '\u3053\u306e\u30d5\u30ec\u30fc\u30e0\u3092\u30ad\u30e3\u30d7\u30c1\u30e3\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f\u3002',
@@ -1353,6 +1362,7 @@
       errFormats: '\u65e0\u6cd5\u52a0\u8f7d\u6b64\u89c6\u9891\u7684\u683c\u5f0f\u3002',
       errNoThumb: '\u6b64\u89c6\u9891\u6ca1\u6709\u53ef\u7528\u7684\u7f29\u7565\u56fe\u3002',
       errNoSubs: 'YouTube \u8fd4\u56de\u4e86\u7a7a\u5b57\u5e55\u3002',
+      errTrackGone: '\u6b64\u89c6\u9891\u65e0\u6cd5\u4e0b\u8f7d\u4f60\u6b63\u5728\u6536\u542c\u7684\u97f3\u8f68\u3002\u8bf7\u5728\u64ad\u653e\u5668\u8bbe\u7f6e\u4e2d\u9009\u62e9\u5176\u4ed6\u97f3\u8f68\u3002',
       errClip: '\u6240\u9009\u7247\u6bb5\u8d85\u51fa\u4e86\u89c6\u9891\u8303\u56f4\u3002',
       errNotReady: '\u89c6\u9891\u5c1a\u672a\u51c6\u5907\u597d\u3002',
       errFrame: '\u65e0\u6cd5\u622a\u53d6\u6b64\u753b\u9762\u3002',
@@ -1655,13 +1665,22 @@
   function captionPot(vid) {
     return potUrls.get(vid) || null;
   }
-  // The player loads a caption track for a moment, which makes it ask with its token; its captions go back to
-  // how they were.
+  // The last way to the token: the player loads the track for a moment, unseen (its caption window and the CC
+  // button kept as it was), which makes it ask with its token. Its captions and the viewer's caption settings
+  // (YouTube keeps them in localStorage) go back to how they were.
   function primeCaptions(lang) {
     try {
       const p = pageWin.document.querySelector(onShorts() ? '#shorts-player' : '#movie_player');
-      if (!p?.loadModule || !p.setOption) return false;
+      if (!p?.loadModule || !p.setOption || !/^[\w-]{1,32}$/.test(String(lang))) return false;
       const was = p.getOption?.('captions', 'track');
+      const saved = Object.keys(localStorage).filter((k) => k.startsWith('yt-player-caption')).map((k) => [k, localStorage.getItem(k)]);
+      const hide = document.createElement('style');
+      hide.textContent = '.ytp-caption-window-container{visibility:hidden!important}.ytp-subtitles-button:not(.ysd-cc-stand-in){display:none!important}';
+      // The CC button would show the track switched on: a copy of it as it is now stands in meanwhile.
+      const cc = p.querySelector('.ytp-subtitles-button');
+      const stand = cc?.cloneNode(true);
+      if (stand) { stand.classList.add('ysd-cc-stand-in'); stand.removeAttribute('id'); stand.addEventListener('click', () => cc.click()); cc.after(stand); }
+      document.head.append(hide);
       p.loadModule('captions');
       p.setOption('captions', 'track', { languageCode: String(lang) });
       setTimeout(() => {
@@ -1669,35 +1688,108 @@
           if (was?.languageCode) p.setOption('captions', 'track', was);
           else p.unloadModule?.('captions');
         } catch { /* the player has moved on */ }
-      }, 2500);
+        setTimeout(() => {
+          for (const k of Object.keys(localStorage)) if (k.startsWith('yt-player-caption')) localStorage.removeItem(k);
+          for (const [k, v] of saved) localStorage.setItem(k, v);
+          hide.remove();
+          stand?.remove();
+        }, 300);
+      }, 1200);
       return true;
     } catch { return false; }
   }
   const POT_KEYS = ['pot', 'potc', 'c', 'cver', 'cplayer', 'cos', 'cosver', 'cplatform'];
-  // The link for a subtitle track as YouTube's player would ask for it: the page player's own track (its client
-  // is the one the token is for) with the token, in format `fmt`. Without the player's track (another video
-  // than the one open) the track's own link stays as it is.
-  async function subsUrl(vid, track, fmt, ctl) {
-    const own = vid === videoId() ? pageCaptions().find((t) => t.languageCode === track.lang && (t.kind === 'asr') === !!track.auto) : null;
-    let pot = own ? captionPot(vid) : null;
-    if (own && !pot && primeCaptions(track.lang)) {
-      for (let i = 0; i < 24 && !(pot = captionPot(vid)); i++) await sleep(250, ctl);
-    }
+  // The link for a subtitle track: the page player's own track when it is this video (its client is the one a
+  // token is for), in format `fmt`, translated when `track.tlang` says so, with the token when `pot` is given.
+  function subsUrl(vid, track, fmt, pot) {
+    const own = vid === videoId() ? pageCaptions().find((t) => (track.vss ? t.vssId === track.vss : t.languageCode === track.lang && (t.kind === 'asr') === !!track.auto)) : null;
     const u = new URL(own ? own.baseUrl : track.baseUrl, location.href);
     if (pot) {
       const got = new URL(pot).searchParams;
       for (const k of POT_KEYS) if (got.has(k)) u.searchParams.set(k, got.get(k));
     }
+    if (track.tlang) u.searchParams.set('tlang', track.tlang);
     u.searchParams.set('fmt', fmt);
     return u.href;
   }
-  // The subtitles as a file, fetched in this page as the player does. `track`: { lang, auto, baseUrl }.
+  // Subtitles already fetched in this page: a second download of the same track asks YouTube nothing.
+  const subsCache = new Map();
+  // The subtitles as a file, fetched in this page, without touching the player when YouTube allows: the plain
+  // link first; then with a token the player already used for this video; only then with one it is made to fetch
+  // (primeCaptions). `track`: { lang, auto, vss, tlang, baseUrl }.
   async function fetchSubs(vid, track, subFormat, ctl) {
     if (!track.baseUrl && vid !== videoId()) throw new UserError('errNoSubs');
-    const url = await subsUrl(vid, track, subFormat === 'srt' ? 'json3' : subFormat, ctl);
-    const text = await withRetry(() => fetchText(url, ctl), ctl);
-    if (!text) throw new UserError('errNoSubs');
+    const fmt = subFormat === 'srt' ? 'json3' : subFormat;
+    const id = [vid, track.vss || `${track.lang}.${track.auto ? 'a' : 'm'}`, track.tlang || '', fmt].join('|');
+    let text = subsCache.get(id);
+    if (!text) {
+      const get = (pot) => withRetry(() => fetchText(subsUrl(vid, track, fmt, pot), ctl), ctl);
+      // Once, without retries: where YouTube wants a token it answers 429 or with an empty file.
+      text = await fetchText(subsUrl(vid, track, fmt, null), ctl).catch((e) => { if (e?.name === 'Canceled') throw e; return ''; });
+      let pot = !text && vid === videoId() ? captionPot(vid) : null;
+      if (!text && pot) text = await get(pot);
+      if (!text && vid === videoId() && primeCaptions(track.lang)) {
+        const was = pot;
+        for (let i = 0; i < 24 && (!(pot = captionPot(vid)) || pot === was); i++) await sleep(250, ctl);
+        if (pot && pot !== was) text = await get(pot);
+      }
+      if (!text) throw new UserError('errNoSubs');
+      if (subsCache.size > 30) subsCache.delete(subsCache.keys().next().value);
+      subsCache.set(id, text);
+    }
     return subFormat === 'srt' ? json3ToSrt(JSON.parse(text)) : text;
+  }
+
+  // What the player plays and shows. audio: the playing audio track's id ("251;" + its tags, base64-coded; read
+  // with trackTags). caption: the caption track on screen, or null with captions off.
+  function playerTracks() {
+    try {
+      const p = pageWin.document.querySelector(onShorts() ? '#shorts-player' : '#movie_player');
+      const c = p?.getOption?.('captions', 'track');
+      return {
+        audio: String(p?.getAudioTrack?.()?.id || ''),
+        caption: c?.languageCode ? { lang: c.languageCode, vss: c.vss_id || '', tlang: c.translationLanguage?.languageCode || '', tname: c.translationLanguage?.languageName || '' } : null,
+      };
+    } catch { return { audio: '', caption: null }; }
+  }
+  // Audio-track tags in one spelling (the app's Media.NormTrack): what names the track, sorted; the marks of the
+  // volume-levelled and AI-upscaled copies left out.
+  const normTrack = (s) => String(s || '').split(':').filter((p) => p.includes('=') && !/^(drc|sr)=/.test(p)).sort().join(':');
+  // The tags of a player track id: after the ";" a base64-coded list of key/value pairs (protobuf: field 1 holds
+  // { 1: key, 2: value }), e.g. acont=dubbed and lang=de.
+  function trackTags(id) {
+    const b64 = String(id || '').split(';')[1];
+    if (!b64) return '';
+    try {
+      const u8 = Uint8Array.from(atob(b64.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (b64.length % 4)) % 4)), (c) => c.charCodeAt(0));
+      const dec = new TextDecoder();
+      let i = 0;
+      const varint = () => { let v = 0; let s = 0; let b; do { b = u8[i++]; v |= (b & 0x7f) << s; s += 7; } while (b & 0x80 && i < u8.length); return v; };
+      const pairs = [];
+      while (i < u8.length) {
+        const tag = varint();
+        const len = varint();
+        const end = i + len;
+        if ((tag & 7) !== 2 || end > u8.length) return '';
+        if (tag >> 3 === 1) {
+          const kv = {};
+          while (i < end) { const t = varint(); const l = varint(); kv[t >> 3] = dec.decode(u8.subarray(i, i + l)); i += l; }
+          if (kv[1]) pairs.push(`${kv[1]}=${kv[2] || ''}`);
+        }
+        i = end;
+      }
+      return normTrack(pairs.join(':'));
+    } catch { return ''; }
+  }
+  // The stream of audio track `track` in the same container as `af`. A video with one track keeps `af`; one with
+  // several but not that one in this container fails with errTrackGone rather than taking another language.
+  function withTrack(info, af, track) {
+    const kind = (f) => f.mimeType.split(';')[0];
+    const all = info.formats.filter((f) => f.mimeType.startsWith('audio/'));
+    if (!all.some((f) => normTrack(xtags(f)))) return af;
+    const same = all.filter((f) => kind(f) === kind(af) && normTrack(xtags(f)) === track);
+    if (!same.length) throw new UserError('errTrackGone');
+    return same.sort((a, b) => isDrc(a) - isDrc(b) || b.bitrate - a.bitrate)[0];
   }
 
   // Videos with dubbed audio carry each audio format once per language track (plus a volume-levelled
@@ -1775,10 +1867,15 @@
 
     let tracks = player.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
     if (!tracks.length) tracks = pageCaptions();
+    const keys = new Set();
     const subs = tracks.map((tr) => {
       const auto = tr.kind === 'asr';
       const name = (tr.name?.simpleText || tr.name?.runs?.map((r) => r.text).join('') || tr.languageCode).replace(/\s*\([^)]*\)\s*$/, (m) => (auto ? '' : m));
-      return { kind: 'subs', key: `sub-${tr.languageCode}-${auto ? 'a' : 'm'}`, format: 'SRT', quality: tr.languageCode, label: name, auto, lang: tr.languageCode, baseUrl: tr.baseUrl };
+      // Two tracks in one language (an uploader's own and a second one) each get a key of their own.
+      let key = `sub-${tr.languageCode}-${auto ? 'a' : 'm'}`;
+      for (let n = 2; keys.has(key); n++) key = `sub-${tr.languageCode}-${auto ? 'a' : 'm'}-${n}`;
+      keys.add(key);
+      return { kind: 'subs', key, format: 'SRT', quality: tr.languageCode, label: name, auto, lang: tr.languageCode, vss: tr.vssId || '', baseUrl: tr.baseUrl };
     });
 
     return {
@@ -1834,8 +1931,15 @@
       const x = THUMBS.find((y) => `thumb-${y.key}` === key);
       return x ? thumbOpt(x) : null;
     }
+    const tr = /^(sub-.+)-to-([\w-]{1,20})$/.exec(key || '');
+    if (tr) {
+      const o = info.subs.find((s) => s.key === tr[1]);
+      return o ? translatedSub(o, tr[2]) : null;
+    }
     return [...info.video, ...info.audio, ...info.subs].find((o) => o.key === key) || null;
   }
+  // A subtitle track as YouTube translates it into `tlang` (the player's own caption translation).
+  const translatedSub = (o, tlang, tname) => ({ ...o, key: `${o.key}-to-${tlang}`, tlang, quality: tlang, label: `${o.label} → ${tname || tlang}` });
 
   // ---------- pause / resume / cancel ----------
   function makeCtl() {
@@ -3545,7 +3649,7 @@ onmessage = async ({ data: m }) => {
   };
   const jobStatus = (j) => (j.paused ? 'paused' : j.status);
   const running = () => [...jobs.values()].filter((j) => j.started);
-  const jobKey = (vid, key, o = {}) => [vid, key, o.trim ? `${o.trim.start}-${o.trim.end}` : '', o.subFormat || '', ...(o.cover === false ? ['plain'] : [])].join('|');
+  const jobKey = (vid, key, o = {}) => [vid, key, o.trim ? `${o.trim.start}-${o.trim.end}` : '', o.subFormat || '', ...(o.cover === false ? ['plain'] : []), ...(o.audio ? [o.audio] : [])].join('|');
 
   function runJob(meta, work, folderPerm) {
     const job = { id: uid(), at: Date.now(), status: 'queued', pct: 0, detail: '', ctl: makeCtl(), work, folderPerm, ...meta };
@@ -3686,7 +3790,8 @@ onmessage = async ({ data: m }) => {
   // Pipeline: plan (what to fetch; nothing if the stream is cached) -> download (resumable ranges) ->
   // process locally (FFmpeg or the built-in muxer) -> save. Audio-only and video downloads share it.
   // cover: the video's thumbnail goes into the file as its cover art (MP3, M4A).
-  function optionWork(opt0, info0, { trim = null, subFormat = 'srt', cover = false } = {}) {
+  // audio: the audio track to take (trackTags form), when it isn't the video's own choice.
+  function optionWork(opt0, info0, { trim = null, subFormat = 'srt', cover = false, audio = '' } = {}) {
     let opt = opt0;
     let info = info0;
     return async (job) => {
@@ -3703,6 +3808,7 @@ onmessage = async ({ data: m }) => {
         if (state.vid === info.vid) state.info = fresh;
         setJob(job, { notice: null });
       }
+      if (audio && opt.af) opt = { ...opt, af: withTrack(info, opt.af, audio) };
       const base = safeName(info.title);
       const clipTag = trim ? ` (${fmtClock(trim.start).replace(/:/g, '.')}-${fmtClock(trim.end).replace(/:/g, '.')})` : '';
 
@@ -3724,7 +3830,7 @@ onmessage = async ({ data: m }) => {
         const sf = SUB_FORMATS[subFormat] || SUB_FORMATS.srt;
         setJob(job, { detail: 'fetchingSubs', indet: true });
         const body = await fetchSubs(info.vid, opt, subFormat, ctl);
-        return { blob: new Blob([body], { type: sf.type }), name: `${base}.${opt.lang}.${sf.ext}` };
+        return { blob: new Blob([body], { type: sf.type }), name: `${base}.${opt.tlang || opt.lang}.${sf.ext}` };
       }
 
       // Audio/video streams. job.partial keeps the plan and every finished byte range, so pausing,
@@ -3845,6 +3951,8 @@ onmessage = async ({ data: m }) => {
     // Cover art is decided here, for either way: a retry of a download from before the switch keeps what it
     // had (MP3 with, M4A without).
     const opts = { ...opts0, cover: coverFits(opt) ? opts0.cover ?? opt.kind === 'mp3' : undefined };
+    // The audio track playing now (a dub, the original, another language) goes into the file; a retry keeps its own.
+    if (opts.audio === undefined && opt.kind !== 'thumb' && opt.kind !== 'subs' && info.vid === videoId()) opts.audio = trackTags(playerTracks().audio) || undefined;
     const dmOpts = { ...opts, trim: opt.trimmable && opts.trim ? opts.trim : null };
     if (dmOn()) return dmStartOption(opt, info, dmOpts);
     const perm = folderPerm ?? requestFolderAccess(); // needs the click, so before anything that waits
@@ -4309,7 +4417,7 @@ onmessage = async ({ data: m }) => {
       failNote(t(ei.key, ei.vars));
       return;
     }
-    const name = `${safeName(info.title)}.${opt.lang}.${sf.ext}`;
+    const name = `${safeName(info.title)}.${opt.tlang || opt.lang}.${sf.ext}`;
     const blob = new Blob([body], { type: sf.type });
     const inBrowser = () => { browserDownload(blob, name); markDone(); };
     if (!(await dmEnsure())) { inBrowser(); return; }
@@ -4333,7 +4441,7 @@ onmessage = async ({ data: m }) => {
       opts: {
         height: opt.height, kbps: opt.kbps, ext: opt.ext, thumb: opt.thumb, lang: opt.lang, auto: opt.auto,
         subFormat: opt.kind === 'subs' ? o.subFormat || 'srt' : undefined, trim: o.trim || undefined,
-        cover: o.cover, auth: info.auth || undefined,
+        cover: o.cover, audio: o.audio, auth: info.auth || undefined,
       },
     };
     const send = async (force) => {
@@ -4983,15 +5091,20 @@ onmessage = async ({ data: m }) => {
     if (gate) return [head, popBody(...gate)];
     const info = state.info;
     if (!info.subs.length) return [head, popBody(msgRow('info', t('noSubs')))];
-    const opt = info.subs.find((s) => s.key === settings.subsKey) || info.subs.find((s) => !s.auto) || info.subs[0];
+    // The track on screen comes first, translated when the player translates it; one picked here wins over it.
+    const cap = info.vid === videoId() ? playerTracks().caption : null;
+    const shown = cap && info.subs.find((s) => (cap.vss && s.vss ? s.vss === cap.vss : s.lang === cap.lang));
+    const list = shown && cap.tlang ? [translatedSub(shown, cap.tlang, cap.tname), ...info.subs] : info.subs;
+    const picked = state.subsPick?.vid === info.vid ? list.find((s) => s.key === state.subsPick.key) : null;
+    const opt = picked || (shown && (cap.tlang ? list[0] : shown)) || list.find((s) => s.key === settings.subsKey) || list.find((s) => !s.auto) || list[0];
     const fmt = SUB_FORMATS[settings.subFmt] ? settings.subFmt : 'srt';
     const seg = h('div', { class: 'ysd-seg', role: 'radiogroup', 'aria-label': t('fileFormat') }, Object.entries(SUB_FORMATS).map(([k, f]) =>
       h('button', { type: 'button', role: 'radio', 'aria-checked': String(k === fmt), class: k === fmt ? 'ysd-sel' : '',
         onclick: () => { settings.subFmt = k; saveSettings(); renderPopover(); } }, f.label)));
     return [head, popBody(
       h('div', {},
-        selectField(t('language'), info.subs.map((s) => ({ value: s.key, label: s.label, icon: s.auto ? 'auto' : null, hint: s.lang })), opt.key,
-          (k) => { settings.subsKey = k; saveSettings(); renderPopover(); }),
+        selectField(t('language'), list.map((s) => ({ value: s.key, label: s.label, icon: s.auto ? 'auto' : null, hint: s.tlang || s.lang })), opt.key,
+          (k) => { state.subsPick = { vid: info.vid, key: k }; if (!k.includes('-to-')) { settings.subsKey = k; saveSettings(); } renderPopover(); }),
         info.subs.some((s) => s.auto) ? h('div', { class: 'ysd-note', style: 'margin-top:8px' }, icon('auto', 16), t('autoSubsNote')) : null),
       h('div', {}, h('div', { class: 'ysd-label' }, t('fileFormat')), seg),
       popFoot(`${SUB_FORMATS[fmt].label} \u00b7 ${opt.label}`, () => startOption(opt, info, { subFormat: fmt })))];
@@ -6051,11 +6164,23 @@ onmessage = async ({ data: m }) => {
   let shortsMO = null;
   let shortsLoad = 0;
   const sb = {};
+  // YouTube shows Shorts in one of two layouts. The feed: one slot per Short (.reel-video-in-sequence-new), the
+  // player moving between them, scrolled in #shorts-container. The carousel (since late 2026): one picture per Short
+  // (.ytdShortsCarouselSlide), the active one marked, scrolled in ytd-shorts-carousel, the player in a slide of its
+  // own (#carousel-player-slide) placed over the active one.
+  const REEL = 'ytd-reel-video-renderer, ytd-reel-video-renderer-cow';
+  const shortsSlots = () => {
+    const c = document.querySelectorAll('ytd-shorts-carousel .ytdShortsCarouselSlide');
+    return [...(c.length ? c : document.querySelectorAll('.reel-video-in-sequence-new'))];
+  };
+  const shortsFeed = () => document.querySelector('ytd-shorts-carousel') || document.querySelector('#shorts-container');
+  // The slot the player is in, or plays over.
+  const playerSlot = (slots) => slots.find((sl) => sl.contains(playerEl()) || sl.querySelector('.ytdShortsCarouselActiveThumbnail'));
   const shortsColumn = () => {
     // The renderer around the player; one without a player (YouTube asks to sign in first: age-restricted
     // Shorts, or a check) is the only renderer there is.
-    const all = document.querySelectorAll('ytd-reel-video-renderer');
-    const reel = document.querySelector('#shorts-player')?.closest('ytd-reel-video-renderer') || document.querySelector('ytd-reel-video-renderer[is-active]')
+    const all = document.querySelectorAll(REEL);
+    const reel = document.querySelector('#shorts-player')?.closest(REEL) || document.querySelector('ytd-reel-video-renderer[is-active]')
       || (all.length === 1 ? all[0] : null);
     return reel?.querySelector('reel-action-bar-view-model') || reel?.querySelector('#actions') || null;
   };
@@ -6149,7 +6274,9 @@ onmessage = async ({ data: m }) => {
       if (slotFix?.el.isConnected) slotFix.el.style.setProperty('--ytd-shorts-player-ratio', slotFix.orig);
       slotFix = null;
     };
-    if (!onShorts() || !slot || shortIdOf(slot) === videoId()) { restore(); return; } // its own Short: YouTube's shape
+    // The carousel's player slide shows the active picture's Short.
+    const own = slot?.id === 'carousel-player-slide' ? shortIdOf(playerSlot(shortsSlots())) : shortIdOf(slot);
+    if (!onShorts() || !slot || own === videoId()) { restore(); return; } // its own Short: YouTube's shape
     if (slotFix && slotFix.el !== slot) restore();
     const v = docPip?.video || sp.querySelector('video');
     if (!v?.videoWidth) return;
@@ -6201,20 +6328,20 @@ onmessage = async ({ data: m }) => {
 
   // ---------- Shorts: one history for the session, like a browser's ----------
   // Every Short watched in this tab, in order, and where we are in that list. Back goes back through it and
-  // forward replays it in the same order; only past its end comes a new Short: the next one in YouTube's feed
-  // not watched in this session yet. A Short goes on where it was left. The page (scrolling, the arrow keys,
+  // forward replays it in the same order; only past its end comes a new Short: the next one in YouTube's feed.
+  // Every step moves one Short, never more on its own. A Short goes on where it was left. The page (scrolling, the arrow keys,
   // YouTube's arrows) and the picture-in-picture window (scrolling, its arrows and buttons) all go through it.
   // YouTube's feed alone can't be relied on for that: a Short opened directly (the only way while the tab is
   // in the background) gets a new feed after it, which may hold Shorts already watched, and going back and
   // forward then no longer follows what was watched.
-  const shortIdOf = (slot) => /\/vi\/([\w-]{11})\//.exec(slot?.querySelector('.reel-video-in-sequence-thumbnail')?.style.backgroundImage || '')?.[1] || null;
+  const shortIdOf = (slot) => /\/vi\/([\w-]{11})\//.exec(slot?.querySelector('.reel-video-in-sequence-thumbnail, .ytdShortsCarouselThumbnail')?.style.backgroundImage || '')?.[1] || null;
   // pending: on the way to a Short (the list already points at it); seek: where the Short coming back goes on.
-  const shortsHist = { list: [], pos: -1, cur: null, seen: new Set(), at: new Map(), pending: null, skips: 0, since: 0, seek: null };
+  const shortsHist = { list: [], pos: -1, cur: null, at: new Map(), pending: null, since: 0, seek: null };
   const histIndex = (vid) => shortsHist.list.reduce((best, id, j) => (id === vid && (best < 0 || Math.abs(j - shortsHist.pos) < Math.abs(best - shortsHist.pos)) ? j : best), -1);
 
   // When YouTube's feed of Shorts last moved (our scrolling, YouTube's, a swipe on a touch screen).
   let feedMovedAt = 0;
-  document.addEventListener('scroll', (e) => { if (e.target.id === 'shorts-container') feedMovedAt = Date.now(); }, { capture: true, passive: true });
+  document.addEventListener('scroll', (e) => { if (e.target === shortsFeed()) feedMovedAt = Date.now(); }, { capture: true, passive: true });
 
   // A step is on its way while its Short hasn't come and the feed still moves (one opened directly: for up to
   // 3 s); after it came, while the feed settles. A step whose scrolling stopped short is lost, not on its way.
@@ -6267,9 +6394,9 @@ onmessage = async ({ data: m }) => {
     } else if (hs.pos < hs.list.length - 1) {
       vid = hs.list[++hs.pos];
     } else {
-      vid = nextUnseen();
-      if (!vid) { // not known yet: YouTube's own next, checked when it comes
-        hs.pending = { fresh: true, at: Date.now() };
+      vid = nextInFeed();
+      if (!vid) { // not known yet: YouTube's own next
+        hs.pending = { at: Date.now() };
         document.querySelector('#navigation-button-down button')?.click();
         return;
       }
@@ -6294,12 +6421,6 @@ onmessage = async ({ data: m }) => {
     hs.pending = null;
     hs.cur = vid;
     hs.since = Date.now();
-    if (p?.fresh && hs.seen.has(vid) && hs.skips < 5) {
-      hs.skips++; // YouTube's next was one already watched (not only listed): on to the one after it
-      shortsStep(1, true);
-      return;
-    }
-    hs.skips = 0;
     if (hs.list[hs.pos] !== vid) {
       // Came another way (YouTube's own next, a swipe, a link).
       let again = true;
@@ -6314,36 +6435,29 @@ onmessage = async ({ data: m }) => {
       const left = again ? hs.at.get(vid) : null;
       if (left?.t > 1) hs.seek = { vid, ...left, until: Date.now() + 5000 };
     }
-    hs.seen.add(vid);
   }
 
-  // The next Short in YouTube's feed after the one the history is at, not watched yet.
-  function nextUnseen() {
+  // The next Short in YouTube's feed after the one the history is at (never one further: that skips a Short).
+  function nextInFeed() {
     const hs = shortsHist;
-    const slots = [...document.querySelectorAll('.reel-video-in-sequence-new')];
+    const slots = shortsSlots();
     let i = slots.findIndex((sl) => shortIdOf(sl) === hs.list[hs.pos]);
-    if (i < 0) i = slots.findIndex((sl) => sl.contains(playerEl()));
-    if (i < 0) return null;
-    for (let j = i + 1; j < slots.length; j++) {
-      const id = shortIdOf(slots[j]);
-      if (!id) return null;
-      if (!hs.seen.has(id)) return id; // watched, not just listed (a step that never arrived)
-    }
-    return null;
+    if (i < 0) i = slots.indexOf(playerSlot(slots));
+    return i < 0 ? null : shortIdOf(slots[i + 1]);
   }
 
   // A Short in the feed is scrolled to (YouTube plays the one in view; the neighbour glides in like with
   // YouTube's arrows). One that isn't there, or any while the tab is in the background (a feed that isn't
   // drawn doesn't move), is opened directly.
   function openShortHere(vid) {
-    const slots = [...document.querySelectorAll('.reel-video-in-sequence-new')];
+    const slots = shortsSlots();
     const target = slots.find((sl) => shortIdOf(sl) === vid);
-    const feed = document.querySelector('#shorts-container');
+    const feed = shortsFeed();
     const mid = innerHeight / 2;
     const inView = slots.find((sl) => { const r = sl.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
     // YouTube's feed moves one Short per scroll at most: only the neighbour of the one in view is scrolled to.
     if (!document.hidden && target && inView && feed && Math.abs(slots.indexOf(target) - slots.indexOf(inView)) === 1) {
-      const synced = inView.contains(playerEl()) && shortIdOf(inView) === videoId();
+      const synced = inView === playerSlot(slots) && shortIdOf(inView) === videoId();
       feed.scrollBy({ top: target.getBoundingClientRect().top - inView.getBoundingClientRect().top, behavior: synced ? 'smooth' : 'instant' });
     } else {
       if (shortsHist.pending) shortsHist.pending.nav = true;

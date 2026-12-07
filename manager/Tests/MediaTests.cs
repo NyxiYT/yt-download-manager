@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -20,6 +21,56 @@ namespace YTDM.Tests
         // "role formatId" for each part, for short comparisons.
         static string Plan(Info i, string kind, int height = 0) =>
             string.Join(", ", Media.Plan(NewJob(kind, height), i).Select(p => p.Role + " " + p.FormatId));
+
+        // ---------- audio tracks ----------
+
+        static Fmt Audio(string id, string codec, string xtags) => new Fmt
+        {
+            Id = id, ACodec = codec, VCodec = "none", Protocol = "https", Drc = xtags.Contains("drc=1"),
+            Url = "https://x.googlevideo.com/videoplayback?itag=" + id.Split('-')[0] + (xtags.Length > 0 ? "&xtags=" + Uri.EscapeDataString(xtags) : ""),
+        };
+
+        static Info Dubbed() => new Info
+        {
+            Formats =
+            {
+                Audio("140-0", "mp4a.40.2", "acont=dubbed:lang=de"), Audio("140-1", "mp4a.40.2", "acont=dubbed:lang=de:drc=1"),
+                Audio("251-0", "opus", "acont=dubbed:lang=de"), Audio("251-2", "opus", "acont=dubbed-auto:lang=fr"),
+                Audio("140-3", "mp4a.40.2", "acont=original:lang=en"),
+            },
+        };
+
+        [TestMethod]
+        public void NamesTracksTheSameWayEverywhere()
+        {
+            Assert.AreEqual("acont=dubbed:lang=de", Media.NormTrack("lang=de:acont=dubbed:drc=1"));
+            Assert.AreEqual("", Media.NormTrack("drc=1"));
+            Assert.AreEqual("", Media.NormTrack(null));
+            Assert.AreEqual("acont=dubbed:lang=de", Audio("140-1", "mp4a", "acont=dubbed:lang=de:drc=1").Track);
+        }
+
+        [TestMethod]
+        public void TakesTheAudioTrackTheUserListensTo()
+        {
+            var i = Dubbed();
+            Assert.AreEqual("140-3", Media.PickAudio(i, "mp4a").Id); // nothing asked: yt-dlp's best, the original
+            Assert.AreEqual("140-0", Media.PickAudio(i, "mp4a", "acont=dubbed:lang=de").Id); // the plain copy, not DRC
+            Assert.AreEqual("251-2", Media.PickAudio(i, "opus", "acont=dubbed-auto:lang=fr").Id);
+            Assert.IsNull(Media.PickAudio(i, "mp4a", "acont=dubbed-auto:lang=fr")); // there, in another codec
+            try
+            {
+                Media.PickAudio(i, null, "acont=dubbed:lang=ja");
+                Assert.Fail("took another language");
+            }
+            catch (Fail f) { Assert.AreEqual("errTrackGone", f.Key); }
+        }
+
+        [TestMethod]
+        public void AVideoWithOneTrackIgnoresTheAsk()
+        {
+            var i = new Info { Formats = { Audio("140", "mp4a.40.2", "") } };
+            Assert.AreEqual("140", Media.PickAudio(i, "mp4a", "acont=original:lang=en").Id);
+        }
 
         // ---------- cover art ----------
 

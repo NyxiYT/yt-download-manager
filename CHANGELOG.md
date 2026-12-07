@@ -5,6 +5,29 @@ All notable changes to YT Download Manager are listed here. Versions follow
 
 ## [Unreleased]
 
+### Added
+
+- Videos with several audio tracks (dubbed, original, audio description) download with the track the player is
+  playing, video and audio alike. When that track can't be had in the chosen format, the download stops with a
+  clear message instead of taking another language.
+- The subtitle picker starts on the track on screen, translated when the player translates it, and tells
+  automatic captions from the uploader's own.
+
+### Fixed
+
+- Downloading subtitles could switch the player's captions on for a moment (the CC button and caption window
+  flickered). The extension now asks without the player first, reuses a token the player already has, and only
+  then lets it load the captions unseen, with the CC button, the captions and the caption settings as they were.
+  A track fetched once in a page isn't fetched again.
+- Shorts: one scroll, swipe or arrow key could move two Shorts, and in YouTube's new carousel layout the
+  Download button beside a Short and the player's shape didn't follow the Short on screen. Every step now
+  moves one Short, in both layouts.
+
+### Changed
+
+- Releases build, smoke-test both installers and publish in a few minutes; the full compatibility runs (every
+  Windows version, Linux distribution and browser) moved to pull requests, a weekly run and manual runs.
+
 ## [1.13.4] - 2026-11-29
 
 ### Fixed
