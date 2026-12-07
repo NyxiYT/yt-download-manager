@@ -54,7 +54,7 @@ function drawMap(w: number, h: number, r: number, inset: number) {
     const edgeRow = y < band || y >= ch - band;
     for (let x = 0; x < cw; x++) {
       const lx = x - ins;
-      if (!edgeRow && lx > band && lx < iw - band) { x = Math.floor(iw - band + ins) - 1; continue; } // skip the middle of the row
+      if (!edgeRow && lx > band && lx < iw - band) { x = Math.ceil(iw - band + ins) - 1; continue; } // skip the middle of the row (ceil: floor can land back inside it and loop forever)
       const d = -sdf(lx + 0.5, y + 0.5, iw, ch, rr); // distance inside the rim
       if (!(d > 0 && d < rim)) continue;
       // the normal: which way the edge faces here
@@ -86,7 +86,7 @@ function drawShine(w: number, h: number, r: number, inset: number) {
     const edgeRow = y < band || y >= c.height - band;
     for (let x = 0; x < c.width; x++) {
       const lx = x - inset;
-      if (!edgeRow && lx > band && lx < iw - band) { x = Math.floor(iw - band + inset) - 1; continue; }
+      if (!edgeRow && lx > band && lx < iw - band) { x = Math.ceil(iw - band + inset) - 1; continue; }
       const d = -sdf(lx + 0.5, y + 0.5, iw, h, r);
       if (!(d > -0.5 && d < SHINE)) continue;
       const gx = sdf(lx + 1, y, iw, h, r) - sdf(lx - 1, y, iw, h, r);

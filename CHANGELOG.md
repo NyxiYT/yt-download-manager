@@ -3,7 +3,7 @@
 All notable changes to YT Download Manager are listed here. Versions follow
 [semantic versioning](https://semver.org): `MAJOR.MINOR.PATCH`.
 
-## [Unreleased]
+## [1.13.5] - 2026-12-07
 
 ### Added
 
@@ -22,6 +22,9 @@ All notable changes to YT Download Manager are listed here. Versions follow
 - Shorts: one scroll, swipe or arrow key could move two Shorts, and in YouTube's new carousel layout the
   Download button beside a Short and the player's shape didn't follow the Short on screen. Every step now
   moves one Short, in both layouts.
+- "Add to browser" opens the extensions page of your default browser, or of an installed supported browser
+  when the default isn't one, in a new tab of the window that's already open instead of a new window.
+- The website could freeze in smaller windows.
 
 ### Changed
 
@@ -285,6 +288,7 @@ The first public release.
 
 - Resizing the Shorts picture-in-picture window from Chrome's own border no longer changes only one side.
 
+[1.13.5]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.13.5
 [1.13.4]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.13.4
 [1.13.3]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.13.3
 [1.13.2]: https://github.com/NyxiYT/yt-download-manager/releases/tag/v1.13.2
