@@ -5254,7 +5254,6 @@ onmessage = async ({ data: m }) => {
   }
 
   // ---------- YouTube theme ----------
-  const isDark = () => document.documentElement.hasAttribute('dark');
   function ytThemePref() {
     const m = /(?:^|;\s*)PREF=([^;]*)/.exec(document.cookie);
     const f6 = parseInt(new URLSearchParams(m ? m[1] : '').get('f6') || '0', 16);
