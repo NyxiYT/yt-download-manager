@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import { DISCUSSIONS, ISSUES, RELEASES, SUMS } from '../lib/content';
+
+const base = import.meta.env.BASE_URL;
+const ext = '<code>chrome://extensions</code>';
+// The ids are README.md's anchors, so links into the old FAQ keep working here.
+const faq: [string, string, string][] = [
+  ['why-does-windows-say-windows-protected-your-pc', 'Why does Windows say "Windows protected your PC"?',
+    `<p>The installers are currently not code-signed, and Windows shows this warning for new apps that aren't. It doesn't mean the app is harmful. Click <strong>More info</strong>, then <strong>Run anyway</strong>. If you want to be extra sure, compare the file's checksum with the one in <a href="${SUMS}">SHA256SUMS.txt</a> (see <a href="${base}download/#smartscreen">Unsigned builds and checksums</a>). The full source code is in this repository.</p>`],
+  ['where-are-my-downloaded-files', 'Where are my downloaded files?',
+    `<p>In your <strong>Downloads</strong> folder, unless you picked another one. To see the folder, click the folder icon next to a download in the download history, or open the app and click <strong>Open</strong> under "Saving to".</p>`],
+  ['how-do-i-update', 'How do I update?',
+    `<p>The app does it for you (version 1.9.0 and newer). It looks for a new version when it starts, when you open its window or tray menu, when you use it from YouTube, and when your PC wakes up or goes back online, so a new version shows up within minutes. When one is out, a notification says so. Click it, or click <strong>Update</strong> in the app window or at the top of the tray icon's menu. The app downloads the new version, installs it and starts again. Your settings and downloads stay. The browser extension updates itself as well, as soon as no YouTube tab is open.</p>
+    <p>You can also update by hand: download the newest installer from the <a href="${RELEASES}">latest release</a> and open it. It sees the version you have and offers <strong>Update</strong>.</p>
+    <p><strong>Coming from version 1.8.0 or older?</strong> After this one update, open your browser's extensions page (${ext}), click the <strong>reload</strong> icon (the round arrow) on the Tapedeck card and refresh your YouTube tabs. From then on the extension updates itself.</p>
+    <p>Installed with Scoop? <code>scoop update yt-download-manager</code> works too.</p>`],
+  ['something-is-broken-how-do-i-repair-the-app', 'Something is broken. How do I repair the app?',
+    `<p>Open the installer again (the same version you have). It offers <strong>Repair</strong>. Click it. This puts back all of the app's files and tools and keeps your settings.</p>`],
+  ['how-do-i-uninstall', 'How do I uninstall?',
+    `<p>Open the installer again and click <strong>Uninstall</strong>. It asks once more before it removes anything.</p>
+    <p>You can also uninstall it like any other app: open Windows <strong>Settings</strong> → <strong>Apps</strong> → <strong>Installed apps</strong>, find <strong>Tapedeck</strong>, click the three dots next to it and choose <strong>Uninstall</strong>.</p>
+    <p>Uninstalling removes everything the app put on your PC: the program, its settings, logs, temporary files and tools, the shortcuts, and all of its registry entries. Your downloaded videos stay where they are.</p>
+    <p>Two things are up to you afterwards:</p>
+    <ol><li>Open your browser's extensions page (${ext}) and click <strong>Remove</strong> on the Tapedeck card. This also deletes the extension's settings and download history in the browser.</li>
+    <li>Delete the installer file (<code>YTDownloadManager-Setup-x64.exe</code>) from your Downloads folder if you still have it.</li></ol>`],
+  ['what-do-i-do-when-a-download-fails', 'What do I do when a download fails?',
+    `<ol><li>Open the download history (the clock button). It shows the reason and, often, a button to try again.</li>
+    <li>Make sure the app is running. Its icon should be in the system tray, next to the clock. If it isn't, start <strong>Tapedeck</strong> from the Start menu.</li>
+    <li>Try again a few minutes later. YouTube sometimes refuses downloads for a short while.</li>
+    <li>Still failing? <a href="${ISSUES}">Open an issue</a> and add the app's log: open the app, click <strong>Diagnostics</strong>, and attach <code>manager.log</code>.</li></ol>`],
+  ['is-it-free-does-it-collect-data', 'Is it free? Does it collect data?',
+    `<p>It is free and open source. There are no ads, no accounts and no tracking. The extension talks only to YouTube, to the app on your own PC, and to jsDelivr (a public file host) to fetch FFmpeg if the browser has to convert a file itself. The app asks GitHub for a new version when it starts or is used, at most every 10 minutes, and every 12 hours otherwise. That request carries nothing about you or your PC. To turn it off, open the app, click <strong>Advanced</strong> at the bottom of its window and turn off <strong>Look for new versions</strong>. Every connection is listed in the <a href="${base}privacy/">privacy policy</a>.</p>`],
+  ['can-the-app-use-my-own-yt-dlp', 'Can the app use my own yt-dlp?',
+    `<p>Yes. Open the app, click <strong>Advanced</strong> at the bottom of its window, then <strong>Use my own…</strong> and pick your <code>yt-dlp.exe</code>. The app checks that it answers with a yt-dlp version. It doesn't update your copy, so keep it up to date yourself; <strong>Use the built-in one</strong> goes back to the copy the app keeps up to date.</p>`],
+];
+const fixes: [string, string][] = [
+  ["The toolbar doesn't show under videos", `Refresh the YouTube tab (F5). Check that the extension is turned on in ${ext}. If you hid the toolbar, click the extension's icon and choose <strong>Show download toolbar</strong>`],
+  ['The app says Not connected', `Open or refresh a YouTube tab. The extension connects when YouTube loads. If it still says "Not connected", click the reload icon on the extension's card in ${ext}`],
+  ['"YouTube refused the download" or downloads stop at once', `Make sure the app is running. In the toolbar's ⋮ menu on YouTube, turn on <strong>Tapedeck app</strong>`],
+  ['An age-restricted or members-only video won\'t download', 'Sign in to YouTube in the same browser, with an account that may watch the video'],
+  ['The toolbar shows up twice', 'You have both the extension and the userscript turned on. Turn one of them off'],
+  ['Downloads are slow while you watch a video', "That's on purpose: downloads make room for your video. They speed up again by themselves"],
+  ['Your antivirus warns about the installer', `New, unsigned apps sometimes trigger warnings. Compare the checksum (see the <a href="#${faq[0][0]}">FAQ</a>) and report it to your antivirus vendor as a false positive`],
+  ['After an update, things behave like the old version', `Click the reload icon on the extension's card in ${ext}, then refresh your YouTube tabs`],
+];
+---
+<Base title="Help – Tapedeck" description="Answers to common questions about Tapedeck, fixes for common problems, and how to repair or uninstall the app." path="help/">
+  <div class="wrap">
+    <div class="page-head">
+      <h1 class="h1">Help</h1>
+      <p class="lead">Answers to common questions. Can't find yours? <a class="link" href={ISSUES}>Report a bug</a> or <a class="link" href={DISCUSSIONS}>start a discussion</a>.</p>
+    </div>
+
+    <section class="faq" id="faq" aria-label="Frequently asked questions">
+      {faq.map(([id, q, a], i) => (
+        <details id={id} open={i === 0}>
+          <summary><h3>{q}</h3><span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans" set:html={a} />
+        </details>
+      ))}
+    </section>
+
+    <section class="section" id="troubleshooting">
+      <h2 class="h2">Troubleshooting</h2>
+      <table class="fixes">
+        <thead><tr><th scope="col">Problem</th><th scope="col">Fix</th></tr></thead>
+        <tbody>
+          {fixes.map(([problem, fix]) => <tr><th scope="row">{problem}</th><td set:html={fix} /></tr>)}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section split repair" id="repair">
+      <div class="stack">
+        <h2 class="h2">Repair or uninstall</h2>
+        <p class="muted">Open the installer again, the same version you have. It offers <strong>Repair</strong>, which puts back the app's files and keeps your settings, and <strong>Uninstall</strong>, which asks once more before it removes anything. Your downloaded videos stay where they are.</p>
+      </div>
+      <div class="shots">
+        <Shot name="Help-Repairing" alt="Tapedeck Setup repairing the app, with a progress bar" sizes="(max-width: 640px) 50vw, 320px" />
+        <Shot name="Help-Uninstall" alt="Tapedeck Setup asking before it uninstalls: your downloaded files stay where they are" sizes="(max-width: 640px) 50vw, 320px" />
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // A link to one question opens it.
+  const openTarget = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  };
+  openTarget();
+  addEventListener('hashchange', openTarget);
+</script>
+
+<style>
+  .page-head { max-width: 760px; padding-top: 80px; }
+  .page-head .lead { margin-top: 16px; }
+
+  .faq { margin-top: 64px; border-bottom: 1px solid var(--hair); }
+  .faq details { border-top: 1px solid var(--hair); }
+  /* Deep links land below the sticky menu bar. */
+  .faq, .faq details, .section { scroll-margin-top: 64px; }
+  .faq summary { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 20px 0; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary h3 { font-size: 21px; line-height: 1.35; }
+  .faq summary:hover h3 { color: var(--link); }
+  .pm { flex: none; width: 15px; font-size: 24px; line-height: 28px; color: var(--muted); }
+  .pm::before { content: '+'; }
+  details[open] .pm::before { content: '\2212'; }
+  .ans { max-width: 708px; margin-top: -8px; padding-bottom: 20px; font-size: 17px; line-height: 1.6; }
+  .ans > :global(* + *) { margin-top: 12px; }
+  .ans :global(ol) { list-style: decimal; padding-left: 1.3em; }
+  .ans :global(li + li) { margin-top: 8px; }
+  .ans :global(a) { color: var(--link); text-decoration: underline; text-underline-offset: 0.14em; text-decoration-thickness: 1px; }
+
+  .ans :global(code), .fixes :global(code) { font-size: 14px; line-height: 1.5; background: var(--shell); border-radius: 4px; padding: 1px 5px; }
+
+  .fixes { width: 100%; margin-top: 48px; border-collapse: collapse; font-size: 16px; line-height: 1.5; text-align: left; }
+  .fixes th, .fixes td { padding: 12px 24px 12px 0; vertical-align: top; font-weight: 400; }
+  .fixes thead th { font-weight: 500; border-bottom: 1px solid var(--ink); }
+  .fixes thead th:first-child { width: 360px; }
+  .fixes tbody th { font-weight: 500; }
+  .fixes tbody tr { border-bottom: 1px solid var(--hair); }
+  .fixes td { padding-right: 0; }
+  .fixes :global(a) { color: var(--link); text-decoration: none; }
+  .fixes :global(a:hover) { text-decoration: underline; }
+
+  .repair { align-items: start; }
+  .repair .stack > p { margin-top: 24px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  @media (max-width: 640px) {
+    .page-head { padding-top: 48px; }
+    .faq summary h3 { font-size: 18px; }
+    .pm { line-height: 24px; }
+    .fixes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .fixes, .fixes tbody, .fixes tr, .fixes th, .fixes td { display: block; }
+    .fixes tbody tr { padding: 14px 0; }
+    .fixes th, .fixes td { padding: 0; }
+    .fixes td { margin-top: 4px; }
+  }
+</style>

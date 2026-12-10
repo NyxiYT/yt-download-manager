@@ -1,0 +1,78 @@
+---
+// Every release in CHANGELOG.md, rendered by Astro's own markdown pipeline at build time and split at each "## [x.y.z] - date".
+import Base from '../layouts/Base.astro';
+import { compiledContent } from '../../../CHANGELOG.md';
+import { DOWNLOAD_X64, REPO } from '../lib/content';
+import { cassette } from '../lib/icons';
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// 2026-12-07 -> "7 Dec 2026" (a fixed list: Intl writes "Sept" in some Node versions)
+const shortDate = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+};
+
+const releases = (await compiledContent())
+  // Markdown's smart quotes; the design keeps the file's straight ones.
+  .replace(/[‘’]/g, "'")
+  .replace(/[“”]/g, '"')
+  .split(/(?=<h2[\s>])/)
+  .slice(1)
+  .map((part) => {
+    const head = /^<h2[^>]*>([\s\S]*?)<\/h2>/.exec(part);
+    const m = head && /(\d+\.\d+\.\d+)\D*?(\d{4}-\d{2}-\d{2})/.exec(head[1].replace(/<[^>]+>/g, ''));
+    if (!head || !m) throw new Error(`CHANGELOG.md: a "##" heading without "[x.y.z] - YYYY-MM-DD": ${part.slice(0, 80)}`);
+    return { version: m[1], iso: m[2], date: shortDate(m[2]), html: part.slice(head[0].length).trim() };
+  });
+if (!releases.length) throw new Error('CHANGELOG.md has no releases');
+const oldest = releases[releases.length - 1].version;
+---
+<Base title="Changelog – Tapedeck" description={`Every release of Tapedeck since ${oldest}: what was added, fixed and changed.`} path="changelog/">
+  <div class="wrap">
+    <div class="page-head">
+      <h1 class="h1">Changelog</h1>
+      <p class="lead">Every release since {oldest}. Files for each one are on <a class="link" href={REPO + '/releases'}>GitHub releases</a>.</p>
+    </div>
+    <div class="releases">
+      {releases.map((r, i) => (
+        <article class="release" id={'v' + r.version}>
+          <div class="when">
+            <h2 class="ver mono">{r.version}</h2>
+            <time class="date mono" datetime={r.iso}>{r.date}</time>
+            {i === 0 && <a class="btn btn-primary btn-sm" href={DOWNLOAD_X64}><Fragment set:html={cassette} />Download<span class="sr"> {r.version}</span></a>}
+          </div>
+          <div class="notes" set:html={r.html} />
+        </article>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page-head { max-width: 760px; padding-top: 80px; }
+  .page-head .lead { margin-top: 16px; }
+  .releases { margin-top: 64px; }
+
+  .release { display: grid; grid-template-columns: 220px 1fr; gap: 64px; padding: 48px 0; border-top: 1px solid var(--hair); scroll-margin-top: 64px; }
+  .when { position: sticky; top: 88px; align-self: start; }
+  .ver { display: block; font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: 0; }
+  .date { display: block; margin-top: 4px; font-size: 15px; line-height: 1.2; color: var(--muted); }
+  .when .btn { margin-top: 18px; }
+
+  .notes { font-size: 17px; line-height: 1.6; }
+  .notes > :global(* + *) { margin-top: 24px; }
+  .notes :global(h3) { font-size: 18px; line-height: 1.6; }
+  .notes > :global(h3 + *) { margin-top: 8px; }
+  .notes :global(ul) { padding-left: 20px; }
+  .notes :global(li + li) { margin-top: 12px; }
+  .notes :global(strong) { font-weight: 500; }
+  .notes :global(a) { color: var(--link); text-underline-offset: 0.14em; text-decoration-thickness: 1px; }
+  .notes :global(code) { font-size: 0.88em; background: var(--shell); border-radius: 4px; padding: 0.05em 0.3em; }
+
+  @media (max-width: 640px) {
+    .page-head { padding-top: 48px; }
+    .release { display: block; padding: 32px 0; }
+    .when { position: static; }
+    .notes { margin-top: 16px; }
+  }
+</style>

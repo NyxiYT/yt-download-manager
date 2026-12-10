@@ -57,8 +57,8 @@ jobs:
         working-directory: site
         run: npx --yes @lhci/cli@0.15.1 autorun --config=lighthouserc.json
 
-      # The showcases' drawn cursor must land on what it clicks, at 390, 768, 1280 and 1920 px (tests/cursor.spec.ts).
-      - name: Cursor tests
+      # Every page loads, its links resolve, and the theme switch and phone menu work (site/tests/pages.spec.ts).
+      - name: Page tests
         working-directory: site
         run: |
           npx playwright install --with-deps chromium

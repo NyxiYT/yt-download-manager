@@ -1,0 +1,235 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import { DOWNLOAD_X64, DOWNLOAD_X86, EXTENSION_ZIP, USERSCRIPT, SUMS } from '../lib/content';
+import { cassette } from '../lib/icons';
+import { latestRelease } from '../lib/release';
+
+const base = import.meta.env.BASE_URL;
+const { version, date } = await latestRelease();
+
+const cards = [
+  { title: 'Windows, 64-bit', text: 'Most Windows PCs, including Windows on ARM.', file: 'YTDownloadManager-Setup-x64.exe', href: DOWNLOAD_X64, primary: true },
+  { title: 'Windows, 32-bit', text: 'Older PCs with 32-bit Windows.', file: 'YTDownloadManager-Setup-x86.exe', href: DOWNLOAD_X86 },
+  { title: 'Extension only', text: 'Linux, or without the app. Up to 1080p.', file: 'YTStandaloneDownloader-Extension.zip', href: EXTENSION_ZIP, id: 'extension' },
+];
+
+// Step text keeps the Figma wording; <strong> marks what's on screen. Tray widths are the Figma figure widths.
+const steps: { html: string; shot?: [string, string, number] }[] = [
+  { html: 'Download <span class="mono">YTDownloadManager-Setup-x64.exe</span> and open it.' },
+  { html: 'If Windows shows "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>. Windows shows this for new apps that aren\'t signed with a paid certificate.' },
+  { html: 'Click <strong>Install</strong>. You don\'t need administrator rights; the app installs only for your Windows user.', shot: ['Download-Setup', 'The Tapedeck installer with its Install button', 422] },
+  { html: 'Wait a few seconds while it installs.', shot: ['Download-Installing', 'The installer while it installs', 422] },
+  { html: 'Click <strong>Open</strong>.', shot: ['Download-Ready', 'The installer when it is done, with Close and Open buttons', 422] },
+  { html: 'Click <strong>Add to browser</strong> in the app window. Your browser opens its extensions page, and the app copies the extension\'s folder path for you.', shot: ['Download-Not-connected', 'The Tapedeck app window, not connected yet, with its Add to browser button', 443] },
+  { html: 'Turn on <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, paste the path into the folder window\'s address bar with <strong>Ctrl+V</strong>, press <strong>Enter</strong> and click <strong>Select Folder</strong>.', shot: ['Download-Extensions-page', "The browser's extensions page with Developer mode on and the extension added", 560] },
+  { html: 'Open any YouTube video. If YouTube was already open, press <strong>F5</strong> first. The toolbar appears under the video, and the app says <strong>Connected</strong>.', shot: ['Download-Toolbar-under-the-video', 'The download toolbar under a YouTube video', 560] },
+];
+
+const requirements = [
+  ['Windows', "Windows 10 or 11: 64-bit, 32-bit or ARM. Windows 7 and 8.1 aren't supported"],
+  ['Linux', 'The extension only. Tested on Ubuntu 22.04 and 24.04, Debian 12, Fedora 44, Arch and Linux Mint 22.3'],
+  ['Browser', 'Chrome, Edge, Chromium, Brave, Opera or Vivaldi, version 111 or newer. Not Firefox'],
+  ['Memory (RAM)', '2 GB. The app uses under 2 MB while it waits and up to about 250 MB while several downloads run at once, plus yt-dlp and FFmpeg while they work'],
+  ['Disk space', 'About 300 MB for the 64-bit app (230 MB for 32-bit), plus space for your downloads. While a video downloads, it needs about twice its size for a moment'],
+  ['Internet', 'Needed for every download'],
+  ['Other software', 'None. The installer brings everything it needs: yt-dlp, FFmpeg, and Deno (64-bit) or Node.js (32-bit). .NET Framework 4.8 is already part of Windows 10 (version 1903 and newer) and Windows 11'],
+];
+
+const code = {
+  scoop: 'scoop bucket add nyxiyt https://github.com/NyxiYT/yt-download-manager\nscoop install nyxiyt/yt-download-manager',
+  flatpak: 'flatpak override --user --filesystem=~/yt-extension com.google.Chrome',
+  hashWin: 'Get-FileHash .\\YTDownloadManager-Setup-x64.exe -Algorithm SHA256',
+  hashLinux: 'sha256sum -c SHA256SUMS.txt --ignore-missing',
+};
+---
+<Base title="Download – Tapedeck" description="Download Tapedeck for Windows (64-bit or 32-bit), or the browser extension on its own for Linux. Install steps, Scoop, checksums and system requirements." path="download/">
+  <div class="wrap">
+    <div class="page-head">
+      <h1 class="h1">Download</h1>
+      <p class="lead">Version {version}, released {date}. <a class="link" href={base + 'changelog/'}>What's new</a></p>
+    </div>
+
+    <div class="dl-grid">
+      {cards.map((c) => (
+        <div class="dl-card" id={c.id}>
+          <div class="dl-label">
+            <div class="top"><h2 class="h3">{c.title}</h2>{c.primary && <span class="tag">Recommended</span>}</div>
+            <p>{c.text}</p>
+            <span class="mono">{c.file}</span>
+          </div>
+          <a class:list={['btn', c.primary ? 'btn-primary' : 'btn-secondary']} href={c.href}><Fragment set:html={cassette} />Download<span class="sr"> {c.title}</span></a>
+        </div>
+      ))}
+    </div>
+
+    <div class="also small muted">
+      Also: <a class="link" href={USERSCRIPT}>the userscript</a> for Tampermonkey, and <a class="link" href={SUMS}>SHA256SUMS.txt</a> to check a download.{' '}
+      <details id="is-64-bit"><summary class="link">Is my Windows 64-bit?</summary>
+        <span class="answer">Press the Windows key, type <code>About your PC</code> and open it. Look at <strong>System type</strong>. If it says "64-bit operating system", take the 64-bit file. Almost all PCs from the last 10 years are 64-bit.</span>
+      </details>
+    </div>
+
+    <section class="section" id="windows">
+      <div class="subhead">
+        <h2 class="h2">Install on Windows</h2>
+        <p class="muted">The 32-bit installer works the same way.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step">
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <p set:html={s.html} />
+            {s.shot && <div class="shot" style={`--w:${s.shot[2]}px`}><Shot name={s.shot[0]} alt={s.shot[1]} sizes={`(max-width: 960px) 100vw, ${s.shot[2]}px`} /></div>}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section split" id="scoop">
+      <div class="stack">
+        <h2 class="h2">Install with Scoop</h2>
+        <p class="muted">Scoop picks the 64-bit or 32-bit version for you. Then open Tapedeck from the Start menu and continue at step 6.</p>
+      </div>
+      <div class="code"><div class="bar"><span>PowerShell</span><button type="button">Copy</button></div><pre>{code.scoop}</pre></div>
+    </section>
+
+    <section class="section split" id="linux">
+      <div class="stack">
+        <h2 class="h2">Linux</h2>
+        <p class="muted">The app doesn't run on Linux. The extension works on its own in Chrome, Chromium, Edge, Brave, Opera or Vivaldi, usually up to 1080p.</p>
+      </div>
+      <div class="col">
+        <ol class="flow">
+          <li><span class="n">1</span><p>Download <a class="mono" href={EXTENSION_ZIP}>YTStandaloneDownloader-Extension.zip</a> and unzip it into a folder you keep, like <code>~/yt-extension</code>.</p></li>
+          <li><span class="n">2</span><p>Open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>.</p></li>
+          <li><span class="n">3</span><p>Select the unzipped folder, the one that contains <code>manifest.json</code>.</p></li>
+          <li><span class="n">4</span><p>Open a YouTube video. The toolbar appears under it.</p></li>
+        </ol>
+        <p class="small muted">Snap: unzip into a folder in your home folder that doesn't start with a dot. Flatpak: let the browser see the folder:</p>
+        <div class="code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre>{code.flatpak}</pre></div>
+      </div>
+    </section>
+
+    <section class="section split" id="smartscreen">
+      <div class="stack">
+        <h2 class="h2">If Windows warns you</h2>
+        <p class="muted">The installers aren't code-signed yet, so SmartScreen may say "Windows protected your PC". Click <strong>More info</strong>, then <strong>Run anyway</strong>. To check a download, compare its checksum with the one in SHA256SUMS.txt.</p>
+      </div>
+      <div class="col">
+        <div class="code"><div class="bar"><span>PowerShell</span><button type="button">Copy</button></div><pre>{code.hashWin}</pre></div>
+        <div class="code"><div class="bar"><span>Linux</span><button type="button">Copy</button></div><pre>{code.hashLinux}</pre></div>
+      </div>
+    </section>
+
+    <section class="section" id="requirements">
+      <div class="subhead"><h2 class="h2">System requirements</h2></div>
+      <div class="table-scroll">
+        <table class="table">
+          <colgroup><col /><col /></colgroup>
+          <thead><tr><th><span class="sr">Part</span></th><th>Minimum</th></tr></thead>
+          <tbody>
+            {requirements.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted tested">Tested on every release: Windows 11 (x64 and ARM), Windows 10 (x64 and 32-bit), Windows Server 2022 and 2025, Ubuntu, Debian, Fedora, Arch and Linux Mint. Not supported: Windows 7 and 8.1, macOS, Firefox.</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Copy buttons on the code blocks: "Copied" for 2 s.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.code button')) {
+    btn.addEventListener('click', async () => {
+      const text = btn.closest('.code')?.querySelector('pre')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+        setTimeout(() => (btn.textContent = 'Copy'), 2000);
+      } catch {
+        btn.textContent = 'Select and copy';
+      }
+    });
+  }
+</script>
+
+<style>
+  .page-head { max-width: 760px; padding-top: 80px; }
+  .page-head .lead { margin-top: 16px; }
+
+  .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  /* Labels keep their own height, as in Figma: the button sits right under the label, not at the card's foot. */
+  .dl-card { padding: 10px 10px 9px; gap: 11px; }
+  .dl-card .dl-label { flex: none; }
+  /* Figma breaks lines greedily; "pretty" moves words down (e.g. "Windows on / ARM." becomes "Windows / on ARM."). */
+  p, h2 { text-wrap: wrap; }
+  .dl-label .tag { flex: none; align-self: flex-start; margin-top: 3px; background: var(--record); color: #fff; border-radius: 999px; padding: 1px 10px; font-weight: 500; font-size: 14px; line-height: 1.6; }
+
+  .also { margin-top: 24px; }
+  .also details { display: inline; }
+  .also summary { display: inline; cursor: pointer; list-style: none; }
+  .also summary::-webkit-details-marker { display: none; }
+  .also .answer { display: block; margin-top: 8px; max-width: 68ch; }
+  .also code { font-size: 0.94em; }
+
+  .subhead { max-width: 720px; margin-bottom: 48px; }
+  .subhead p { margin-top: 12px; }
+
+  .steps { display: grid; gap: 48px; }
+  .step { display: flex; align-items: flex-start; }
+  .step > p { flex: 0 1 502px; margin-left: 36px; font-size: 18px; }
+  .step .shot { flex: 0 1 var(--w); margin-left: 24px; }
+  .num { flex: none; width: 36px; height: 36px; display: grid; place-items: center; background: var(--shell); border-radius: 10px; font: 500 16px/1 var(--mono); }
+  .step :global(.mono), .flow .mono { font-size: 15px; line-height: 1.6; }
+  a.mono { color: var(--ink); text-decoration: none; }
+  a.mono:hover { text-decoration: underline; }
+
+  .split { align-items: start; }
+  .split > .stack > p { font-size: 18px; }
+  .col > * + * { margin-top: 16px; }
+  .col > .flow + p { margin-top: 16px; }
+  .col > p + .code { margin-top: 16px; }
+
+  .flow { display: grid; gap: 12px; }
+  .flow li { display: flex; gap: 16px; }
+  .flow .n { flex: none; width: 9px; font: 400 15px/24px var(--mono); padding-top: 3px; color: var(--muted); }
+  .flow p, .step > p { overflow-wrap: anywhere; }
+  code { font-size: 16px; line-height: 1.58; background: var(--shell); border-radius: 4px; padding: 0 5px; }
+
+  .code { --code-muted: #9aa3b5; background: var(--code); color: var(--code-ink); border-radius: 14px; overflow: hidden; }
+  .code .bar { display: flex; justify-content: space-between; align-items: center; height: 53px; padding: 0 12px 0 20px; border-bottom: 1px solid color-mix(in srgb, var(--code-ink) 10%, transparent); }
+  .code .bar span { font-size: 14px; line-height: 1.6; color: var(--code-muted); }
+  .code button { font: 500 14px/16px var(--sans); color: var(--code-ink); background: none; border: 1px solid color-mix(in srgb, var(--code-ink) 18%, transparent); border-radius: 6px; height: 32px; padding: 0 12px; cursor: pointer; transition: background-color 120ms; }
+  .code button:hover { background: color-mix(in srgb, var(--code-ink) 8%, transparent); }
+  .code pre { margin: 0; padding: 18px 20px; font: 400 15px/24px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  .table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 16px; line-height: 1.5; }
+  .table th, .table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; }
+  .table th { font-weight: 500; }
+  .table col:first-child { width: 360px; }
+  .table thead th { border-bottom: 1px solid var(--ink); }
+  .table tbody th, .table td { border-bottom: 1px solid var(--hair); }
+  .tested { margin-top: 16px; }
+
+  @media (max-width: 960px) {
+    .dl-grid { grid-template-columns: 1fr; }
+    .step { display: grid; grid-template-columns: 36px 1fr; column-gap: 24px; }
+    .step > p { margin-left: 0; }
+    .step .shot { grid-column: 2; margin: 24px 0 0; width: 100%; max-width: var(--w); }
+    /* Figma's phone frame keeps the 24px picture gap under steps without a picture too. */
+    .step:not(:has(.shot)) { padding-bottom: 24px; }
+    .split, .split.flip { gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .page-head { padding-top: 48px; }
+    .split > .stack > p { font-size: 17px; }
+    .flow .n { padding-top: 2px; }
+    code { font-size: 15px; }
+    .table thead { display: none; }
+    .table, .table tbody, .table tr, .table th, .table td { display: block; width: auto; }
+    .table tr { padding: 14px 0; border-bottom: 1px solid var(--hair); }
+    .table tbody th, .table td { border: 0; padding: 0; }
+    .table td { margin-top: 4px; }
+  }
+</style>

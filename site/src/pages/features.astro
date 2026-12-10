@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+
+const groups = [
+  {
+    id: 'downloading',
+    title: 'Downloading',
+    shot: ['Features-Download-video', 'The quality picker open under a video, with every resolution up to 2160p60'],
+    rows: [
+      ['Download videos in up to 8K quality', 'Every resolution the video has, from 144p up to 4320p (8K), with 60 fps and HDR where YouTube offers them. The highest one is picked for you. 1440p, 4K and 8K need the Windows app (see compatibility).'],
+      ['YouTube to MP3', "Save just the audio as MP3 or M4A (with the video's picture as cover art, if you like), Opus or WAV."],
+      ['The language you hear', 'On videos with several audio tracks (dubbed, original, audio description), the download has the one the player is playing.'],
+      ['Only the part you need', 'Set a start and end time to download a short clip instead of the whole video.'],
+      ['Thumbnails', "Save a video's preview picture in full size. Shorts also offer their tall portrait picture."],
+      ['Subtitles', "Save the video's subtitles as a file: the track on screen is picked for you, also when the player translates it. The player and its captions don't change while you download."],
+      ['Screenshots', 'Save the exact frame you are watching as a picture.'],
+      ['YouTube Shorts', 'Every Short gets a Download button beside it, with the same choices as normal videos.'],
+      ['Age-restricted and members-only videos', 'If your YouTube account may watch a video, the app can download it too, using your own sign-in from the browser.'],
+    ],
+  },
+  {
+    id: 'the-app',
+    title: 'The app',
+    shot: ['Features-Connected', 'The Tapedeck app window, connected to the browser, with its settings'],
+    rows: [
+      ['Saves to any folder', 'Your Downloads folder by default. You can pick another one at any time.'],
+      ['Fast', 'Large files are downloaded in several parts at once.'],
+      ['Keeps going', 'Downloads continue when you close the tab, and pick up again after a restart.'],
+      ['Your video comes first', "When the video you are watching needs the connection, downloads slow down for a moment so your video doesn't stutter."],
+      ['Runs quietly', 'It starts with Windows and waits in the system tray (the small icons next to the clock).'],
+      ['Light or dark', 'The app and its installer follow your Windows setting for light or dark mode.'],
+      ['Updates itself', 'When a new version is out, one click installs it. The browser extension follows on its own.'],
+      ['Easy to repair or remove', 'Open the installer again and pick Repair or Uninstall.'],
+      ['Stays up to date with YouTube', 'Its download engine (yt-dlp) updates itself about once a week.'],
+      ['Connects by itself', 'The extension finds the app on its own. There is nothing to set up.'],
+    ],
+  },
+  {
+    id: 'watching',
+    title: 'Watching',
+    shot: ['Features-Downloads-list', 'The downloads list with two finished downloads of Big Buck Bunny'],
+    rows: [
+      ['Download history', "A clock button in YouTube's top bar shows your downloads, their progress and where they were saved."],
+      ['Big Picture', 'Keeps the video in view in a corner while you scroll through comments.'],
+      ['Picture-in-picture for Shorts', "Watch Shorts in a small window on top of your other windows. Scroll or use the arrow keys to go to the next Short. The window keeps the video's shape when you resize it."],
+      ['Back and forward through Shorts', 'Going back shows the Shorts you already watched, in order.'],
+      ['Loop and theme', 'Repeat a video, or switch YouTube between light and dark with one click.'],
+      ['10 languages', 'The extension and the app speak English, German, Spanish, French, Italian, Portuguese, Polish, Russian, Japanese and Chinese.'],
+    ],
+  },
+];
+---
+<Base title="Features – Tapedeck" description="Everything the Tapedeck extension and Windows app do: downloads in up to 8K, YouTube to MP3, Shorts, thumbnails, subtitles and more." path="features/">
+  <div class="wrap">
+    <div class="page-head">
+      <h1 class="h1">Features</h1>
+      <p class="lead">What the extension and the app do.</p>
+    </div>
+    <div class="with-side">
+      <nav class="side" aria-label="Groups">
+        {groups.map((g, i) => <a href={'#' + g.id} class:list={{ here: i === 0 }}>{g.title}</a>)}
+      </nav>
+      <div>
+        {groups.map((g) => (
+          <section class="group" id={g.id}>
+            <div>
+              <h2 class="h2">{g.title}</h2>
+              <div class="rows">
+                {g.rows.map(([t, p]) => <div class="row"><h3>{t}</h3><p>{p}</p></div>)}
+              </div>
+            </div>
+            <Shot name={g.shot[0]} alt={g.shot[1]} sizes="(max-width: 1180px) 100vw, 380px" />
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page-head { max-width: 760px; padding-top: 80px; }
+  .page-head .lead { margin-top: 16px; }
+
+  .with-side { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; padding-top: 64px; }
+  .side { position: sticky; top: 96px; align-self: start; display: grid; gap: 4px; padding-top: 4px; }
+  .side a { padding: 8px 12px; border-left: 2px solid var(--hair); font-size: 16px; line-height: 1.6; text-decoration: none; }
+  .side a:hover { background: var(--shell); }
+  .side a.here { border-color: var(--record); }
+
+  .group { display: grid; grid-template-columns: minmax(0, 488px) 380px; gap: 48px; align-items: start; padding-bottom: 96px; scroll-margin-top: 96px; }
+  .group .rows { margin-top: 16px; }
+
+  @media (max-width: 1180px) {
+    .group { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .group :global(.tray) { max-width: 560px; }
+  }
+  @media (max-width: 960px) {
+    .with-side { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .side { position: static; display: flex; flex-wrap: wrap; gap: 8px; }
+    .side a { padding: 6px 12px; border: 1px solid var(--hair); border-radius: 10px; }
+  }
+  @media (max-width: 640px) {
+    .page-head { padding-top: 48px; }
+    .group :global(.tray) { max-width: none; }
+  }
+</style>
+
+<script>
+  // Mark the group being read in the side list.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.side a')];
+  const groups = [...document.querySelectorAll<HTMLElement>('.group')];
+  const mark = () => {
+    // The last group whose top has passed 40% of the window; the first one at the top of the page.
+    const cur = groups.filter((g) => g.getBoundingClientRect().top <= innerHeight * 0.4).pop() ?? groups[0];
+    for (const a of links) a.classList.toggle('here', a.hash === '#' + cur.id);
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>

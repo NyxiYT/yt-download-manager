@@ -1,0 +1,37 @@
+---
+// PRIVACY.md, rendered at build time. The page has its own heading, so the file's "# Privacy policy" is dropped.
+import Base from '../layouts/Base.astro';
+import { compiledContent } from '../../../PRIVACY.md';
+import { REPO } from '../lib/content';
+
+const html = (await compiledContent())
+  .replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, '')
+  // Markdown's smart quotes; the design keeps the file's straight ones.
+  .replace(/[‘’]/g, "'")
+  .replace(/[“”]/g, '"')
+  // Links relative to the repository's root only work on GitHub.
+  .replace(/href="(?!https?:|#|mailto:)([^"]+)"/g, (_, file) => `href="${REPO}/blob/main/${file}"`);
+---
+<Base title="Privacy – Tapedeck" description="Tapedeck has no accounts, no ads, no analytics and no tracking. Every connection the app, the extension and this website make, and why." path="privacy/">
+  <div class="wrap">
+    <div class="page-head">
+      <h1 class="h1">Privacy</h1>
+    </div>
+    <div class="prose policy" set:html={html} />
+  </div>
+</Base>
+
+<style>
+  .page-head { max-width: 760px; padding-top: 80px; }
+  /* 18px on phones too, as in the 390 frame */
+  .policy { max-width: 720px; margin-top: 32px; font-size: 18px; }
+  .policy :global(h2) { font-size: 28px; line-height: 1.2; }
+  .policy > :global(h2 + *) { margin-top: 16px; }
+  .policy :global(ul) { list-style: none; padding-left: 24px; }
+  .policy :global(li ul) { padding-left: 0; margin-top: 8px; }
+  .policy :global(code) { font-size: 16px; line-height: 1.4; border-radius: 4px; padding: 0.05em 0.25em; }
+
+  @media (max-width: 640px) {
+    .page-head { padding-top: 48px; }
+  }
+</style>
