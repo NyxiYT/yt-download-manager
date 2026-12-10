@@ -1,24 +1,28 @@
+/* Hallmark · redesign: restyle · scope: app · system: DESIGN.md (locked) · the toolbar popup in the app's colours */
+/* Spacing kept as found (restyle). */
 :root {
+  --font: Roboto, "Segoe UI", Arial, sans-serif;
   --bg: #fff;
-  --text: #0f0f0f;
-  --text2: #606060;
-  --hover: rgba(0, 0, 0, .06);
-  --divider: rgba(0, 0, 0, .1);
-  --accent: #065fd4;
+  --text: #121826;
+  --text2: #556070;
+  --hover: rgba(18, 24, 38, .06);
+  --divider: rgba(18, 24, 38, .1);
+  --accent: #2f6bf0;
+  --accent-press: #2457cc;
+  --accent-text: #2558d6;
   --on-accent: #fff;
-  --ok: #188038;
+  --ok: #0f7b0f;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #212121;
-    --text: #f1f1f1;
-    --text2: #aaa;
-    --hover: rgba(255, 255, 255, .1);
-    --divider: rgba(255, 255, 255, .12);
-    --accent: #3ea6ff;
-    --on-accent: #0f0f0f;
-    --ok: #4cc26a;
+    --bg: #161b25;
+    --text: #e9edf5;
+    --text2: #9aa3b5;
+    --hover: rgba(233, 237, 245, .08);
+    --divider: rgba(233, 237, 245, .1);
+    --accent-text: #7fa6ff;
+    --ok: #6ccb5f;
   }
 }
 
@@ -28,7 +32,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 14px/20px Roboto, "Segoe UI", Arial, sans-serif;
+  font: 14px/20px var(--font);
 }
 header {
   display: flex;
@@ -37,7 +41,7 @@ header {
   padding: 14px 16px 12px;
   border-bottom: 1px solid var(--divider);
 }
-header img { border-radius: 8px; }
+header img { border-radius: 6px; }
 header div { display: flex; flex-direction: column; min-width: 0; }
 header b { font-weight: 500; }
 header small { color: var(--text2); font-size: 12px; line-height: 16px; }
@@ -66,13 +70,15 @@ main { padding: 8px 0; }
   padding: 0 16px;
   height: 36px;
   border: 0;
-  border-radius: 18px;
+  border-radius: 10px;
   background: var(--accent);
   color: var(--on-accent);
-  font: 500 14px/36px Roboto, "Segoe UI", Arial, sans-serif;
+  font: 500 14px/36px var(--font);
   cursor: pointer;
+  transition: background-color .12s;
 }
-.primary:hover { filter: brightness(1.08); }
+.primary:hover, .primary:active { background: var(--accent-press); }
+.primary:focus-visible, .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 #dm {
   display: flex;
@@ -97,8 +103,8 @@ footer {
   border: 0;
   border-radius: 6px;
   background: none;
-  color: var(--accent);
-  font: 500 13px/18px Roboto, "Segoe UI", Arial, sans-serif;
+  color: var(--accent-text);
+  font: 500 13px/18px var(--font);
   cursor: pointer;
 }
 .link:hover { background: var(--hover); }

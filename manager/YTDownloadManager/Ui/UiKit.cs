@@ -17,21 +17,25 @@ namespace YTDM
         // YTDM_THEME=light or dark overrides it.
         public static readonly bool Dark = ReadDark();
 
-        public static readonly Color Back = Dark ? Color.FromArgb(0x20, 0x20, 0x20) : Color.White;
-        public static readonly Color Accent = Dark ? Color.FromArgb(0x4C, 0xC2, 0xFF) : Color.FromArgb(0x0F, 0x6C, 0xBD);
-        public static readonly Color AccentHover = Dark ? Color.FromArgb(0x47, 0xB1, 0xE8) : Color.FromArgb(0x11, 0x5E, 0xA3);
-        public static readonly Color AccentText = Dark ? Color.Black : Color.White;
-        public static readonly Color Text = Dark ? Color.White : Color.FromArgb(0x1B, 0x1B, 0x1B);
-        public static readonly Color Text2 = Dark ? Color.FromArgb(0xB0, 0xB0, 0xB0) : Color.FromArgb(0x5F, 0x5F, 0x5F);
-        public static readonly Color Border = Dark ? Color.FromArgb(0x3D, 0x3D, 0x3D) : Color.FromArgb(0xE0, 0xE0, 0xE0);
-        public static readonly Color Footer = Dark ? Color.FromArgb(0x2B, 0x2B, 0x2B) : Color.FromArgb(0xF3, 0xF3, 0xF3);
-        public static readonly Color Card = Dark ? Color.FromArgb(0x2B, 0x2B, 0x2B) : Color.FromArgb(0xF7, 0xF7, 0xF7);
+        // The colours of the website's design (DESIGN.md): Leader ground, Ink text, one Record blue accent.
+        public static readonly Color Back = Dark ? Color.FromArgb(0x0F, 0x13, 0x1B) : Color.FromArgb(0xFA, 0xFA, 0xF8);
+        public static readonly Color Accent = Color.FromArgb(0x2F, 0x6B, 0xF0);      // fills: the primary button, a switch that is on, progress
+        public static readonly Color AccentHover = Color.FromArgb(0x24, 0x57, 0xCC);
+        public static readonly Color AccentText = Color.White;                         // on Accent: 4.69:1
+        public static readonly Color AccentInk = Dark ? Color.FromArgb(0x7F, 0xA6, 0xFF) : Color.FromArgb(0x25, 0x58, 0xD6); // Accent as text or a check mark
+        public static readonly Color Text = Dark ? Color.FromArgb(0xE9, 0xED, 0xF5) : Color.FromArgb(0x12, 0x18, 0x26);
+        public static readonly Color Text2 = Dark ? Color.FromArgb(0x9A, 0xA3, 0xB5) : Color.FromArgb(0x55, 0x60, 0x70);
+        public static readonly Color Border = Dark ? Color.FromArgb(0x2B, 0x30, 0x3A) : Color.FromArgb(0xE2, 0xE4, 0xE8); // Ink at 10%
+        public static readonly Color Card = Dark ? Color.FromArgb(0x16, 0x1B, 0x25) : Color.White;
         public static readonly Color Ok = Dark ? Color.FromArgb(0x6C, 0xCB, 0x5F) : Color.FromArgb(0x0F, 0x7B, 0x0F);
-        public static readonly Color Bad = Dark ? Color.FromArgb(0xFF, 0x99, 0xA4) : Color.FromArgb(0xC4, 0x2B, 0x1C);
-        public static readonly Color Warn = Dark ? Color.FromArgb(0xFC, 0xE1, 0x00) : Color.FromArgb(0x9D, 0x5D, 0x00);
-        static readonly Color ButtonBack = Color.FromArgb(0x2D, 0x2D, 0x2D);
-        static readonly Color ButtonHover = Color.FromArgb(0x38, 0x38, 0x38);
-        static readonly Color ButtonBorder = Color.FromArgb(0x4A, 0x4A, 0x4A);
+        public static readonly Color Bad = Dark ? Color.FromArgb(0xFF, 0x99, 0xA4) : Color.FromArgb(0xC4, 0x2B, 0x1C); // real failures only
+        public static readonly Color Warn = Dark ? Color.FromArgb(0xF5, 0xB0, 0x41) : Color.FromArgb(0x9D, 0x5D, 0x00);
+        // Fields and secondary buttons in dark mode, and the edge of a field.
+        public static readonly Color Field = Dark ? Color.FromArgb(0x0F, 0x13, 0x1B) : Color.White;
+        public static readonly Color FieldHover = Dark ? Color.FromArgb(0x23, 0x2B, 0x3A) : Color.FromArgb(0xF4, 0xF5, 0xF7);
+        public static readonly Color FieldEdge = Dark ? Color.FromArgb(0x3A, 0x43, 0x56) : Color.FromArgb(0xCD, 0xD2, 0xDA);
+        static readonly Color ButtonBack = Color.FromArgb(0x23, 0x2B, 0x3A);
+        static readonly Color ButtonHover = Color.FromArgb(0x2C, 0x35, 0x46);
 
         static bool ReadDark()
         {
@@ -151,8 +155,8 @@ namespace YTDM
                 b.FlatAppearance.MouseDownBackColor = AccentHover;
                 b.EnabledChanged += (s, e) =>
                 {
-                    b.BackColor = b.Enabled ? Accent : Dark ? Color.FromArgb(0x43, 0x43, 0x43) : Color.FromArgb(0xC8, 0xC8, 0xC8);
-                    b.ForeColor = b.Enabled ? AccentText : Dark ? Color.FromArgb(0x9D, 0x9D, 0x9D) : Color.FromArgb(0x70, 0x70, 0x70);
+                    b.BackColor = b.Enabled ? Accent : Dark ? Color.FromArgb(0x23, 0x2B, 0x3A) : Color.FromArgb(0xD5, 0xD9, 0xE0);
+                    b.ForeColor = b.Enabled ? AccentText : Text2;
                 };
             }
             else if (Dark) // the system's buttons are always light
@@ -160,7 +164,7 @@ namespace YTDM
                 b.FlatStyle = FlatStyle.Flat;
                 b.BackColor = ButtonBack;
                 b.ForeColor = Text;
-                b.FlatAppearance.BorderColor = ButtonBorder;
+                b.FlatAppearance.BorderColor = FieldEdge;
                 b.FlatAppearance.MouseOverBackColor = ButtonHover;
                 b.FlatAppearance.MouseDownBackColor = ButtonBack;
             }
@@ -288,7 +292,7 @@ namespace YTDM
         }
     }
 
-    // A status badge: a colored dot and a word on a lightly tinted pill ("Connected").
+    // A status badge: a colored dot and a word on a lightly tinted pill ("Connected"). The dot is the state, so no halo.
     sealed class Pill : Control
     {
         Color color = Ui.Text2;
@@ -321,7 +325,6 @@ namespace YTDM
             using (var b = new SolidBrush(Draw.Mix(back, color, Ui.Dark ? 0.16 : 0.12)))
                 g.FillPath(b, p);
             float d = Ui.S(8), x = Ui.S(12), y = (Height - d) / 2f;
-            using (var halo = new SolidBrush(Color.FromArgb(70, color))) g.FillEllipse(halo, x - Ui.S(2), y - Ui.S(2), d + Ui.S(4), d + Ui.S(4));
             using (var dot = new SolidBrush(color)) g.FillEllipse(dot, x, y, d, d);
             var r = new Rectangle(Ui.S(26), 0, Width - Ui.S(26), Height);
             TextRenderer.DrawText(g, Text, Font, r, color, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
@@ -410,9 +413,10 @@ namespace YTDM
             float k = on ? r.Height - Ui.S(8) : r.Height - Ui.S(10);
             float cx = on ? r.Right - Ui.S(4) - k : r.X + Ui.S(5), cy = r.Y + (r.Height - k) / 2;
             using (var knob = new SolidBrush(on ? Ui.AccentText : Ui.Text2)) g.FillEllipse(knob, cx, cy, k, k);
+            // The focus ring: solid Record blue, like every other control's.
             if (Focused && ShowFocusCues)
-                using (var p = Draw.Round(new RectangleF(0, 0, Width - 1, Height - 1), (Height - 1) / 2f))
-                using (var pen = new Pen(Ui.Text) { DashStyle = DashStyle.Dot }) g.DrawPath(pen, p);
+                using (var p = Draw.Round(new RectangleF(0.5f, 0.5f, Width - 2, Height - 2), (Height - 2) / 2f))
+                using (var pen = new Pen(Ui.Accent, Math.Max(1.5f, 1.5f * Ui.Scale))) g.DrawPath(pen, p);
         }
     }
 
@@ -495,8 +499,8 @@ namespace YTDM
             var g = e.Graphics;
             g.Clear(Parent?.BackColor ?? Ui.Back);
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            var fill = Ui.Dark ? (hover || open ? Color.FromArgb(0x38, 0x38, 0x38) : Color.FromArgb(0x2D, 0x2D, 0x2D)) : (hover || open ? Color.FromArgb(0xF5, 0xF5, 0xF5) : Color.White);
-            var edge = open || Focused ? Ui.Accent : hover ? Ui.Text2 : Ui.Dark ? Color.FromArgb(0x4A, 0x4A, 0x4A) : Color.FromArgb(0xC8, 0xC8, 0xC8);
+            var fill = hover || open ? Ui.FieldHover : Ui.Field;
+            var edge = open || Focused ? Ui.Accent : hover ? Ui.Text2 : Ui.FieldEdge;
             using (var p = Draw.Round(new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f), Ui.S(6)))
             using (var b = new SolidBrush(fill))
             using (var pen = new Pen(edge, open || Focused ? Math.Max(1, Ui.Scale) : 1))
@@ -519,13 +523,13 @@ namespace YTDM
     // Menus (tray and dropdowns) in the window's light or dark colors, with rounded corners on Windows 11.
     sealed class MenuColors : ProfessionalColorTable
     {
-        static readonly Color Pop = Ui.Dark ? Color.FromArgb(0x2C, 0x2C, 0x2C) : Color.FromArgb(0xF9, 0xF9, 0xF9);
-        static readonly Color Hot = Ui.Dark ? Color.FromArgb(0x3D, 0x3D, 0x3D) : Color.FromArgb(0xE9, 0xE9, 0xE9);
+        static readonly Color Pop = Ui.Dark ? Color.FromArgb(0x23, 0x2B, 0x3A) : Color.White;
+        static readonly Color Hot = Ui.Dark ? Color.FromArgb(0x2C, 0x35, 0x46) : Color.FromArgb(0xEE, 0xF0, 0xF3);
         public override Color ToolStripDropDownBackground => Pop;
         public override Color ImageMarginGradientBegin => Pop;
         public override Color ImageMarginGradientMiddle => Pop;
         public override Color ImageMarginGradientEnd => Pop;
-        public override Color MenuBorder => Ui.Dark ? Color.FromArgb(0x45, 0x45, 0x45) : Color.FromArgb(0xD5, 0xD5, 0xD5);
+        public override Color MenuBorder => Ui.FieldEdge;
         public override Color MenuItemBorder => Hot;
         public override Color MenuItemSelected => Hot;
         public override Color MenuItemSelectedGradientBegin => Hot;
@@ -559,7 +563,7 @@ namespace YTDM
             g.SmoothingMode = SmoothingMode.AntiAlias;
             var r = e.ImageRectangle;
             float s = Math.Min(r.Width, r.Height) * 0.5f, x = r.X + (r.Width - s) / 2, y = r.Y + (r.Height - s) / 2;
-            using (var pen = new Pen(Ui.Accent, Math.Max(1.6f, 1.6f * Ui.Scale)) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
+            using (var pen = new Pen(Ui.AccentInk, Math.Max(1.6f, 1.6f * Ui.Scale)) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
                 g.DrawLines(pen, new[] { new PointF(x, y + s * 0.55f), new PointF(x + s * 0.38f, y + s * 0.9f), new PointF(x + s, y + s * 0.12f) });
         }
     }

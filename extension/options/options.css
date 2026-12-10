@@ -1,34 +1,43 @@
+/* Hallmark · redesign: restyle · scope: app · system: DESIGN.md (locked) · the options page in the app's colours */
+/* Spacing kept as found (restyle). */
 :root {
-  --bg: #f9f9f9;
+  --font: Roboto, "Segoe UI", Arial, sans-serif;
+  --bg: #fafaf8;
   --card: #fff;
-  --text: #0f0f0f;
-  --text2: #606060;
-  --divider: rgba(0, 0, 0, .1);
-  --border: rgba(0, 0, 0, .16);
-  --hover: rgba(0, 0, 0, .05);
-  --accent: #065fd4;
-  --track: rgba(0, 0, 0, .2);
-  --ok: #188038;
+  --text: #121826;
+  --text2: #556070;
+  --divider: rgba(18, 24, 38, .1);
+  --border: rgba(18, 24, 38, .16);
+  --hover: rgba(18, 24, 38, .06);
+  --accent: #2f6bf0;
+  --knob: #fff;
+  --knob-shadow: 0 1px 2px rgba(18, 24, 38, .3);
+  --track: rgba(18, 24, 38, .2);
+  --ok: #0f7b0f;
   --wait: #a35a00;
   --field: #fff;
-  --field-hover: #f2f2f2;
+  --field-hover: #f4f5f7;
+  --toast-bg: #121826;
+  --toast-fg: #e9edf5;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f0f0f;
-    --card: #212121;
-    --text: #f1f1f1;
-    --text2: #aaa;
-    --divider: rgba(255, 255, 255, .12);
-    --border: rgba(255, 255, 255, .2);
-    --hover: rgba(255, 255, 255, .08);
-    --accent: #3ea6ff;
-    --track: rgba(255, 255, 255, .25);
-    --ok: #4cc26a;
+    --bg: #0f131b;
+    --card: #161b25;
+    --text: #e9edf5;
+    --text2: #9aa3b5;
+    --divider: rgba(233, 237, 245, .1);
+    --border: rgba(233, 237, 245, .18);
+    --hover: rgba(233, 237, 245, .08);
+    --knob-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    --track: rgba(233, 237, 245, .22);
+    --ok: #6ccb5f;
     --wait: #f2b84b;
-    --field: #2a2a2a;
-    --field-hover: #333;
+    --field: #0f131b;
+    --field-hover: #232b3a;
+    --toast-bg: #e9edf5;
+    --toast-fg: #121826;
   }
 }
 
@@ -37,7 +46,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 14px/20px Roboto, "Segoe UI", Arial, sans-serif;
+  font: 14px/20px var(--font);
 }
 .page {
   max-width: 640px;
@@ -50,7 +59,7 @@ header {
   gap: 16px;
   margin-bottom: 24px;
 }
-header img { border-radius: 10px; }
+header img { border-radius: 6px; }
 h1 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 500; }
 header p { margin: 2px 0 0; color: var(--text2); font-size: 13px; }
 
@@ -58,7 +67,7 @@ header p { margin: 2px 0 0; color: var(--text2); font-size: 13px; }
   margin-bottom: 16px;
   padding: 10px 24px 14px;
   border: 1px solid var(--divider);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--card);
 }
 h2 {
@@ -88,7 +97,7 @@ h2 {
   gap: 8px;
   height: 28px;
   padding: 0 12px 0 10px;
-  border-radius: 14px;
+  border-radius: 6px;
   background: color-mix(in srgb, var(--c) 14%, transparent);
   color: var(--c);
   font-weight: 500;
@@ -100,7 +109,6 @@ h2 {
   height: 8px;
   border-radius: 50%;
   background: var(--c);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent);
 }
 .pill.ok { --c: var(--ok); }
 .pill.wait { --c: var(--wait); }
@@ -121,7 +129,7 @@ h2 {
   color: var(--text);
   font: inherit;
   cursor: pointer;
-  transition: border-color .15s, background-color .15s;
+  transition: border-color .12s, background-color .12s;
 }
 .select select:hover { background: var(--field-hover); border-color: var(--text2); }
 .select select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
@@ -138,22 +146,22 @@ h2 {
   pointer-events: none;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  transition: background-color .15s;
+  transition: background-color .12s;
 }
 .select:hover::after { background: var(--text); }
 .button {
   height: 34px;
   padding: 0 16px;
   border: 1px solid var(--border);
-  border-radius: 17px;
+  border-radius: 10px;
   background: none;
   color: var(--text);
-  font: 500 14px/32px Roboto, "Segoe UI", Arial, sans-serif;
+  font: 500 14px/32px var(--font);
   cursor: pointer;
 }
-.button:hover { background: var(--hover); }
+.button:hover, .button:active { background: var(--hover); }
 .button[hidden] { display: none; }
-.button:disabled { opacity: .45; cursor: default; background: none; }
+.button:disabled { color: var(--text2); border-color: var(--divider); cursor: default; background: none; }
 
 .switch {
   appearance: none;
@@ -175,8 +183,8 @@ h2 {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  background: var(--knob);
+  box-shadow: var(--knob-shadow);
   transition: transform .18s;
 }
 .switch:checked { background: var(--accent); }
@@ -189,9 +197,9 @@ h2 {
   bottom: 24px;
   transform: translateX(-50%);
   padding: 10px 16px;
-  border-radius: 8px;
-  background: #0f0f0f;
-  color: #fff;
+  border-radius: 10px;
+  background: var(--toast-bg);
+  color: var(--toast-fg);
   opacity: 0;
   pointer-events: none;
   transition: opacity .2s;

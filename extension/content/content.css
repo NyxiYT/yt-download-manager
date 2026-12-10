@@ -1,17 +1,28 @@
+/* Hallmark · redesign: restyle · scope: app · system: DESIGN.md (locked) · theme: brand · signature: record blue, one accent */
+/* Critique: YouTube's blue and greys, pill buttons and a red 4K badge made the add-on look like YouTube; it now wears the app's colours and stays native in shape. */
+/* Kept as found (restyle): the layout and YouTube's dense spacing, the popover glide, the docked player's clip. The html[dark] block is a theme block (YouTube's own attribute). */
 /* YT Standalone Downloader: toolbar, pickers, history panel and Big Picture on YouTube.
-   Colors follow YouTube's own theme attribute (html[dark]). */
-html{--ysd-bg:#fff;--ysd-text:#0f0f0f;--ysd-text2:#606060;--ysd-hover:rgba(0,0,0,.05);--ysd-active:rgba(0,0,0,.1);
-  --ysd-divider:rgba(0,0,0,.1);--ysd-border:rgba(0,0,0,.14);--ysd-surface:#fff;--ysd-raised:#fff;--ysd-field:rgba(0,0,0,.04);
-  --ysd-accent:#065fd4;--ysd-on-accent:#fff;--ysd-red:#cc0000;--ysd-green:#188038;--ysd-amber:#b25e00;
-  --ysd-track:rgba(0,0,0,.12);--ysd-toast-bg:#0f0f0f;--ysd-toast-fg:#fff;--ysd-toast-act:#3ea6ff;--ysd-shadow:0 4px 24px rgba(0,0,0,.14);
+   Colors follow YouTube's own theme attribute (html[dark]); the values are DESIGN.md's (Ink, Muted, Record blue). */
+html{--ysd-font:Roboto,Arial,sans-serif;--ysd-mono:ui-monospace,Consolas,monospace;
+  --ysd-text:#121826;--ysd-text2:#556070;--ysd-hover:rgba(18,24,38,.06);--ysd-active:rgba(18,24,38,.10);
+  --ysd-divider:rgba(18,24,38,.10);--ysd-border:rgba(18,24,38,.16);--ysd-surface:#fff;--ysd-raised:#fff;--ysd-field:#fafaf8;
+  --ysd-accent:#2f6bf0;--ysd-accent-press:#2457cc;--ysd-accent-text:#2558d6;--ysd-on-accent:#fff;--ysd-knob:#fff;
+  --ysd-red:#c42b1c;--ysd-green:#0f7b0f;--ysd-amber:#b25e00;
+  --ysd-track:rgba(18,24,38,.14);--ysd-toast-bg:#121826;--ysd-toast-fg:#e9edf5;--ysd-toast-act:#7fa6ff;--ysd-toast-hover:rgba(233,237,245,.12);
+  --ysd-tip-bg:#121826;--ysd-tip-fg:#e9edf5;--ysd-knob-shadow:0 1px 2px rgba(18,24,38,.3);
+  --ysd-shadow:0 0 0 1px rgba(18,24,38,.08),0 12px 32px -8px rgba(18,24,38,.24);
+  --ysd-scrim:rgba(15,19,27,.8);--ysd-media:#000;--ysd-pip-bg:#0f131b;--ysd-pip-fg:#e9edf5;--ysd-pip-fg2:#9aa3b5;
+  --ysd-dock-shadow:0 12px 40px rgba(15,19,27,.45);
   --ysd-ease:cubic-bezier(.2,0,0,1);--ysd-dock-w:clamp(260px,30vw,440px)}
-html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba(255,255,255,.1);--ysd-active:rgba(255,255,255,.14);
-  --ysd-divider:rgba(255,255,255,.1);--ysd-border:rgba(255,255,255,.14);--ysd-surface:#212121;--ysd-raised:#2c2c2c;--ysd-field:rgba(255,255,255,.05);
-  --ysd-accent:#3ea6ff;--ysd-on-accent:#0f0f0f;--ysd-red:#ff6b62;--ysd-green:#4cc26e;--ysd-amber:#f5b041;
-  --ysd-track:rgba(255,255,255,.18);--ysd-toast-bg:#f1f1f1;--ysd-toast-fg:#0f0f0f;--ysd-toast-act:#065fd4;--ysd-shadow:0 8px 32px rgba(0,0,0,.55)}
+html[dark]{--ysd-text:#e9edf5;--ysd-text2:#9aa3b5;--ysd-hover:rgba(233,237,245,.08);--ysd-active:rgba(233,237,245,.12);
+  --ysd-divider:rgba(233,237,245,.10);--ysd-border:rgba(233,237,245,.16);--ysd-surface:#161b25;--ysd-raised:#232b3a;--ysd-field:#0f131b;
+  --ysd-accent-text:#7fa6ff;--ysd-red:#ff99a4;--ysd-green:#6ccb5f;--ysd-amber:#f5b041;
+  --ysd-track:rgba(233,237,245,.18);--ysd-toast-bg:#e9edf5;--ysd-toast-fg:#121826;--ysd-toast-act:#2558d6;--ysd-toast-hover:rgba(18,24,38,.08);
+  --ysd-tip-bg:#232b3a;--ysd-tip-fg:#e9edf5;--ysd-knob-shadow:0 1px 2px rgba(0,0,0,.4);
+  --ysd-shadow:0 0 0 1px rgba(233,237,245,.08),0 12px 32px rgba(0,0,0,.5)}
 @media (max-width:700px){html{--ysd-dock-w:min(340px,calc(100vw - 84px))}}
 .ysd-ui,.ysd-ui *{box-sizing:border-box}
-.ysd-ui{font-family:Roboto,Arial,sans-serif;color:var(--ysd-text)}
+.ysd-ui{font-family:var(--ysd-font);color:var(--ysd-text)}
 .ysd-ui button{font-family:inherit}
 .ysd-ui svg{flex:none}
 
@@ -20,10 +31,10 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 .ysd-group{display:flex;align-items:center;gap:2px;min-width:0}
 .ysd-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;width:36px;height:36px;padding:0;margin:0;
   border:0;border-radius:18px;background:transparent;color:var(--ysd-text);cursor:pointer;outline:none;
-  transition:background-color .15s var(--ysd-ease),color .15s var(--ysd-ease)}
+  transition:background-color .12s var(--ysd-ease),color .12s var(--ysd-ease)}
 .ysd-btn:hover,.ysd-btn.ysd-open{background:var(--ysd-hover)}
 .ysd-btn.ysd-on{background:var(--ysd-active)}
-.ysd-btn.ysd-open{color:var(--ysd-accent)}
+.ysd-btn.ysd-open{color:var(--ysd-accent-text)}
 .ysd-btn svg,.ysd-ibtn svg{transition:transform .12s var(--ysd-ease)}
 .ysd-btn:active svg,.ysd-ibtn:active svg{transform:scale(.86)}
 .ysd-btn.ysd-sm{width:32px;height:32px}
@@ -36,7 +47,7 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 /* Shorts: our buttons at the top of YouTube's column, in YouTube's own look (see borrowShortsLook) */
 #ysd-shorts{display:flex;flex-direction:column;align-items:center;color:inherit}
 #ysd-shorts .ysd-sbtn{cursor:pointer}
-#ysd-shorts .ysd-sbtn.ysd-open .ysd-sico{color:var(--ysd-accent)}
+#ysd-shorts .ysd-sbtn.ysd-open .ysd-sico{color:var(--ysd-accent-text)}
 #ysd-shorts .ysd-sbtn:focus-visible{outline:2px solid var(--ysd-accent);outline-offset:2px}
 #ysd-shorts .ysd-stext{display:block;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ysd-shorts.ysd-compact .ysd-sitem:last-child{display:none}
@@ -46,24 +57,23 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 #ysd-shorts.ysd-own .ysd-sitem{padding-bottom:8px}
 #ysd-shorts.ysd-own .ysd-shost{display:flex;flex-direction:column;align-items:center}
 #ysd-shorts.ysd-own .ysd-sbtn{display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;
-  background:var(--ysd-hover);color:var(--ysd-text);transition:background-color .15s var(--ysd-ease)}
+  background:var(--ysd-hover);color:var(--ysd-text);transition:background-color .12s var(--ysd-ease)}
 #ysd-shorts.ysd-own .ysd-sbtn:hover,#ysd-shorts.ysd-own .ysd-sbtn.ysd-open{background:var(--ysd-active)}
 #ysd-shorts.ysd-own .ysd-slab{margin-top:4px;font-size:12px;line-height:18px;text-align:center}
 
-.ysd-tip{position:fixed;z-index:2600;max-width:min(280px,calc(100vw - 16px));padding:6px 8px;border-radius:4px;background:rgba(97,97,97,.95);color:#fff;
-  font:400 12px/16px Roboto,Arial,sans-serif;pointer-events:none;opacity:0;transform:translateY(-2px);
+.ysd-tip{position:fixed;z-index:2600;max-width:min(280px,calc(100vw - 16px));padding:6px 8px;border-radius:6px;background:var(--ysd-tip-bg);color:var(--ysd-tip-fg);
+  font:400 12px/16px var(--ysd-font);pointer-events:none;opacity:0;transform:translateY(-2px);
   transition:opacity .12s var(--ysd-ease),transform .12s var(--ysd-ease)}
 .ysd-tip.show{opacity:1;transform:none}
 
 .ysd-ibtn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:50%;
-  background:none;color:var(--ysd-text2);cursor:pointer;transition:background-color .15s,color .15s}
+  background:none;color:var(--ysd-text2);cursor:pointer;transition:background-color .12s,color .12s}
 .ysd-ibtn:hover{background:var(--ysd-hover);color:var(--ysd-text)}
-.ysd-ibtn.ysd-on{color:var(--ysd-accent)}
-.ysd-ibtn.ysd-danger:hover{color:var(--ysd-red)}
+.ysd-ibtn.ysd-on{color:var(--ysd-accent-text)}
 .ysd-ibtn.ysd-xs{width:28px;height:28px}
 
 .ysd-pop{position:fixed;z-index:2300;width:340px;max-width:calc(100vw - 16px);overflow-x:hidden;overflow-y:auto;background:var(--ysd-surface);
-  border-radius:12px;box-shadow:var(--ysd-shadow);font-size:14px;line-height:20px;animation:ysd-pop-in .14s var(--ysd-ease)}
+  border-radius:14px;box-shadow:var(--ysd-shadow);font-size:14px;line-height:20px;animation:ysd-pop-in .14s var(--ysd-ease)}
 .ysd-pop.ysd-menu{width:auto;min-width:240px;max-width:min(340px,calc(100vw - 16px));padding:8px 0}
 .ysd-pop.ysd-moving{transition:left .18s var(--ysd-ease),top .18s var(--ysd-ease)}
 .ysd-pop.ysd-anim-swap>*{animation:ysd-fade .16s var(--ysd-ease)}
@@ -90,7 +100,7 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 .ysd-note svg{margin-top:1px}
 
 .ysd-select{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:0 10px 0 12px;border:1px solid var(--ysd-border);
-  border-radius:8px;background:var(--ysd-field);color:var(--ysd-text);font-size:14px;text-align:left;cursor:pointer;transition:border-color .15s}
+  border-radius:10px;background:var(--ysd-field);color:var(--ysd-text);font-size:14px;text-align:left;cursor:pointer;transition:border-color .12s}
 .ysd-select:hover,.ysd-select.ysd-open{border-color:var(--ysd-text2)}
 .ysd-select .ysd-opt{flex:1}
 .ysd-select>svg{color:var(--ysd-text2);transition:transform .18s var(--ysd-ease)}
@@ -99,23 +109,23 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 .ysd-opt-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ysd-opt-hint{color:var(--ysd-text2);font-size:12px;white-space:nowrap}
 .ysd-opt-right{margin-left:auto;padding-left:12px;color:var(--ysd-text2);font-size:12px;white-space:nowrap}
-.ysd-opt>svg{color:var(--ysd-accent)}
-.ysd-badge{margin-left:-4px;color:var(--ysd-red);font-size:9px;font-weight:700;line-height:1;align-self:flex-start;padding-top:9px}
+.ysd-opt>svg{color:var(--ysd-accent-text)}
+.ysd-badge{margin-left:-4px;color:var(--ysd-accent-text);font-size:9px;font-weight:500;line-height:1;align-self:flex-start;padding-top:9px}
 .ysd-dd{position:fixed;z-index:2350;min-width:200px;overflow-y:auto;padding:6px 0;background:var(--ysd-raised);border-radius:10px;
-  box-shadow:var(--ysd-shadow);border:1px solid var(--ysd-divider);animation:ysd-pop-in .12s var(--ysd-ease)}
+  box-shadow:var(--ysd-shadow);animation:ysd-pop-in .12s var(--ysd-ease)}
 .ysd-dd-item{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:6px 12px;border:0;background:none;color:var(--ysd-text);
   font-size:14px;text-align:left;cursor:pointer}
 .ysd-dd-item .ysd-opt-label{white-space:normal}
 .ysd-dd-item:hover,.ysd-dd-item:focus-visible{background:var(--ysd-hover);outline:none}
-.ysd-dd-item:disabled{opacity:.4;cursor:default;background:none}
+.ysd-dd-item:disabled{color:var(--ysd-text2);cursor:default;background:none}
 .ysd-dd-item .ysd-opt{flex:1}
-.ysd-dd-item>.ysd-check{display:flex;width:18px;flex:none;color:var(--ysd-accent)}
+.ysd-dd-item>.ysd-check{display:flex;width:18px;flex:none;color:var(--ysd-accent-text)}
 
-.ysd-seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));padding:3px;border-radius:8px;background:var(--ysd-field);border:1px solid var(--ysd-border)}
-.ysd-seg button{min-height:30px;padding:0 6px;border:0;border-radius:6px;background:none;color:var(--ysd-text2);font-size:13px;font-weight:500;cursor:pointer;
-  transition:background-color .15s,color .15s}
+.ysd-seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));padding:3px;border-radius:10px;background:var(--ysd-field);border:1px solid var(--ysd-border)}
+.ysd-seg button{min-height:30px;padding:0 6px;border:0;border-radius:7px;background:none;color:var(--ysd-text2);font-size:13px;font-weight:500;cursor:pointer;
+  transition:background-color .12s,color .12s}
 .ysd-seg button:hover{color:var(--ysd-text)}
-.ysd-seg button.ysd-sel{background:var(--ysd-raised);color:var(--ysd-text);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.ysd-seg button.ysd-sel{background:var(--ysd-raised);color:var(--ysd-text);box-shadow:0 0 0 1px var(--ysd-border)}
 
 .ysd-trim{display:flex;flex-direction:column;gap:10px}
 .ysd-trim.ysd-disabled .ysd-range,.ysd-trim.ysd-disabled .ysd-range-ends,.ysd-trim.ysd-disabled .ysd-times{opacity:.4;pointer-events:none}
@@ -123,7 +133,7 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 .ysd-trim-top .ysd-label{margin:0;display:flex;align-items:center;gap:6px}
 .ysd-trim-sum{flex:1;text-align:right;color:var(--ysd-text2);font-size:12px;white-space:nowrap}
 .ysd-trim-sum b{color:var(--ysd-text);font-weight:500}
-.ysd-mini{padding:0;border:0;background:none;color:var(--ysd-accent);font-size:12px;font-weight:500;cursor:pointer}
+.ysd-mini{padding:0;border:0;background:none;color:var(--ysd-accent-text);font-size:12px;font-weight:500;cursor:pointer}
 .ysd-mini:hover{text-decoration:underline}
 .ysd-mini[hidden]{display:none}
 .ysd-range{position:relative;height:24px;margin:0 8px}
@@ -134,44 +144,44 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 .ysd-range input::-webkit-slider-runnable-track{background:none;height:24px}
 .ysd-range input::-moz-range-track{background:none}
 .ysd-range input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:16px;height:16px;margin-top:4px;border-radius:50%;
-  background:#fff;border:2px solid var(--ysd-accent);box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:grab;transition:transform .12s}
-.ysd-range input::-moz-range-thumb{pointer-events:auto;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ysd-accent);cursor:grab}
+  background:var(--ysd-knob);border:2px solid var(--ysd-accent);box-shadow:var(--ysd-knob-shadow);cursor:grab;transition:transform .12s}
+.ysd-range input::-moz-range-thumb{pointer-events:auto;width:12px;height:12px;border-radius:50%;background:var(--ysd-knob);border:2px solid var(--ysd-accent);cursor:grab}
 .ysd-range input:active::-webkit-slider-thumb{cursor:grabbing;transform:scale(1.15)}
 .ysd-range input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ysd-accent);outline-offset:2px}
 .ysd-range-ends{display:flex;justify-content:space-between;margin-top:-6px;color:var(--ysd-text2);font-size:11px;font-variant-numeric:tabular-nums}
 .ysd-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
 .ysd-time .ysd-label{margin-bottom:4px}
-.ysd-time-box{display:flex;align-items:center;height:36px;padding:0 2px 0 10px;border:1px solid var(--ysd-border);border-radius:8px;background:var(--ysd-field);transition:border-color .15s}
+.ysd-time-box{display:flex;align-items:center;height:36px;padding:0 2px 0 10px;border:1px solid var(--ysd-border);border-radius:10px;background:var(--ysd-field);transition:border-color .12s}
 .ysd-time-box:focus-within{border-color:var(--ysd-accent)}
-.ysd-time-box input{flex:1;width:100%;min-width:0;border:0;outline:0;background:none;color:var(--ysd-text);font:500 14px/1 Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.ysd-time-box input{flex:1;width:100%;min-width:0;border:0;outline:0;background:none;color:var(--ysd-text);font:500 14px/1 var(--ysd-font);font-variant-numeric:tabular-nums}
 .ysd-switch-row{display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;user-select:none}
 .ysd-switch{position:relative;width:34px;height:20px;flex:none}
 .ysd-switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .ysd-switch i,.ysd-mswitch{position:absolute;inset:0;border-radius:10px;background:var(--ysd-track);transition:background .18s var(--ysd-ease)}
-.ysd-switch i::after,.ysd-mswitch::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;
-  box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .18s var(--ysd-ease)}
+.ysd-switch i::after,.ysd-mswitch::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--ysd-knob);
+  box-shadow:var(--ysd-knob-shadow);transition:transform .18s var(--ysd-ease)}
 .ysd-switch input:checked+i,.ysd-mswitch.ysd-on{background:var(--ysd-accent)}
 .ysd-switch input:checked+i::after,.ysd-mswitch.ysd-on::after{transform:translateX(14px)}
 .ysd-switch input:focus-visible+i{outline:2px solid var(--ysd-accent);outline-offset:2px}
 
 .ysd-pop-foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding-top:2px}
 .ysd-pop-sum{flex:1 1 120px;min-width:0;color:var(--ysd-text2);font-size:12px;line-height:16px}
-.ysd-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;margin-left:auto;padding:0 16px;border:0;border-radius:18px;
+.ysd-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;margin-left:auto;padding:0 16px;border:0;border-radius:10px;
   background:var(--ysd-accent);color:var(--ysd-on-accent);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;
-  transition:filter .15s,transform .1s}
-.ysd-primary:hover{filter:brightness(1.08)}
-.ysd-primary:active{transform:scale(.97)}
-.ysd-primary:disabled{opacity:.6;cursor:default;filter:none;transform:none}
-.ysd-secondary{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1px solid var(--ysd-border);border-radius:16px;
+  transition:background-color .12s var(--ysd-ease)}
+.ysd-primary:hover,.ysd-primary:active{background:var(--ysd-accent-press)}
+.ysd-primary:disabled{background:var(--ysd-active);color:var(--ysd-text2);cursor:default}
+.ysd-secondary{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1px solid var(--ysd-border);border-radius:10px;
   background:none;color:var(--ysd-text);font-size:13px;cursor:pointer;align-self:flex-start}
 .ysd-secondary:hover{background:var(--ysd-hover)}
-.ysd-thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--ysd-field)}
+.ysd-secondary:focus-visible,.ysd-textbtn:focus-visible,.ysd-link:focus-visible,.ysd-mini:focus-visible,.ysd-seg button:focus-visible,.ysd-toast button:focus-visible,#ysd-back:focus-visible{outline:2px solid var(--ysd-accent);outline-offset:1px}
+.ysd-thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--ysd-field)}
 .ysd-thumb.ysd-tall{width:auto;height:240px;aspect-ratio:9/16;margin:0 auto}
 .ysd-spin{width:16px;height:16px;flex:none;border:2px solid var(--ysd-track);border-top-color:var(--ysd-accent);border-radius:50%;animation:ysd-rot .8s linear infinite}
 @keyframes ysd-rot{to{transform:rotate(360deg)}}
-.ysd-folder-cur{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--ysd-border);border-radius:12px;background:var(--ysd-field)}
-.ysd-folder-ico{display:flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:10px;
-  color:var(--ysd-accent);background:color-mix(in srgb,var(--ysd-accent) 14%,transparent)}
+.ysd-folder-cur{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--ysd-divider);border-radius:10px;background:var(--ysd-field)}
+.ysd-folder-ico{display:flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:6px;
+  color:var(--ysd-accent-text);background:color-mix(in srgb,var(--ysd-accent) 14%,transparent)}
 .ysd-folder-cur.ysd-bad .ysd-folder-ico{color:var(--ysd-amber);background:color-mix(in srgb,var(--ysd-amber) 16%,transparent)}
 .ysd-folder-cur>div{flex:1;min-width:0}
 .ysd-folder-cur .ysd-label{margin:0 0 2px}
@@ -181,7 +191,7 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 .ysd-folder-note p+p{margin-top:6px}
 .ysd-actions{display:flex;flex-direction:column;gap:8px}
 .ysd-actions>button{align-self:stretch;width:100%;height:36px;min-height:36px;margin:0;padding:0 16px;justify-content:center;gap:8px;
-  border-radius:18px;font-size:14px;font-weight:500}
+  border-radius:10px;font-size:14px;font-weight:500}
 .ysd-actions>button>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ysd-actions>.ysd-secondary svg{color:var(--ysd-text2)}
 
@@ -190,7 +200,7 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 .ysd-mitem{display:flex;align-items:center;gap:12px;width:100%;min-height:36px;padding:6px 16px;border:0;background:none;color:var(--ysd-text);
   font-size:14px;line-height:20px;text-align:left;cursor:pointer}
 .ysd-mitem:hover,.ysd-mitem:focus-visible{background:var(--ysd-hover);outline:none}
-.ysd-mitem:disabled{opacity:.45;cursor:default;background:none}
+.ysd-mitem:disabled{color:var(--ysd-text2);cursor:default;background:none}
 .ysd-mitem>.ysd-mlead{display:flex;width:20px;flex:none;color:var(--ysd-text2)}
 .ysd-mitem>.ysd-mlabel{flex:1;min-width:0}
 .ysd-mitem .ysd-opt-hint{max-width:45%;overflow:hidden;text-overflow:ellipsis}
@@ -200,10 +210,10 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 
 /* History: a button in YouTube's top bar, next to its own; a ring shows download progress. */
 #ysd-hist{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;margin:0 8px 0 0;padding:0;
-  border:0;border-radius:50%;background:transparent;color:var(--ysd-text);cursor:pointer;transition:background-color .15s,color .15s}
+  border:0;border-radius:50%;background:transparent;color:var(--ysd-text);cursor:pointer;transition:background-color .12s,color .12s}
 #ysd-hist:hover{background:var(--ysd-hover)}
 #ysd-hist:active{background:var(--ysd-active)}
-#ysd-hist.ysd-on{color:var(--ysd-accent);background:var(--ysd-hover)}
+#ysd-hist.ysd-on{color:var(--ysd-accent-text);background:var(--ysd-hover)}
 #ysd-hist[hidden]{display:none}
 #ysd-hist .ysd-hist-ring{position:absolute;inset:0;width:40px;height:40px;transform:rotate(-90deg);pointer-events:none}
 #ysd-hist .ysd-hist-ring circle{fill:none;stroke-width:2.5}
@@ -238,7 +248,7 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 
 /* The history panel opens under its button in the top bar and grows downwards with its list. */
 #ysd-panel{position:fixed;left:auto;top:64px;z-index:2200;display:flex;flex-direction:column;width:min(400px,calc(100vw - 16px));
-  max-height:min(440px,calc(100vh - 110px));background:var(--ysd-surface);border-radius:12px;box-shadow:var(--ysd-shadow);overflow:hidden;
+  max-height:min(440px,calc(100vh - 110px));background:var(--ysd-surface);border-radius:14px;box-shadow:var(--ysd-shadow);overflow:hidden;
   transform-origin:top right;animation:ysd-panel-in .18s var(--ysd-ease)}
 @keyframes ysd-panel-in{from{opacity:0;transform:translateY(-8px) scale(.97)}}
 #ysd-panel[hidden]{display:none}
@@ -251,8 +261,8 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 .ysd-pnote>span{flex:1;min-width:0;padding:4px 0;overflow-wrap:anywhere}
 .ysd-ptitle{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden}
 .ysd-ptitle small{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--ysd-text2);font-size:12px;font-weight:400}
-.ysd-textbtn{flex:none;max-width:40%;height:30px;padding:0 10px;border:0;border-radius:15px;background:none;color:var(--ysd-text2);font-size:13px;font-weight:500;
-  cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .15s,background-color .15s}
+.ysd-textbtn{flex:none;max-width:40%;height:30px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ysd-text2);font-size:13px;font-weight:500;
+  cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .12s,background-color .12s}
 .ysd-textbtn:hover{background:var(--ysd-hover);color:var(--ysd-text)}
 .ysd-textbtn.ysd-invisible{visibility:hidden;opacity:0}
 .ysd-plist-wrap{display:flex;flex-direction:column;flex:0 1 auto;min-height:0} /* as tall as the list, up to the panel's limit */
@@ -271,7 +281,7 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 .ysd-item-meta b{color:var(--ysd-text);font-weight:500}
 .ysd-item-author{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ysd-clip{display:inline-flex;align-items:center;gap:3px}
-.ysd-chip{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:10px;font-size:11px;font-weight:500;white-space:nowrap;
+.ysd-chip{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:500;white-space:nowrap;
   color:var(--c,var(--ysd-text2));background:color-mix(in srgb,var(--c,var(--ysd-text2)) 14%,transparent);transition:color .2s,background-color .2s}
 .ysd-c-accent{--c:var(--ysd-accent)}.ysd-c-green{--c:var(--ysd-green)}.ysd-c-red{--c:var(--ysd-red)}.ysd-c-amber{--c:var(--ysd-amber)}
 .ysd-item-sub{margin-top:4px;color:var(--ysd-text2);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -294,31 +304,31 @@ html[dark]{--ysd-bg:#0f0f0f;--ysd-text:#f1f1f1;--ysd-text2:#aaa;--ysd-hover:rgba
 .ysd-pfoot>span{flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap}
 .ysd-pfoot b{min-width:0;color:var(--ysd-text);font-weight:500;overflow:hidden;text-overflow:ellipsis}
 .ysd-pfoot .ysd-chip{flex:none}
-.ysd-link{flex:none;padding:4px 6px;border:0;border-radius:6px;background:none;color:var(--ysd-accent);font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+.ysd-link{flex:none;padding:4px 6px;border:0;border-radius:6px;background:none;color:var(--ysd-accent-text);font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
 .ysd-link:hover{background:var(--ysd-hover)}
 
 .ysd-toast{position:fixed;left:16px;bottom:20px;z-index:2500;display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 32px));
-  padding:8px 8px 8px 16px;border-radius:8px;background:var(--ysd-toast-bg);color:var(--ysd-toast-fg);font-size:14px;line-height:20px;
+  padding:8px 8px 8px 16px;border-radius:10px;background:var(--ysd-toast-bg);color:var(--ysd-toast-fg);font-size:14px;line-height:20px;
   box-shadow:var(--ysd-shadow);opacity:0;transform:translateY(8px);transition:opacity .18s var(--ysd-ease),transform .18s var(--ysd-ease);pointer-events:none}
 .ysd-toast.show{opacity:1;transform:none;pointer-events:auto}
 .ysd-toast-msg{min-width:0;padding:4px 8px 4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.ysd-toast button{flex:none;min-height:32px;padding:0 10px;border:0;border-radius:16px;background:none;color:var(--ysd-toast-act);font-size:14px;font-weight:500;cursor:pointer}
-.ysd-toast button:hover{background:rgba(128,128,128,.18)}
+.ysd-toast button{flex:none;min-height:32px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ysd-toast-act);font-size:14px;font-weight:500;cursor:pointer}
+.ysd-toast button:hover{background:var(--ysd-toast-hover)}
 
-.ysd-viewer{position:fixed;inset:0;z-index:2450;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.8);animation:ysd-fade .15s}
-.ysd-vbox{display:flex;flex-direction:column;width:min(960px,94vw);max-height:92vh;background:var(--ysd-surface);border-radius:12px;overflow:hidden}
+.ysd-viewer{position:fixed;inset:0;z-index:2450;display:flex;align-items:center;justify-content:center;background:var(--ysd-scrim);animation:ysd-fade .12s}
+.ysd-vbox{display:flex;flex-direction:column;width:min(960px,94vw);max-height:92vh;background:var(--ysd-surface);border-radius:14px;overflow:hidden}
 .ysd-vhead{display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;font-size:14px;font-weight:500}
 .ysd-vhead span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ysd-vbox video,.ysd-vbox img{display:block;width:100%;max-height:calc(92vh - 48px);object-fit:contain;background:#000}
+.ysd-vbox video,.ysd-vbox img{display:block;width:100%;max-height:calc(92vh - 48px);object-fit:contain;background:var(--ysd-media)}
 .ysd-vbox audio{width:calc(100% - 32px);margin:12px 16px 20px}
-.ysd-vbox pre{margin:0;padding:12px 16px;max-height:70vh;overflow:auto;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.ysd-vbox pre{margin:0;padding:12px 16px;max-height:70vh;overflow:auto;font:13px/1.5 var(--ysd-mono);white-space:pre-wrap}
 .ysd-vmsg{margin:0;padding:12px 16px 20px;font-size:14px;line-height:20px;color:var(--ysd-text2)}
 
 /* Big Picture: once the player scrolls out of view it docks in the corner (YouTube's own player
    container moves; its space stays reserved). */
 html.ysd-docked:not(.ysd-fs) #player-container{position:fixed!important;left:auto!important;top:auto!important;right:16px!important;bottom:16px!important;
   width:var(--ysd-dock-w)!important;height:calc(var(--ysd-dock-w) * 9 / 16)!important;z-index:2140!important;border-radius:12px;overflow:hidden;
-  box-shadow:0 12px 40px rgba(0,0,0,.45)}
+  box-shadow:var(--ysd-dock-shadow)}
 #player-container.ysd-glide{z-index:2019!important;transform-origin:0 0!important}
 #ysd-dockbar{position:fixed;right:16px;bottom:calc(24px + var(--ysd-dock-w) * 9 / 16);z-index:2141;display:flex;gap:2px;padding:3px;border-radius:18px;
   background:var(--ysd-surface);box-shadow:var(--ysd-shadow);opacity:0;visibility:hidden;transform:translateY(6px);
@@ -328,11 +338,11 @@ html.ysd-docked #ysd-dockbar{opacity:1;visibility:visible;transform:none;transit
    the browser's language) with ours, and the way back. Under YouTube's controls, which keep working.
    Solid from the first frame (black, and the video's last frame on top), so the browser's note never
    shows; the background and text fade in over that frame, so the video seems to fade into it. */
-#ysd-pipcover{position:absolute;inset:0;z-index:37;container-type:size;background:#000;color:#fff;text-align:center;
-  font:14px/20px Roboto,Arial,sans-serif;cursor:default}
+#ysd-pipcover{position:absolute;inset:0;z-index:37;container-type:size;background:var(--ysd-media);color:var(--ysd-pip-fg);text-align:center;
+  font:14px/20px var(--ysd-font);cursor:default}
 #ysd-pipcover>*{position:absolute;inset:0;width:100%;height:100%}
 #ysd-pipcover>.ysd-pip-frame{object-fit:contain}
-#ysd-pipcover>.ysd-pip-bg{background:radial-gradient(circle at center,#212121,#000 75%);animation:ysd-fade .3s var(--ysd-ease)}
+#ysd-pipcover>.ysd-pip-bg{background:var(--ysd-pip-bg);animation:ysd-fade .3s var(--ysd-ease)}
 /* Sized by the player it covers (the full page, Shorts, the mini player): the text gets smaller, then the
    hint, the icon and the heading make way, the way back always stays. */
 #ysd-pipcover>.ysd-pip-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,2.2cqh,12px);
@@ -346,7 +356,7 @@ html.ysd-docked #ysd-dockbar{opacity:1;visibility:visible;transform:none;transit
 #ysd-pipcover.ysd-out>:not(.ysd-pip-frame){animation:ysd-fade-out .28s var(--ysd-ease) forwards}
 .ysd-pip-body>svg{width:clamp(28px,8cqmin,44px);height:clamp(28px,8cqmin,44px);opacity:.8}
 .ysd-pip-body>b{max-width:min(520px,100%);font-size:clamp(15px,4.4cqw,20px);line-height:1.3;font-weight:500}
-.ysd-pip-body .ysd-pip-hint{max-width:min(440px,100%);color:rgba(255,255,255,.72);font-size:clamp(12px,3.4cqw,14px);line-height:1.45}
+.ysd-pip-body .ysd-pip-hint{max-width:min(440px,100%);color:var(--ysd-pip-fg2);font-size:clamp(12px,3.4cqw,14px);line-height:1.45}
 .ysd-pip-body .ysd-primary{flex:none;max-width:100%;margin:clamp(2px,1cqh,6px) 0 0}
 .ysd-pip-body .ysd-primary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @container (max-height:360px){.ysd-pip-body .ysd-pip-hint{display:none}}
@@ -355,9 +365,9 @@ html.ysd-docked #ysd-dockbar{opacity:1;visibility:visible;transform:none;transit
 @container (max-width:200px){.ysd-pip-body .ysd-primary{padding:0 12px}.ysd-pip-body .ysd-primary span{display:none}}
 /* The way back to the full video, next to YouTube's mini player (placed every frame, see followMini). */
 #ysd-back{position:fixed;left:0;top:0;z-index:2141;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border:0;
-  border-radius:18px;background:var(--ysd-surface);color:var(--ysd-text);box-shadow:var(--ysd-shadow);font:500 14px Roboto,Arial,sans-serif;
+  border-radius:10px;background:var(--ysd-surface);color:var(--ysd-text);box-shadow:var(--ysd-shadow);font:500 14px var(--ysd-font);
   white-space:nowrap;cursor:pointer;will-change:transform;animation:ysd-fade .22s var(--ysd-ease)}
-#ysd-back:hover{background:var(--ysd-surface2,var(--ysd-surface));color:var(--ysd-accent)}
+#ysd-back:hover{background:var(--ysd-raised);color:var(--ysd-accent-text)}
 #ysd-back[hidden]{display:none}
 
 /* Fullscreen video: only the player. Everything of ours is removed from rendering. */

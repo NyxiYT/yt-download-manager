@@ -4044,7 +4044,7 @@ onmessage = async ({ data: m }) => {
       cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .15s,transform .1s}
     button:hover{background:rgba(56,56,56,.85)}
     button:active{transform:scale(.92)}
-    button:focus-visible{outline:2px solid #3ea6ff;outline-offset:2px}
+    button:focus-visible{outline:2px solid #2f6bf0;outline-offset:2px}
     svg{width:var(--i);height:var(--i);fill:currentColor}
     .top{top:var(--g);left:var(--g)}
     .nav{right:var(--g);top:50%;display:flex;flex-direction:column;gap:var(--g);transform:translateY(-50%)}
