@@ -179,8 +179,11 @@ css = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m.group(1), 16)), css)
 css = css.replace('\\`', '`').replace('\\\\', '\\')
 assert '${' not in css
 css = dedent(dedent(css.strip(NL)))
-css_out = ("/* YT Standalone Downloader: toolbar, pickers, history panel and Big Picture on YouTube.\n"
-           "   Colors follow YouTube's own theme attribute (html[dark]). */\n" + css + NL)
+css_out = ("/* Hallmark · redesign: restyle · scope: app · system: DESIGN.md (locked) · theme: brand · signature: record blue, one accent */\n"
+           "/* Critique: YouTube's blue and greys, pill buttons and a red 4K badge made the add-on look like YouTube; it now wears the app's colours and stays native in shape. */\n"
+           "/* Kept as found (restyle): the layout and YouTube's dense spacing, the popover glide, the docked player's clip. The html[dark] block is a theme block (YouTube's own attribute). */\n"
+           "/* YT Standalone Downloader: toolbar, pickers, history panel and Big Picture on YouTube.\n"
+           "   Colors follow YouTube's own theme attribute (html[dark]); the values are DESIGN.md's (Ink, Muted, Record blue). */\n" + css + NL)
 
 # ---------- runtime shim ----------
 SHIM = r"""

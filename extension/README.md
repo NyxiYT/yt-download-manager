@@ -172,5 +172,6 @@ Manager app on your own PC if you connect it. There's no analytics and no accoun
 ## Licenses
 
 - lamejs: LGPL-3.0, https://github.com/zhuker/lamejs
+- Lucide icons: ISC, https://lucide.dev (the toolbar's and panels' icons, as single paths)
 - FFmpeg (ffmpeg.wasm core 0.12.10): GPL-2.0-or-later. Downloaded from jsDelivr on first use and
   checked against its SHA-256 hash.
