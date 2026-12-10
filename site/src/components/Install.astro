@@ -1,9 +1,9 @@
 ---
-// "Set up in three steps.": the stepper and each step's loop (islands/InstallSteps.tsx), then the way to the
-// extension on its own and to the full guide on GitHub, where versions, Scoop, checksums and the rest live.
+// "Set up in three steps.": the three download cards, the stepper and each step's loop (islands/InstallSteps.tsx), then
+// the way to the full guide on GitHub, where versions, Scoop, checksums and the rest live.
 import InstallSteps from '../islands/InstallSteps';
 import { AI } from '../lib/anim-icons';
-import { EXTENSION_ZIP, GUIDE, LINUX_GUIDE, install } from '../lib/content';
+import { GUIDE, install } from '../lib/content';
 ---
 <section class="section inst" id="install" aria-labelledby="inst-title">
   <div class="wrap">
@@ -24,7 +24,6 @@ import { EXTENSION_ZIP, GUIDE, LINUX_GUIDE, install } from '../lib/content';
     </ul>
     <InstallSteps client:visible steps={install.steps} labelPrefix="Install step:" playAll={install.playAll} />
     <p class="inst-more">
-      <a href={LINUX_GUIDE} target="_blank" rel="noopener noreferrer" data-zip={EXTENSION_ZIP}>{install.linux}</a>
       <a href={GUIDE} target="_blank" rel="noopener noreferrer">{install.guide}</a>
     </p>
   </div>

@@ -5,9 +5,8 @@ export const REPO = 'https://github.com/NyxiYT/yt-download-manager';
 export const RELEASES = `${REPO}/releases/latest`;
 export const DOWNLOAD_X64 = `${RELEASES}/download/YTDownloadManager-Setup-x64.exe`;
 export const DOWNLOAD_X86 = `${RELEASES}/download/YTDownloadManager-Setup-x86.exe`;
-export const EXTENSION_ZIP =`${RELEASES}/download/YTStandaloneDownloader-Extension.zip`;
+export const EXTENSION_ZIP = `${RELEASES}/download/YTStandaloneDownloader-Extension.zip`;
 export const GUIDE = `${REPO}#install`;
-export const LINUX_GUIDE = `${REPO}#linux`;
 export const CHANGELOG = `${REPO}/blob/main/CHANGELOG.md`;
 export const PRIVACY = `${REPO}/blob/main/PRIVACY.md`;
 export const LICENSE = `${REPO}/blob/main/LICENSE`;
@@ -121,7 +120,6 @@ export const install = {
     { n: 3, title: 'Add to browser', text: 'Click Add to browser. Turn on Developer mode, click Load unpacked, paste, select.', loop: '0:11' },
   ],
   playAll: 'Play all steps',
-  linux: 'Linux or no app? Get the extension on its own.',
   guide: 'Full guide on GitHub',
 };
 
