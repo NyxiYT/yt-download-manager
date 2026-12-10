@@ -85,7 +85,9 @@ if ($env:CI) {
   $left = @()
   foreach ($p in (Split-Path -Parent $exe), $data,
       (Join-Path ([Environment]::GetFolderPath('Programs')) 'YT Download Manager.lnk'),
-      (Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'YT Download Manager.lnk')) {
+      (Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'YT Download Manager.lnk'),
+      (Join-Path ([Environment]::GetFolderPath('Programs')) 'Tapedeck.lnk'),
+      (Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Tapedeck.lnk')) {
     if (Test-Path $p) { $left += $p }
   }
   foreach ($k in 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\YTDownloadManager', 'HKCU:\Software\Classes\ytdm') {

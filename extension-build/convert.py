@@ -141,14 +141,14 @@ css = dedent(dedent(css.strip(NL)))
 css_out = ("/* Hallmark · redesign: restyle · scope: app · system: DESIGN.md (locked) · theme: brand · signature: record blue, one accent */\n"
            "/* Critique: YouTube's blue and greys, pill buttons and a red 4K badge made the add-on look like YouTube; it now wears the app's colours and stays native in shape. */\n"
            "/* Kept as found (restyle): the layout and YouTube's dense spacing, the popover glide, the docked player's clip. The html[dark] block is a theme block (YouTube's own attribute). */\n"
-           "/* YT Standalone Downloader: toolbar, pickers, history panel and Big Picture on YouTube.\n"
+           "/* Tapedeck: toolbar, pickers, history panel and Big Picture on YouTube.\n"
            "   Colors follow YouTube's own theme attribute (html[dark]); the values are DESIGN.md's (Ink, Muted, Record blue). */\n" + css + NL)
 
 # ---------- runtime shim ----------
 SHIM = r"""
   // ---------- extension runtime ----------
   // What a userscript manager used to provide, on standard extension APIs:
-  // - settings, history and the Download Manager connection live in chrome.storage.local. They are read
+  // - settings, history and the Tapedeck app connection live in chrome.storage.local. They are read
   //   once here so the rest of the code reads them synchronously, and are kept in sync with other tabs,
   //   and the popup;
   // - requests to other sites go through the service worker, which holds the host permissions;
@@ -191,7 +191,7 @@ SHIM = r"""
     }
   });
 
-  // Requests the page itself may not make (other sites' images and files, the local Download Manager
+  // Requests the page itself may not make (other sites' images and files, the local Tapedeck app
   // app) go through the service worker. Call shape: { method, url, headers, data, responseType,
   // timeout, anonymous, onload, onerror, ontimeout, onabort }; returns { abort }.
   function bgRequest(o) {
@@ -261,7 +261,7 @@ SHIM = r"""
   }
 """
 
-HEAD = ("// YT Standalone Downloader: the download toolbar under YouTube videos, its pickers, the history\n"
+HEAD = ("// Tapedeck: the download toolbar under YouTube videos, its pickers, the history\n"
         "// panel and Big Picture. Runs as the extension's content script on www.youtube.com (isolated world).\n"
         "// Generated from yt-standalone-downloader.user.js by extension-build/convert.py.\n")
 
@@ -360,7 +360,7 @@ body = rep(body, "  const noPage = () => { if (!net.pageOk && navigator.onLine !
 b, block, a = cut(body, "  function switchRoute(src) {", NL + "  }" + NL)
 body = b + "  function switchRoute() {" + NL + "    return false; // see noPage" + NL + "  }" + NL + a
 
-# The extension connects to the Download Manager app on its own (the app knows its fixed ID).
+# The extension connects to the Tapedeck app on its own (the app knows its fixed ID).
 body = rep(body, "  const AUTO_CONNECT = false;", "  const AUTO_CONNECT = true;")
 
 body = rep(body, "  const hostGone = () => false;", "  const hostGone = () => !alive();")

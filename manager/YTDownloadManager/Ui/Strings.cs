@@ -26,7 +26,7 @@ namespace YTDM
 
         static readonly Dictionary<string, string> En = new Dictionary<string, string>
         {
-            ["AppName"] = "YT Download Manager",
+            ["AppName"] = "Tapedeck",
             ["Close"] = "Close",
             ["TryAgain"] = "Try again",
             ["Open"] = "Open",
@@ -34,7 +34,7 @@ namespace YTDM
             ["Allow"] = "Allow",
             ["Deny"] = "Don't allow",
 
-            ["SetWindow"] = "YT Download Manager Setup",
+            ["SetWindow"] = "Tapedeck Setup",
             ["SetInstall"] = "Install",
             ["SetUpdate"] = "Update",
             ["SetInstalling"] = "Installing…",
@@ -51,7 +51,7 @@ namespace YTDM
             ["SetRepairing"] = "Repairing…",
             ["SetUpdated"] = "Updated.",
             ["SetRepaired"] = "Repaired.",
-            ["SetRemoveAsk"] = "Remove YT Download Manager? Your downloaded files stay where they are.",
+            ["SetRemoveAsk"] = "Remove Tapedeck? Your downloaded files stay where they are.",
             ["SetRemoving"] = "Removing…",
             ["SetRemoved"] = "Removed. Also remove the extension from your browser.",
             ["Cancel"] = "Cancel",
@@ -87,14 +87,14 @@ namespace YTDM
             ["LangAuto"] = "Automatic",
             ["HomeVersion"] = "Version {0}",
 
-            ["TrayActive"] = "YT Download Manager · downloading {0}",
+            ["TrayActive"] = "Tapedeck · downloading {0}",
             ["MnOpen"] = "Open",
             ["MnExit"] = "Exit",
             ["ExitAsk"] = "Downloads are still running. They continue next time. Exit now?",
-            ["ApiFail"] = "YT Download Manager couldn't start. Restart your PC and try again.",
+            ["ApiFail"] = "Tapedeck couldn't start. Restart your PC and try again.",
 
             ["PairTitle"] = "Connect browser",
-            ["PairAsk"] = "Let {0} save downloads through YT Download Manager?",
+            ["PairAsk"] = "Let {0} save downloads through Tapedeck?",
             ["PairProgram"] = "Asked by: {0}",
             ["PairProgramUnknown"] = "a program Windows can't name",
             ["PickFolder"] = "Choose a download folder",
@@ -110,12 +110,12 @@ namespace YTDM
             ["UpdLoading"] = "Downloading version {0}…",
             ["UpdFailed"] = "The update couldn't be downloaded.",
             ["UpdTitle"] = "Update available",
-            ["UpdText"] = "Version {0} of YT Download Manager is ready. Click here to update.",
+            ["UpdText"] = "Version {0} of Tapedeck is ready. Click here to update.",
             ["UpdDoneTitle"] = "Updated",
-            ["UpdDoneText"] = "YT Download Manager is now on version {0}.",
+            ["UpdDoneText"] = "Tapedeck is now on version {0}.",
 
-            ["UnAsk"] = "Remove YT Download Manager?\n\nYour downloaded files stay where they are.",
-            ["UnDone"] = "YT Download Manager was removed.",
+            ["UnAsk"] = "Remove Tapedeck?\n\nYour downloaded files stay where they are.",
+            ["UnDone"] = "Tapedeck was removed.",
         };
 
         static readonly Dictionary<string, string> De = new Dictionary<string, string>
@@ -127,7 +127,7 @@ namespace YTDM
             ["Allow"] = "Zulassen",
             ["Deny"] = "Nicht zulassen",
 
-            ["SetWindow"] = "YT Download Manager Setup",
+            ["SetWindow"] = "Tapedeck Setup",
             ["SetInstall"] = "Installieren",
             ["SetUpdate"] = "Aktualisieren",
             ["SetInstalling"] = "Wird installiert…",
@@ -144,7 +144,7 @@ namespace YTDM
             ["SetRepairing"] = "Wird repariert…",
             ["SetUpdated"] = "Aktualisiert.",
             ["SetRepaired"] = "Repariert.",
-            ["SetRemoveAsk"] = "YT Download Manager entfernen? Deine heruntergeladenen Dateien bleiben erhalten.",
+            ["SetRemoveAsk"] = "Tapedeck entfernen? Deine heruntergeladenen Dateien bleiben erhalten.",
             ["SetRemoving"] = "Wird entfernt…",
             ["SetRemoved"] = "Entfernt. Entferne auch die Erweiterung aus deinem Browser.",
             ["Cancel"] = "Abbrechen",
@@ -180,14 +180,14 @@ namespace YTDM
             ["LangAuto"] = "Automatisch",
             ["HomeVersion"] = "Version {0}",
 
-            ["TrayActive"] = "YT Download Manager · lädt {0} herunter",
+            ["TrayActive"] = "Tapedeck · lädt {0} herunter",
             ["MnOpen"] = "Öffnen",
             ["MnExit"] = "Beenden",
             ["ExitAsk"] = "Downloads laufen noch. Sie werden beim nächsten Mal fortgesetzt. Jetzt beenden?",
-            ["ApiFail"] = "YT Download Manager konnte nicht starten. Starte den PC neu und versuche es noch einmal.",
+            ["ApiFail"] = "Tapedeck konnte nicht starten. Starte den PC neu und versuche es noch einmal.",
 
             ["PairTitle"] = "Browser verbinden",
-            ["PairAsk"] = "Darf {0} Downloads über YT Download Manager speichern?",
+            ["PairAsk"] = "Darf {0} Downloads über Tapedeck speichern?",
             ["PairProgram"] = "Angefragt von: {0}",
             ["PairProgramUnknown"] = "ein Programm, das Windows nicht nennen kann",
             ["PickFolder"] = "Download-Ordner wählen",
@@ -203,12 +203,12 @@ namespace YTDM
             ["UpdLoading"] = "Version {0} wird heruntergeladen…",
             ["UpdFailed"] = "Das Update konnte nicht heruntergeladen werden.",
             ["UpdTitle"] = "Update verfügbar",
-            ["UpdText"] = "Version {0} von YT Download Manager ist bereit. Klicke hier zum Aktualisieren.",
+            ["UpdText"] = "Version {0} von Tapedeck ist bereit. Klicke hier zum Aktualisieren.",
             ["UpdDoneTitle"] = "Aktualisiert",
-            ["UpdDoneText"] = "YT Download Manager ist jetzt auf Version {0}.",
+            ["UpdDoneText"] = "Tapedeck ist jetzt auf Version {0}.",
 
-            ["UnAsk"] = "YT Download Manager entfernen?\n\nDeine heruntergeladenen Dateien bleiben erhalten.",
-            ["UnDone"] = "YT Download Manager wurde entfernt.",
+            ["UnAsk"] = "Tapedeck entfernen?\n\nDeine heruntergeladenen Dateien bleiben erhalten.",
+            ["UnDone"] = "Tapedeck wurde entfernt.",
         };
 
         static readonly Dictionary<string, string> Es = new Dictionary<string, string>
@@ -220,7 +220,7 @@ namespace YTDM
             ["Allow"] = "Permitir",
             ["Deny"] = "No permitir",
 
-            ["SetWindow"] = "Instalación de YT Download Manager",
+            ["SetWindow"] = "Instalación de Tapedeck",
             ["SetInstall"] = "Instalar",
             ["SetUpdate"] = "Actualizar",
             ["SetInstalling"] = "Instalando…",
@@ -237,7 +237,7 @@ namespace YTDM
             ["SetRepairing"] = "Reparando…",
             ["SetUpdated"] = "Actualizado.",
             ["SetRepaired"] = "Reparado.",
-            ["SetRemoveAsk"] = "¿Quitar YT Download Manager? Tus archivos descargados se quedan donde están.",
+            ["SetRemoveAsk"] = "¿Quitar Tapedeck? Tus archivos descargados se quedan donde están.",
             ["SetRemoving"] = "Quitando…",
             ["SetRemoved"] = "Quitado. Quita también la extensión de tu navegador.",
             ["Cancel"] = "Cancelar",
@@ -273,14 +273,14 @@ namespace YTDM
             ["LangAuto"] = "Automático",
             ["HomeVersion"] = "Versión {0}",
 
-            ["TrayActive"] = "YT Download Manager · descargando {0}",
+            ["TrayActive"] = "Tapedeck · descargando {0}",
             ["MnOpen"] = "Abrir",
             ["MnExit"] = "Salir",
             ["ExitAsk"] = "Todavía hay descargas en curso. Seguirán la próxima vez. ¿Salir ahora?",
-            ["ApiFail"] = "YT Download Manager no pudo iniciarse. Reinicia el PC e inténtalo de nuevo.",
+            ["ApiFail"] = "Tapedeck no pudo iniciarse. Reinicia el PC e inténtalo de nuevo.",
 
             ["PairTitle"] = "Conectar navegador",
-            ["PairAsk"] = "¿Permitir que {0} guarde descargas con YT Download Manager?",
+            ["PairAsk"] = "¿Permitir que {0} guarde descargas con Tapedeck?",
             ["PairProgram"] = "Lo solicita: {0}",
             ["PairProgramUnknown"] = "un programa que Windows no puede identificar",
             ["PickFolder"] = "Elige una carpeta de descargas",
@@ -296,12 +296,12 @@ namespace YTDM
             ["UpdLoading"] = "Descargando la versión {0}…",
             ["UpdFailed"] = "No se pudo descargar la actualización.",
             ["UpdTitle"] = "Actualización disponible",
-            ["UpdText"] = "La versión {0} de YT Download Manager está lista. Haz clic aquí para actualizar.",
+            ["UpdText"] = "La versión {0} de Tapedeck está lista. Haz clic aquí para actualizar.",
             ["UpdDoneTitle"] = "Actualizado",
-            ["UpdDoneText"] = "YT Download Manager ya está en la versión {0}.",
+            ["UpdDoneText"] = "Tapedeck ya está en la versión {0}.",
 
-            ["UnAsk"] = "¿Quitar YT Download Manager?\n\nTus archivos descargados se quedan donde están.",
-            ["UnDone"] = "Se quitó YT Download Manager.",
+            ["UnAsk"] = "¿Quitar Tapedeck?\n\nTus archivos descargados se quedan donde están.",
+            ["UnDone"] = "Se quitó Tapedeck.",
         };
 
         static readonly Dictionary<string, string> Fr = new Dictionary<string, string>
@@ -313,7 +313,7 @@ namespace YTDM
             ["Allow"] = "Autoriser",
             ["Deny"] = "Ne pas autoriser",
 
-            ["SetWindow"] = "Installation de YT Download Manager",
+            ["SetWindow"] = "Installation de Tapedeck",
             ["SetInstall"] = "Installer",
             ["SetUpdate"] = "Mettre à jour",
             ["SetInstalling"] = "Installation…",
@@ -330,7 +330,7 @@ namespace YTDM
             ["SetRepairing"] = "Réparation…",
             ["SetUpdated"] = "Mis à jour.",
             ["SetRepaired"] = "Réparé.",
-            ["SetRemoveAsk"] = "Supprimer YT Download Manager ? Vos fichiers téléchargés restent où ils sont.",
+            ["SetRemoveAsk"] = "Supprimer Tapedeck ? Vos fichiers téléchargés restent où ils sont.",
             ["SetRemoving"] = "Suppression…",
             ["SetRemoved"] = "Supprimé. Retirez aussi l'extension de votre navigateur.",
             ["Cancel"] = "Annuler",
@@ -366,14 +366,14 @@ namespace YTDM
             ["LangAuto"] = "Automatique",
             ["HomeVersion"] = "Version {0}",
 
-            ["TrayActive"] = "YT Download Manager · {0} en cours",
+            ["TrayActive"] = "Tapedeck · {0} en cours",
             ["MnOpen"] = "Ouvrir",
             ["MnExit"] = "Quitter",
             ["ExitAsk"] = "Des téléchargements sont en cours. Ils reprendront la prochaine fois. Quitter maintenant ?",
-            ["ApiFail"] = "YT Download Manager n'a pas pu démarrer. Redémarrez le PC et réessayez.",
+            ["ApiFail"] = "Tapedeck n'a pas pu démarrer. Redémarrez le PC et réessayez.",
 
             ["PairTitle"] = "Connecter le navigateur",
-            ["PairAsk"] = "Autoriser {0} à enregistrer des téléchargements avec YT Download Manager ?",
+            ["PairAsk"] = "Autoriser {0} à enregistrer des téléchargements avec Tapedeck ?",
             ["PairProgram"] = "Demandé par : {0}",
             ["PairProgramUnknown"] = "un programme que Windows ne peut pas identifier",
             ["PickFolder"] = "Choisissez un dossier de téléchargement",
@@ -389,12 +389,12 @@ namespace YTDM
             ["UpdLoading"] = "Téléchargement de la version {0}…",
             ["UpdFailed"] = "La mise à jour n'a pas pu être téléchargée.",
             ["UpdTitle"] = "Mise à jour disponible",
-            ["UpdText"] = "La version {0} de YT Download Manager est prête. Cliquez ici pour mettre à jour.",
+            ["UpdText"] = "La version {0} de Tapedeck est prête. Cliquez ici pour mettre à jour.",
             ["UpdDoneTitle"] = "Mis à jour",
-            ["UpdDoneText"] = "YT Download Manager est maintenant en version {0}.",
+            ["UpdDoneText"] = "Tapedeck est maintenant en version {0}.",
 
-            ["UnAsk"] = "Supprimer YT Download Manager ?\n\nVos fichiers téléchargés restent où ils sont.",
-            ["UnDone"] = "YT Download Manager a été supprimé.",
+            ["UnAsk"] = "Supprimer Tapedeck ?\n\nVos fichiers téléchargés restent où ils sont.",
+            ["UnDone"] = "Tapedeck a été supprimé.",
         };
 
         static readonly Dictionary<string, string> It = new Dictionary<string, string>
@@ -406,7 +406,7 @@ namespace YTDM
             ["Allow"] = "Consenti",
             ["Deny"] = "Non consentire",
 
-            ["SetWindow"] = "Installazione di YT Download Manager",
+            ["SetWindow"] = "Installazione di Tapedeck",
             ["SetInstall"] = "Installa",
             ["SetUpdate"] = "Aggiorna",
             ["SetInstalling"] = "Installazione in corso…",
@@ -423,7 +423,7 @@ namespace YTDM
             ["SetRepairing"] = "Riparazione in corso…",
             ["SetUpdated"] = "Aggiornato.",
             ["SetRepaired"] = "Riparato.",
-            ["SetRemoveAsk"] = "Rimuovere YT Download Manager? I file scaricati restano dove sono.",
+            ["SetRemoveAsk"] = "Rimuovere Tapedeck? I file scaricati restano dove sono.",
             ["SetRemoving"] = "Rimozione in corso…",
             ["SetRemoved"] = "Rimosso. Rimuovi anche l'estensione dal browser.",
             ["Cancel"] = "Annulla",
@@ -459,14 +459,14 @@ namespace YTDM
             ["LangAuto"] = "Automatica",
             ["HomeVersion"] = "Versione {0}",
 
-            ["TrayActive"] = "YT Download Manager · {0} in download",
+            ["TrayActive"] = "Tapedeck · {0} in download",
             ["MnOpen"] = "Apri",
             ["MnExit"] = "Esci",
             ["ExitAsk"] = "Ci sono download in corso. Riprenderanno la prossima volta. Uscire ora?",
-            ["ApiFail"] = "Impossibile avviare YT Download Manager. Riavvia il PC e riprova.",
+            ["ApiFail"] = "Impossibile avviare Tapedeck. Riavvia il PC e riprova.",
 
             ["PairTitle"] = "Connetti browser",
-            ["PairAsk"] = "Consentire a {0} di salvare i download tramite YT Download Manager?",
+            ["PairAsk"] = "Consentire a {0} di salvare i download tramite Tapedeck?",
             ["PairProgram"] = "Richiesto da: {0}",
             ["PairProgramUnknown"] = "un programma che Windows non sa identificare",
             ["PickFolder"] = "Scegli una cartella per i download",
@@ -482,12 +482,12 @@ namespace YTDM
             ["UpdLoading"] = "Download della versione {0}…",
             ["UpdFailed"] = "Impossibile scaricare l'aggiornamento.",
             ["UpdTitle"] = "Aggiornamento disponibile",
-            ["UpdText"] = "La versione {0} di YT Download Manager è pronta. Fai clic qui per aggiornare.",
+            ["UpdText"] = "La versione {0} di Tapedeck è pronta. Fai clic qui per aggiornare.",
             ["UpdDoneTitle"] = "Aggiornato",
-            ["UpdDoneText"] = "YT Download Manager ora è alla versione {0}.",
+            ["UpdDoneText"] = "Tapedeck ora è alla versione {0}.",
 
-            ["UnAsk"] = "Rimuovere YT Download Manager?\n\nI file scaricati restano dove sono.",
-            ["UnDone"] = "YT Download Manager è stato rimosso.",
+            ["UnAsk"] = "Rimuovere Tapedeck?\n\nI file scaricati restano dove sono.",
+            ["UnDone"] = "Tapedeck è stato rimosso.",
         };
 
         static readonly Dictionary<string, string> Pt = new Dictionary<string, string>
@@ -499,7 +499,7 @@ namespace YTDM
             ["Allow"] = "Permitir",
             ["Deny"] = "Não permitir",
 
-            ["SetWindow"] = "Instalação do YT Download Manager",
+            ["SetWindow"] = "Instalação do Tapedeck",
             ["SetInstall"] = "Instalar",
             ["SetUpdate"] = "Atualizar",
             ["SetInstalling"] = "Instalando…",
@@ -516,7 +516,7 @@ namespace YTDM
             ["SetRepairing"] = "Reparando…",
             ["SetUpdated"] = "Atualizado.",
             ["SetRepaired"] = "Reparado.",
-            ["SetRemoveAsk"] = "Remover o YT Download Manager? Seus arquivos baixados continuam onde estão.",
+            ["SetRemoveAsk"] = "Remover o Tapedeck? Seus arquivos baixados continuam onde estão.",
             ["SetRemoving"] = "Removendo…",
             ["SetRemoved"] = "Removido. Remova também a extensão do navegador.",
             ["Cancel"] = "Cancelar",
@@ -552,14 +552,14 @@ namespace YTDM
             ["LangAuto"] = "Automático",
             ["HomeVersion"] = "Versão {0}",
 
-            ["TrayActive"] = "YT Download Manager · baixando {0}",
+            ["TrayActive"] = "Tapedeck · baixando {0}",
             ["MnOpen"] = "Abrir",
             ["MnExit"] = "Sair",
             ["ExitAsk"] = "Ainda há downloads em andamento. Eles continuam na próxima vez. Sair agora?",
-            ["ApiFail"] = "Não foi possível iniciar o YT Download Manager. Reinicie o PC e tente novamente.",
+            ["ApiFail"] = "Não foi possível iniciar o Tapedeck. Reinicie o PC e tente novamente.",
 
             ["PairTitle"] = "Conectar navegador",
-            ["PairAsk"] = "Permitir que {0} salve downloads pelo YT Download Manager?",
+            ["PairAsk"] = "Permitir que {0} salve downloads pelo Tapedeck?",
             ["PairProgram"] = "Pedido por: {0}",
             ["PairProgramUnknown"] = "um programa que o Windows não consegue identificar",
             ["PickFolder"] = "Escolha uma pasta de downloads",
@@ -575,12 +575,12 @@ namespace YTDM
             ["UpdLoading"] = "Baixando a versão {0}…",
             ["UpdFailed"] = "Não foi possível baixar a atualização.",
             ["UpdTitle"] = "Atualização disponível",
-            ["UpdText"] = "A versão {0} do YT Download Manager está pronta. Clique aqui para atualizar.",
+            ["UpdText"] = "A versão {0} do Tapedeck está pronta. Clique aqui para atualizar.",
             ["UpdDoneTitle"] = "Atualizado",
-            ["UpdDoneText"] = "O YT Download Manager agora está na versão {0}.",
+            ["UpdDoneText"] = "O Tapedeck agora está na versão {0}.",
 
-            ["UnAsk"] = "Remover o YT Download Manager?\n\nSeus arquivos baixados continuam onde estão.",
-            ["UnDone"] = "O YT Download Manager foi removido.",
+            ["UnAsk"] = "Remover o Tapedeck?\n\nSeus arquivos baixados continuam onde estão.",
+            ["UnDone"] = "O Tapedeck foi removido.",
         };
 
         static readonly Dictionary<string, string> Pl = new Dictionary<string, string>
@@ -592,7 +592,7 @@ namespace YTDM
             ["Allow"] = "Zezwól",
             ["Deny"] = "Nie zezwalaj",
 
-            ["SetWindow"] = "Instalator YT Download Manager",
+            ["SetWindow"] = "Instalator Tapedeck",
             ["SetInstall"] = "Zainstaluj",
             ["SetUpdate"] = "Aktualizuj",
             ["SetInstalling"] = "Instalowanie…",
@@ -609,7 +609,7 @@ namespace YTDM
             ["SetRepairing"] = "Naprawianie…",
             ["SetUpdated"] = "Zaktualizowano.",
             ["SetRepaired"] = "Naprawiono.",
-            ["SetRemoveAsk"] = "Usunąć YT Download Manager? Pobrane pliki pozostaną na miejscu.",
+            ["SetRemoveAsk"] = "Usunąć Tapedeck? Pobrane pliki pozostaną na miejscu.",
             ["SetRemoving"] = "Usuwanie…",
             ["SetRemoved"] = "Usunięto. Usuń też rozszerzenie z przeglądarki.",
             ["Cancel"] = "Anuluj",
@@ -645,14 +645,14 @@ namespace YTDM
             ["LangAuto"] = "Automatycznie",
             ["HomeVersion"] = "Wersja {0}",
 
-            ["TrayActive"] = "YT Download Manager · pobieranie: {0}",
+            ["TrayActive"] = "Tapedeck · pobieranie: {0}",
             ["MnOpen"] = "Otwórz",
             ["MnExit"] = "Zakończ",
             ["ExitAsk"] = "Pobieranie wciąż trwa. Zostanie wznowione następnym razem. Zakończyć teraz?",
-            ["ApiFail"] = "Nie udało się uruchomić YT Download Manager. Uruchom ponownie komputer i spróbuj jeszcze raz.",
+            ["ApiFail"] = "Nie udało się uruchomić Tapedeck. Uruchom ponownie komputer i spróbuj jeszcze raz.",
 
             ["PairTitle"] = "Połącz przeglądarkę",
-            ["PairAsk"] = "Zezwolić {0} na zapisywanie pobranych plików przez YT Download Manager?",
+            ["PairAsk"] = "Zezwolić {0} na zapisywanie pobranych plików przez Tapedeck?",
             ["PairProgram"] = "Prośba od: {0}",
             ["PairProgramUnknown"] = "program, którego Windows nie potrafi rozpoznać",
             ["PickFolder"] = "Wybierz folder pobranych",
@@ -668,12 +668,12 @@ namespace YTDM
             ["UpdLoading"] = "Pobieranie wersji {0}…",
             ["UpdFailed"] = "Nie udało się pobrać aktualizacji.",
             ["UpdTitle"] = "Dostępna aktualizacja",
-            ["UpdText"] = "Wersja {0} YT Download Manager jest gotowa. Kliknij tutaj, aby zaktualizować.",
+            ["UpdText"] = "Wersja {0} Tapedeck jest gotowa. Kliknij tutaj, aby zaktualizować.",
             ["UpdDoneTitle"] = "Zaktualizowano",
-            ["UpdDoneText"] = "YT Download Manager ma teraz wersję {0}.",
+            ["UpdDoneText"] = "Tapedeck ma teraz wersję {0}.",
 
-            ["UnAsk"] = "Usunąć YT Download Manager?\n\nPobrane pliki pozostaną na miejscu.",
-            ["UnDone"] = "YT Download Manager został usunięty.",
+            ["UnAsk"] = "Usunąć Tapedeck?\n\nPobrane pliki pozostaną na miejscu.",
+            ["UnDone"] = "Tapedeck został usunięty.",
         };
 
         static readonly Dictionary<string, string> Ru = new Dictionary<string, string>
@@ -685,7 +685,7 @@ namespace YTDM
             ["Allow"] = "Разрешить",
             ["Deny"] = "Не разрешать",
 
-            ["SetWindow"] = "Установка YT Download Manager",
+            ["SetWindow"] = "Установка Tapedeck",
             ["SetInstall"] = "Установить",
             ["SetUpdate"] = "Обновить",
             ["SetInstalling"] = "Установка…",
@@ -702,7 +702,7 @@ namespace YTDM
             ["SetRepairing"] = "Восстановление…",
             ["SetUpdated"] = "Обновлено.",
             ["SetRepaired"] = "Восстановлено.",
-            ["SetRemoveAsk"] = "Удалить YT Download Manager? Скачанные файлы останутся на месте.",
+            ["SetRemoveAsk"] = "Удалить Tapedeck? Скачанные файлы останутся на месте.",
             ["SetRemoving"] = "Удаление…",
             ["SetRemoved"] = "Удалено. Удалите также расширение из браузера.",
             ["Cancel"] = "Отмена",
@@ -738,14 +738,14 @@ namespace YTDM
             ["LangAuto"] = "Автоматически",
             ["HomeVersion"] = "Версия {0}",
 
-            ["TrayActive"] = "YT Download Manager · загрузок: {0}",
+            ["TrayActive"] = "Tapedeck · загрузок: {0}",
             ["MnOpen"] = "Открыть",
             ["MnExit"] = "Выход",
             ["ExitAsk"] = "Загрузки ещё идут. Они продолжатся в следующий раз. Выйти сейчас?",
-            ["ApiFail"] = "Не удалось запустить YT Download Manager. Перезагрузите компьютер и попробуйте снова.",
+            ["ApiFail"] = "Не удалось запустить Tapedeck. Перезагрузите компьютер и попробуйте снова.",
 
             ["PairTitle"] = "Подключить браузер",
-            ["PairAsk"] = "Разрешить {0} сохранять загрузки через YT Download Manager?",
+            ["PairAsk"] = "Разрешить {0} сохранять загрузки через Tapedeck?",
             ["PairProgram"] = "Запрос от: {0}",
             ["PairProgramUnknown"] = "программа, которую Windows не может определить",
             ["PickFolder"] = "Выберите папку для загрузок",
@@ -761,12 +761,12 @@ namespace YTDM
             ["UpdLoading"] = "Загрузка версии {0}…",
             ["UpdFailed"] = "Не удалось загрузить обновление.",
             ["UpdTitle"] = "Доступно обновление",
-            ["UpdText"] = "Версия {0} YT Download Manager готова. Нажмите здесь, чтобы обновить.",
+            ["UpdText"] = "Версия {0} Tapedeck готова. Нажмите здесь, чтобы обновить.",
             ["UpdDoneTitle"] = "Обновлено",
-            ["UpdDoneText"] = "YT Download Manager обновлён до версии {0}.",
+            ["UpdDoneText"] = "Tapedeck обновлён до версии {0}.",
 
-            ["UnAsk"] = "Удалить YT Download Manager?\n\nСкачанные файлы останутся на месте.",
-            ["UnDone"] = "YT Download Manager удалён.",
+            ["UnAsk"] = "Удалить Tapedeck?\n\nСкачанные файлы останутся на месте.",
+            ["UnDone"] = "Tapedeck удалён.",
         };
 
         static readonly Dictionary<string, string> Ja = new Dictionary<string, string>
@@ -778,7 +778,7 @@ namespace YTDM
             ["Allow"] = "許可",
             ["Deny"] = "許可しない",
 
-            ["SetWindow"] = "YT Download Manager セットアップ",
+            ["SetWindow"] = "Tapedeck セットアップ",
             ["SetInstall"] = "インストール",
             ["SetUpdate"] = "更新",
             ["SetInstalling"] = "インストール中…",
@@ -795,7 +795,7 @@ namespace YTDM
             ["SetRepairing"] = "修復中…",
             ["SetUpdated"] = "更新しました。",
             ["SetRepaired"] = "修復しました。",
-            ["SetRemoveAsk"] = "YT Download Manager を削除しますか? ダウンロードしたファイルはそのまま残ります。",
+            ["SetRemoveAsk"] = "Tapedeck を削除しますか? ダウンロードしたファイルはそのまま残ります。",
             ["SetRemoving"] = "削除中…",
             ["SetRemoved"] = "削除しました。ブラウザーから拡張機能も削除してください。",
             ["Cancel"] = "キャンセル",
@@ -831,14 +831,14 @@ namespace YTDM
             ["LangAuto"] = "自動",
             ["HomeVersion"] = "バージョン {0}",
 
-            ["TrayActive"] = "YT Download Manager · {0} 件ダウンロード中",
+            ["TrayActive"] = "Tapedeck · {0} 件ダウンロード中",
             ["MnOpen"] = "開く",
             ["MnExit"] = "終了",
             ["ExitAsk"] = "ダウンロードがまだ実行中です。次回、続きから再開します。今すぐ終了しますか?",
-            ["ApiFail"] = "YT Download Manager を起動できませんでした。PC を再起動して、もう一度お試しください。",
+            ["ApiFail"] = "Tapedeck を起動できませんでした。PC を再起動して、もう一度お試しください。",
 
             ["PairTitle"] = "ブラウザーを接続",
-            ["PairAsk"] = "{0} が YT Download Manager でダウンロードを保存することを許可しますか?",
+            ["PairAsk"] = "{0} が Tapedeck でダウンロードを保存することを許可しますか?",
             ["PairProgram"] = "要求元: {0}",
             ["PairProgramUnknown"] = "Windows が特定できないプログラム",
             ["PickFolder"] = "ダウンロード フォルダーを選択",
@@ -854,12 +854,12 @@ namespace YTDM
             ["UpdLoading"] = "バージョン {0} をダウンロード中…",
             ["UpdFailed"] = "更新をダウンロードできませんでした。",
             ["UpdTitle"] = "更新があります",
-            ["UpdText"] = "YT Download Manager のバージョン {0} の準備ができました。ここをクリックして更新します。",
+            ["UpdText"] = "Tapedeck のバージョン {0} の準備ができました。ここをクリックして更新します。",
             ["UpdDoneTitle"] = "更新しました",
-            ["UpdDoneText"] = "YT Download Manager はバージョン {0} になりました。",
+            ["UpdDoneText"] = "Tapedeck はバージョン {0} になりました。",
 
-            ["UnAsk"] = "YT Download Manager を削除しますか?\n\nダウンロードしたファイルはそのまま残ります。",
-            ["UnDone"] = "YT Download Manager を削除しました。",
+            ["UnAsk"] = "Tapedeck を削除しますか?\n\nダウンロードしたファイルはそのまま残ります。",
+            ["UnDone"] = "Tapedeck を削除しました。",
         };
 
         static readonly Dictionary<string, string> Zh = new Dictionary<string, string>
@@ -871,7 +871,7 @@ namespace YTDM
             ["Allow"] = "允许",
             ["Deny"] = "不允许",
 
-            ["SetWindow"] = "YT Download Manager 安装程序",
+            ["SetWindow"] = "Tapedeck 安装程序",
             ["SetInstall"] = "安装",
             ["SetUpdate"] = "更新",
             ["SetInstalling"] = "正在安装…",
@@ -888,7 +888,7 @@ namespace YTDM
             ["SetRepairing"] = "正在修复…",
             ["SetUpdated"] = "已更新。",
             ["SetRepaired"] = "已修复。",
-            ["SetRemoveAsk"] = "要删除 YT Download Manager 吗？已下载的文件会保留在原处。",
+            ["SetRemoveAsk"] = "要删除 Tapedeck 吗？已下载的文件会保留在原处。",
             ["SetRemoving"] = "正在删除…",
             ["SetRemoved"] = "已删除。请同时从浏览器中移除扩展程序。",
             ["Cancel"] = "取消",
@@ -924,14 +924,14 @@ namespace YTDM
             ["LangAuto"] = "自动",
             ["HomeVersion"] = "版本 {0}",
 
-            ["TrayActive"] = "YT Download Manager · 正在下载 {0} 个",
+            ["TrayActive"] = "Tapedeck · 正在下载 {0} 个",
             ["MnOpen"] = "打开",
             ["MnExit"] = "退出",
             ["ExitAsk"] = "仍有下载正在进行，下次会继续。现在退出吗？",
-            ["ApiFail"] = "无法启动 YT Download Manager。请重启电脑后重试。",
+            ["ApiFail"] = "无法启动 Tapedeck。请重启电脑后重试。",
 
             ["PairTitle"] = "连接浏览器",
-            ["PairAsk"] = "允许 {0} 通过 YT Download Manager 保存下载内容吗？",
+            ["PairAsk"] = "允许 {0} 通过 Tapedeck 保存下载内容吗？",
             ["PairProgram"] = "请求来自：{0}",
             ["PairProgramUnknown"] = "Windows 无法识别的程序",
             ["PickFolder"] = "选择下载文件夹",
@@ -947,12 +947,12 @@ namespace YTDM
             ["UpdLoading"] = "正在下载版本 {0}…",
             ["UpdFailed"] = "无法下载更新。",
             ["UpdTitle"] = "有可用更新",
-            ["UpdText"] = "YT Download Manager 版本 {0} 已就绪。点击此处更新。",
+            ["UpdText"] = "Tapedeck 版本 {0} 已就绪。点击此处更新。",
             ["UpdDoneTitle"] = "已更新",
-            ["UpdDoneText"] = "YT Download Manager 已更新到版本 {0}。",
+            ["UpdDoneText"] = "Tapedeck 已更新到版本 {0}。",
 
-            ["UnAsk"] = "要删除 YT Download Manager 吗？\n\n已下载的文件会保留在原处。",
-            ["UnDone"] = "已删除 YT Download Manager。",
+            ["UnAsk"] = "要删除 Tapedeck 吗？\n\n已下载的文件会保留在原处。",
+            ["UnDone"] = "已删除 Tapedeck。",
         };
 
         static readonly Dictionary<string, Dictionary<string, string>> All = new Dictionary<string, Dictionary<string, string>>

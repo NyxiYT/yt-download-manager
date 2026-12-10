@@ -1,8 +1,8 @@
-# YT Standalone Downloader (browser extension)
+# Tapedeck (browser extension)
 
 A download toolbar under YouTube videos and beside Shorts: video in up to 8K quality, MP3 / M4A / Opus / WAV, thumbnails,
 subtitles, screenshots and trimmed clips, plus Big Picture and a download history. Everything runs
-locally in your browser. If the optional **YT Download Manager** app is installed and connected,
+locally in your browser. If the optional **Tapedeck** app is installed and connected,
 downloads go through it instead and are saved to any folder on your PC.
 
 This is the Manifest V3 extension version of the former Tampermonkey userscript, with the same
@@ -17,7 +17,7 @@ Works in Chrome, Edge, Brave, Opera, Vivaldi and other Chromium browsers, versio
 3. Click **Load unpacked** and select this `extension` folder, the one containing `manifest.json`.
 4. Reload any open YouTube tabs.
 
-The YT Download Manager installer also puts a copy of this folder at
+The Tapedeck installer also puts a copy of this folder at
 `%LOCALAPPDATA%\Programs\YT Download Manager\extension` and keeps it up to date. Its setup window has
 an **Open extensions page** button, which also copies that path for the Load unpacked step. Load the
 extension from there if you use the app. After updating the app, click the reload icon on the
@@ -41,7 +41,7 @@ reload the YouTube tabs.
 - **Picture-in-picture on Shorts** (⋮ → Picture-in-picture) opens a window you can scroll in: scrolling,
   the arrow keys or its arrows go to the previous or next Short, also while you are on another tab. A click
   plays or pauses; it also has mute and the way back. Its edges and corners resize it in the video's shape
-  the whole way. With the YT Download Manager running, Chrome's own border around it does too (and stops at
+  the whole way. With the Tapedeck running, Chrome's own border around it does too (and stops at
   the screen's edge); without it, that border resizes freely and the shape comes back when you let go. It
   opens where and as big as it was last time. Closing it puts the Short back into the page.
 - **Going back and forward through Shorts** works like a browser's history, in the page and in
@@ -50,7 +50,7 @@ reload the YouTube tabs.
 - **The clock in YouTube's top bar** (right side, next to YouTube's own buttons) is the one place for
   downloads: a ring around it fills with their progress and a badge counts them; hovering says how far
   they are ("Downloading 20%", "2 downloads, 45%"). When everything is done a check mark shows for a
-  moment, then a dot stays until you open the history (red after a failure). While the Download Manager
+  moment, then a dot stays until you open the history (red after a failure). While the Tapedeck app
   app starts, the ring turns. A click opens the history right under it; messages that need a choice
   ("Download again", "Download in browser") appear at the top of the history.
 - **Big Picture** keeps the video in view in the corner while you scroll. Going to YouTube's home page
@@ -59,10 +59,10 @@ reload the YouTube tabs.
 - **The extension's icon** in the browser toolbar has two commands for the current YouTube tab: "Show
   download toolbar" (if you hid it) and "Open download history". It also links to the settings.
 - **Settings** (right-click the icon, then **Options**) cover language, toolbar visibility, opening
-  the history automatically, the Download Manager connection and clearing the history. Changes apply
+  the history automatically, the Tapedeck app connection and clearing the history. Changes apply
   to open YouTube tabs right away.
 
-### YT Download Manager (optional)
+### Tapedeck (optional)
 
 The app downloads the streams itself, converts with FFmpeg, saves into your Downloads folder (or
 another folder you pick), and keeps going when the tab is closed.
@@ -71,7 +71,7 @@ The extension connects to the app on its own, with nothing to click: when it is 
 browser starts, and whenever a YouTube tab finds the app running. The app recognizes the extension by
 its ID, which the `key` in `manifest.json` fixes (`cgjpjebkpfjhaedhimgenbemfmgmkmjj` wherever the
 folder is loaded from); anything else that asks, including the Tampermonkey script, still needs **Allow**
-in the app's window. To keep downloads in the browser, turn off **Download Manager** in the
+in the app's window. To keep downloads in the browser, turn off **Tapedeck app** in the
 toolbar's ⋮ menu on YouTube, where all the extension's settings are.
 
 The extension talks to the app on `127.0.0.1` through its service worker.
@@ -96,7 +96,7 @@ stage: the sign-in (cookie names only), each YouTube answer per app, what it off
 download, conversion and the saved file.
 
 If YouTube refuses the links the browser can get (it does on many connections), the error message
-offers **Use the Download Manager**, which connects the browser if needed and hands the download over.
+offers **Use the Tapedeck app**, which connects the browser if needed and hands the download over.
 
 ### Playback comes first
 
@@ -151,13 +151,13 @@ events. The bridge answers only those three requests.
 
 | Permission | Why |
 |---|---|
-| `storage` | Settings, download history and the Download Manager connection |
-| `cookies` | Your YouTube sign-in, read only for a video YouTube shows to signed-in, eligible viewers only (age restricted, members only), and handed to the Download Manager app on this PC for that download |
+| `storage` | Settings, download history and the Tapedeck app connection |
+| `cookies` | Your YouTube sign-in, read only for a video YouTube shows to signed-in, eligible viewers only (age restricted, members only), and handed to the Tapedeck app on this PC for that download |
 | `https://*.youtube.com/*` | The toolbar runs on www.youtube.com and asks YouTube for stream links. The sign-in cookies for age-restricted and members-only videos are set for youtube.com itself, so reading them needs the whole domain |
 | `https://*.googlevideo.com/*` | YouTube's video servers, the streams being downloaded |
 | `https://i.ytimg.com/*` | Thumbnails and the cover art of MP3 and M4A files |
 | `https://cdn.jsdelivr.net/*` | FFmpeg (ffmpeg.wasm), downloaded on first use and cached in the browser |
-| `http://127.0.0.1/*`, `http://localhost/*` | The optional YT Download Manager app on this PC |
+| `http://127.0.0.1/*`, `http://localhost/*` | The optional Tapedeck app on this PC |
 
 There is no `tabs`, `downloads`, `scripting` or `<all_urls>` permission. Files are saved with the
 browser's normal download, or into a folder you pick with the browser's folder picker. The extension
@@ -165,8 +165,8 @@ exposes no `web_accessible_resources`: nothing in it needs to be loaded by web p
 
 ## Privacy
 
-Nothing is sent anywhere except to YouTube, to jsDelivr (the FFmpeg download), and to the Download
-Manager app on your own PC if you connect it. There's no analytics and no account.
+Nothing is sent anywhere except to YouTube, to jsDelivr (the FFmpeg download), and to the Tapedeck
+app on your own PC if you connect it. There's no analytics and no account.
 
 ## Licenses
 

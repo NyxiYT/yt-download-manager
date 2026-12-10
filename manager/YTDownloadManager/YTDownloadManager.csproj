@@ -12,11 +12,11 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
-    <Version>1.13.5</Version>
-    <Product>YT Download Manager</Product>
-    <AssemblyTitle>YT Download Manager</AssemblyTitle>
-    <Company>YT Download Manager</Company>
-    <Description>Downloads YouTube videos for the YT Standalone Downloader browser extension</Description>
+    <Version>1.14.0</Version>
+    <Product>Tapedeck</Product>
+    <AssemblyTitle>Tapedeck</AssemblyTitle>
+    <Company>Tapedeck</Company>
+    <Description>Downloads YouTube videos for the Tapedeck browser extension</Description>
     <Copyright>Copyright (c) 2026 NyxiYT</Copyright>
     <DebugType>embedded</DebugType>
   </PropertyGroup>

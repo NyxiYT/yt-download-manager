@@ -1,7 +1,7 @@
 {
   "name": "yt-download-manager-site",
   "private": true,
-  "description": "The website of YT Download Manager (GitHub Pages).",
+  "description": "The website of Tapedeck (GitHub Pages).",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

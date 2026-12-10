@@ -1,4 +1,4 @@
-// YT Standalone Downloader: the download toolbar under YouTube videos, its pickers, the history
+// Tapedeck: the download toolbar under YouTube videos, its pickers, the history
 // panel and Big Picture. Runs as the extension's content script on www.youtube.com (isolated world).
 // Generated from yt-standalone-downloader.user.js by extension-build/convert.py.
 (async () => {
@@ -6,7 +6,7 @@
 
   // ---------- extension runtime ----------
   // What a userscript manager used to provide, on standard extension APIs:
-  // - settings, history and the Download Manager connection live in chrome.storage.local. They are read
+  // - settings, history and the Tapedeck app connection live in chrome.storage.local. They are read
   //   once here so the rest of the code reads them synchronously, and are kept in sync with other tabs,
   //   and the popup;
   // - requests to other sites go through the service worker, which holds the host permissions;
@@ -49,7 +49,7 @@
     }
   });
 
-  // Requests the page itself may not make (other sites' images and files, the local Download Manager
+  // Requests the page itself may not make (other sites' images and files, the local Tapedeck app
   // app) go through the service worker. Call shape: { method, url, headers, data, responseType,
   // timeout, anonymous, onload, onerror, ontimeout, onabort }; returns { abort }.
   function bgRequest(o) {
@@ -122,13 +122,13 @@
   const CHUNK = 9 * 1024 * 1024; // googlevideo throttles big single requests; fetch in ranges
   const PARALLEL = 3; // range requests per stream
   const MAX_ACTIVE = 2; // downloads running at once, the rest wait in the queue
-  // The browser extension build connects to the Download Manager on its own: the app recognizes the
+  // The browser extension build connects to the Tapedeck app on its own: the app recognizes the
   // extension by its ID. The userscript asks the user once instead.
   const AUTO_CONNECT = true;
   // The extension build: true once the extension was reloaded or updated under this open page. This
   // copy of the script can't reach it any more; it stays quiet until the page is reloaded.
   const hostGone = () => !alive();
-  // Hands this browser's YouTube sign-in to the Download Manager app, for videos YouTube only shows to
+  // Hands this browser's YouTube sign-in to the Tapedeck app, for videos YouTube only shows to
   // eligible signed-in accounts. Resolves { ok, signedIn }. The userscript can't read the sign-in.
   const pushSession = () => send({ type: 'dmSession' }).then((r) => r || { ok: false, signedIn: null }, () => ({ ok: false, signedIn: null }));
 
@@ -908,7 +908,7 @@
   // ---------- sharing the connection with the video ----------
   // Downloads made in this page use the same connection as YouTube's player. Their range requests share
   // a few slots, and fewer (or none) are handed out while the video here plays with a short buffer, so
-  // the player gets the bandwidth it needs first. The Download Manager app gets the same reports.
+  // the player gets the bandwidth it needs first. The Tapedeck app gets the same reports.
   function bufferAhead(v) {
     const t = v.currentTime;
     for (let i = 0; i < v.buffered.length; i++) {
@@ -2344,7 +2344,7 @@ onmessage = async ({ data: m }) => {
     };
   }
 
-  // With the Download Manager connected, it does the download; otherwise the browser does.
+  // With the Tapedeck app connected, it does the download; otherwise the browser does.
   function startOption(opt, info, opts0 = {}, folderPerm) {
     if (hostGone()) { noteExtReloaded(); return null; }
     if ((info.viaApp || opt.appOnly) && !dmOn()) { noteNoApp(); return null; }
@@ -2435,8 +2435,8 @@ onmessage = async ({ data: m }) => {
     }, perm);
   }
 
-  // ---------- Download Manager (local app) ----------
-  // With the YT Download Manager app installed and connected, downloads go through it: it retrieves the
+  // ---------- Tapedeck app (local) ----------
+  // With the Tapedeck app installed and connected, downloads go through it: it retrieves the
   // streams (yt-dlp), processes them on the PC (FFmpeg) and saves them straight into a normal folder, and
   // it keeps going when the tab is closed. This page only sends requests and shows the progress. Without
   // the app everything keeps working inside the browser.
@@ -2460,7 +2460,7 @@ onmessage = async ({ data: m }) => {
   // Requests with the token go only to an app that proved itself since the connection last failed: another
   // program could have taken the port meanwhile.
   async function dmReq(method, path, body, timeout = 15000) {
-    if (DM.token && !DM.proven && !((await dmHello()) && DM.proven)) throw Object.assign(new Error('Not the Download Manager'), { offline: true });
+    if (DM.token && !DM.proven && !((await dmHello()) && DM.proven)) throw Object.assign(new Error('Not the Tapedeck app'), { offline: true });
     try {
       return await dmRaw(method, path, body, timeout, DM.token);
     } catch (e) {
@@ -2479,7 +2479,7 @@ onmessage = async ({ data: m }) => {
       onload: (r) => {
         if (!r.status) { reject(Object.assign(new Error('Network error'), { offline: true })); return; }
         let j = null;
-        try { j = JSON.parse(r.responseText); } catch { /* not the Download Manager */ }
+        try { j = JSON.parse(r.responseText); } catch { /* not the Tapedeck app */ }
         if (r.status >= 200 && r.status < 300 && j) resolve(j);
         else reject(Object.assign(new Error(`HTTP ${r.status}`), { status: r.status, dm: j?.error }));
       },
@@ -2503,7 +2503,7 @@ onmessage = async ({ data: m }) => {
   async function dmHello() {
     try {
       const p = await dmProve();
-      if (p.state === 'absent' || p.state === 'fail') throw new Error('not the Download Manager');
+      if (p.state === 'absent' || p.state === 'fail') throw new Error('not the Tapedeck app');
       let paired = p.paired;
       // An app from before the proofs says whether it knows the token only when it is sent along.
       if (p.state === 'legacy' && DM.token) paired = !!(await dmRaw('GET', '/v1/hello', null, 3000, DM.token)).paired;
@@ -3613,7 +3613,7 @@ onmessage = async ({ data: m }) => {
 
   const helpItems = () => [
     mText(t('help1')), mText(t('help2')), mText(t('help3')), mText(t('help4')), mText(t('help5', { cmd: t('menuShowToolbar') })),
-    h('div', { class: 'ysd-mtext', style: 'opacity:.7' }, `YT Standalone Downloader ${VERSION}`),
+    h('div', { class: 'ysd-mtext', style: 'opacity:.7' }, `Tapedeck ${VERSION}`),
   ];
   const helpMenu = () => [mHead(t('help')), ...helpItems()];
 
@@ -4137,7 +4137,7 @@ onmessage = async ({ data: m }) => {
     return send({ type: 'pipBounds', match, to, animate }).then((r) => !!r?.ok, () => null);
   }
 
-  // The YT Download Manager app (when it runs) takes over drags on Chrome's own border of the window, so it
+  // The Tapedeck app (when it runs) takes over drags on Chrome's own border of the window, so it
   // follows the pointer in the video's shape there as well; it is told the window's shape and limits.
   function pipNative(info) {
     return send({ type: 'pipNative', info }).then((r) => !!r?.ok, () => null);

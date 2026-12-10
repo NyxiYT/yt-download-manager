@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         YT Standalone Downloader
+// @name         Tapedeck
 // @namespace    local.yt-standalone-dl
 // @author       NyxiYT
 // @homepageURL  https://github.com/NyxiYT/yt-download-manager
@@ -7,8 +7,8 @@
 // @updateURL    https://github.com/NyxiYT/yt-download-manager/releases/latest/download/yt-standalone-downloader.user.js
 // @downloadURL  https://github.com/NyxiYT/yt-download-manager/releases/latest/download/yt-standalone-downloader.user.js
 // @license      MIT
-// @version      6.16.0
-// @description  Toolbar under the YouTube player and beside Shorts: video (up to 8K), MP3/M4A/Opus/WAV, thumbnails, subtitles, screenshots, clip trimming, resumable downloads, FFmpeg processing, a sticky focus mode and a movable history. Runs in your browser, or hands downloads to the optional YT Download Manager app to save them to any folder on your PC.
+// @version      6.17.0
+// @description  Toolbar under the YouTube player and beside Shorts: video (up to 8K), MP3/M4A/Opus/WAV, thumbnails, subtitles, screenshots, clip trimming, resumable downloads, FFmpeg processing, a sticky focus mode and a movable history. Runs in your browser, or hands downloads to the optional Tapedeck app to save them to any folder on your PC.
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFnUlEQVR42sWXa4hdVxXHf2uffc+9cx8zcyeWlklsCqVN4sSkScQYlSJtLYj2IdIiVNCADRRF+8EEM8kYGtE6iAoF+yFUkWAU0yKBVqolaaUqaUSJ2rQJ0lBsM9MZJfO4c5/nsZcfzrmPmUmT1iR2w+Gy9117r7X++78eG97jIb0TBXkSzNVU+AroI+CW/XEYvP+X14fB09T5RQgMf+a5a9B4HRp7qrFcUajFU8RTTPa1yadvO9dZ3gfm+T0qZ0/96bvGsw/m+oplRPBs5op7HkchQbNejcLWr/LF8sOvHRqpCQLDd//h8f5rRx4aKhfxbMZdTfidi83cXJXZyVPP3Lj+Y/fK8F3HPmxzAydW37wlIiGgAchnQfVKwQ/1Vi/XiabeOJOpzZ6736Lxp4rvu1GNIE4xW2+Ghz8dkfESA+QymdB2QgR+cszy7EkEMPnBVVqbm7zLgimKiDiFcgEeuT/CWkMc62Ur7zXCCOy8V/nnpHB2GkREkEzeIhKTWnldGTLW0AwcxgBOL/saJA220EHBwpqVjrPThoznQIyzqJOMNIEBfKsda9U5PM9gRNA0XvVdZLf2HqdKHDtEkvwWRAms6mJQJzaBSLv0kGSey1qarYiZ+Qq+n8E5RURwLsapIiy9n4QwnvFQVYwRwjCkUChQyOeoN+Ol0gBYgJC+zqKq4vseR59/kd27x6hUKlSr1VS5o1gsYq1F1S2B2qDOMV9ZwBjBOaVYLNDX18fo7l3cd99nUVVUZRE7ba89sQMjQqMZMDo6xsTEBABf/coO7vzk7Zw48RceHf8Bzr19quiVHf/+j6hWq+weHePWWz/OquFrcaliZ7IAGMTr4KEKxgjVWp1arQbA+Pf2862932SoXObrX3uInx98ItloDCKCiGBt4sf4o4tlD/7sAACtVovz52cQgY7tqU7TPixBQFISKWEY4fs+27/4BQ794jBr1tzEt78zzh23f4Lrr38/zjkkjdMoiijk82z/0oVkV6GqHSPj9AravDOJMbqIGAp4niEIAmZmZhkZWceGWz7Cls2biOOYhYWFziHtg+qNBudnZpbJVioLixT28r3LgXTm2rCY7rV8Y9cefvrE4/z95HEA9oztZ3Z2Dt/3ieOE2Z7nEQQBO3ftXSS7d2w/c3PzaQ1wiwxop1nbiwAKcayUB0ts3ryJp399hGd+81vWrf8QWzZv4vSZM5z+2z8orlhBEATdKpca8suDhzj+0p87sm++mZB47do13HDDamLXze09CGh3JokxzsFjj/2QD4ysY2pqmiAIaDQabPjgBrZt2/a2UWCMoVFv0Gg22LhhI1u3bqW/v8SOB79MNuujPflDe8Owrb+UU6xnqAYxpVKJsdGd3YKUpjd9Jz1eWzbd2wod9ZZSLnrdqtgbBYO5BgAnXxeeOi705y3ZjIdTTRBRxbnkVy/xLZJN92asoVy0vHAKTr6eKB4qxSkC4pHNZmgnyh8/Cy//S+nvU2J3ZcqxEaUZwrGXu4eFoWtfgZHztSyDA91NL74qS9vFq9WUiwUXuNhdstAZVydoVsn65pIuq+nDecWLijWinIIGFo2PVSsze4aGBrSnii4b56ZreNEsARc/2KdKaAZZtfKicq5RecvDBUdFQVbe88cnr1l9y+f6SwXHBR4NrcYC//7PPMb6ZKV6yThohBlWlAvkS+ULCtQqM97UG6dfKnhzt4mC3PTAK4V6dfZAX3Hw88X+FdKKfbI2JApaONtP1rQIyWFpvsObFVAl0BwSzmP9pPK1ogxhdZIwaPwujqLtE0c++pb0NjvDd/9+PWI3opFF08pksvgDq8maxrum2MLsNMR1EAtiFLFOxHt14si2v7ZbmE4vs+8qvwmX9k5t5baTgUH3gTlwx6Flhly39s7/SdHUmeeWre04+oCTCz1O36vxXzE4wlTZD6eOAAAAAElFTkSuQmCC
 // @icon64       data:image/png;base64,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
 // @match        https://www.youtube.com/*
@@ -35,17 +35,17 @@
 (() => {
   'use strict';
 
-  const VERSION = '6.16.0';
+  const VERSION = '6.17.0';
   const CHUNK = 9 * 1024 * 1024; // googlevideo throttles big single requests; fetch in ranges
   const PARALLEL = 3; // range requests per stream
   const MAX_ACTIVE = 2; // downloads running at once, the rest wait in the queue
-  // The browser extension build connects to the Download Manager on its own: the app recognizes the
+  // The browser extension build connects to the Tapedeck app on its own: the app recognizes the
   // extension by its ID. The userscript asks the user once instead.
   const AUTO_CONNECT = false;
   // The extension build: true once the extension was reloaded or updated under this open page. This
   // copy of the script can't reach it any more; it stays quiet until the page is reloaded.
   const hostGone = () => false;
-  // Hands this browser's YouTube sign-in to the Download Manager app, for videos YouTube only shows to
+  // Hands this browser's YouTube sign-in to the Tapedeck app, for videos YouTube only shows to
   // eligible signed-in accounts. Resolves { ok, signedIn }. The userscript can't read the sign-in.
   const pushSession = () => Promise.resolve({ ok: false, signedIn: null });
   const pageWin = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
@@ -198,23 +198,23 @@
       errFormatGone: 'This format is no longer available.',
       errNoDirect: "YouTube doesn't offer this video as a direct download right now. Try again later.",
       errBlocked: "YouTube is blocking downloads of this video on your current connection. If you use a VPN, turn it off or switch servers, then press Retry. Your progress is kept.",
-      dmTitle: "Download Manager",
+      dmTitle: "Tapedeck app",
       dmConnectedHint: "connected",
       dmNotRunning: "starts when needed",
       dmConnect: "Connect\u2026",
-      dmConnected: "Connected to the Download Manager. Downloads now go to the folder you chose in it.",
-      dmPairWaiting: "Confirm the connection in the Download Manager window on your PC.",
-      dmDenied: "The Download Manager didn't allow the connection.",
-      dmNotInstalled: "The Download Manager app isn't running. Install YT Download Manager, finish its setup, then try again.",
-      dmWindowsOnly: "The Download Manager app is for Windows. On this computer, the browser saves your downloads.",
+      dmConnected: "Connected to the Tapedeck app. Downloads now go to the folder you chose in it.",
+      dmPairWaiting: "Confirm the connection in the Tapedeck window on your PC.",
+      dmDenied: "The Tapedeck app didn't allow the connection.",
+      dmNotInstalled: "The Tapedeck app isn't running. Install Tapedeck, finish its setup, then try again.",
+      dmWindowsOnly: "The Tapedeck app is for Windows. On this computer, the browser saves your downloads.",
       cantPlay: "This browser can't play this file. It's saved, so you can open it with another player.",
-      dmStarting: "Starting the Download Manager\u2026",
-      dmUnavailable: "The Download Manager couldn't be started. You can start it from the Start menu, or download in the browser.",
+      dmStarting: "Starting the Tapedeck app\u2026",
+      dmUnavailable: "The Tapedeck app couldn't be started. You can start it from the Start menu, or download in the browser.",
       dmBrowserInstead: "Download in browser",
-      dmUseApp: 'Use the Download Manager',
+      dmUseApp: 'Use the Tapedeck app',
       extReloaded: 'The extension was updated. Reload this page to continue.',
       dmAlreadyDone: "You've already downloaded this.",
-      dmOffline: "The Download Manager isn't running. This download continues when it starts again.",
+      dmOffline: "The Tapedeck app isn't running. This download continues when it starts again.",
       downloadAgain: "Download again",
       showInFolder: "Show in folder",
       openFolder: "Open folder",
@@ -232,7 +232,7 @@
       errDiskFull: "There isn't enough free space. Free up some space, then press Retry.",
       errVerify: "The downloaded file was damaged, so it wasn't saved. Press Retry to download it again.",
       errEngine: "The download engine needs an update that couldn't be installed. Check your internet connection, then press Retry.",
-      errEngineMissing: "Parts of the Download Manager are missing. Run its setup again from the Start menu.",
+      errEngineMissing: "Parts of the Tapedeck app are missing. Run its setup again from the Start menu.",
       errReason: 'YouTube says: {reason}',
       errUnavailable: "This video can't be downloaded.",
       errFormats: "Couldn't load the formats for this video.",
@@ -329,7 +329,7 @@
       dmConnected: "Mit dem Download-Manager verbunden. Downloads landen jetzt in dem Ordner, den du dort gew\u00e4hlt hast.",
       dmPairWaiting: "Best\u00e4tige die Verbindung im Fenster des Download-Managers auf deinem PC.",
       dmDenied: "Der Download-Manager hat die Verbindung nicht zugelassen.",
-      dmNotInstalled: "Die Download-Manager-App l\u00e4uft nicht. Installiere YT Download Manager, f\u00fchre die Einrichtung aus und versuche es dann erneut.",
+      dmNotInstalled: "Die Download-Manager-App l\u00e4uft nicht. Installiere Tapedeck, f\u00fchre die Einrichtung aus und versuche es dann erneut.",
       dmWindowsOnly: "Die Download-Manager-App gibt es f\u00fcr Windows. Auf diesem Computer speichert der Browser deine Downloads.",
       cantPlay: "Dieser Browser kann die Datei nicht abspielen. Sie ist gespeichert, du kannst sie mit einem anderen Player \u00f6ffnen.",
       dmStarting: "Download-Manager wird gestartet\u2026",
@@ -453,7 +453,7 @@
       dmConnected: "Conectado al Gestor de descargas. Las descargas se guardan ahora en la carpeta que elegiste en \u00e9l.",
       dmPairWaiting: "Confirma la conexi\u00f3n en la ventana del Gestor de descargas de tu PC.",
       dmDenied: "El Gestor de descargas no permiti\u00f3 la conexi\u00f3n.",
-      dmNotInstalled: "La app Gestor de descargas no est\u00e1 en ejecuci\u00f3n. Instala YT Download Manager, completa su configuraci\u00f3n y vuelve a intentarlo.",
+      dmNotInstalled: "La app Gestor de descargas no est\u00e1 en ejecuci\u00f3n. Instala Tapedeck, completa su configuraci\u00f3n y vuelve a intentarlo.",
       dmWindowsOnly: "La app Gestor de descargas es para Windows. En este ordenador, el navegador guarda tus descargas.",
       cantPlay: "Este navegador no puede reproducir este archivo. Est\u00e1 guardado, as\u00ed que puedes abrirlo con otro reproductor.",
       dmStarting: "Iniciando el Gestor de descargas\u2026",
@@ -577,7 +577,7 @@
       dmConnected: "Connect\u00e9 au Gestionnaire de t\u00e9l\u00e9chargements. Les t\u00e9l\u00e9chargements vont maintenant dans le dossier choisi dans l'application.",
       dmPairWaiting: "Confirmez la connexion dans la fen\u00eatre du Gestionnaire de t\u00e9l\u00e9chargements sur votre PC.",
       dmDenied: "Le Gestionnaire de t\u00e9l\u00e9chargements n'a pas autoris\u00e9 la connexion.",
-      dmNotInstalled: "L'application Gestionnaire de t\u00e9l\u00e9chargements n'est pas lanc\u00e9e. Installez YT Download Manager, terminez sa configuration, puis r\u00e9essayez.",
+      dmNotInstalled: "L'application Gestionnaire de t\u00e9l\u00e9chargements n'est pas lanc\u00e9e. Installez Tapedeck, terminez sa configuration, puis r\u00e9essayez.",
       dmWindowsOnly: "L'application Gestionnaire de t\u00e9l\u00e9chargements est pour Windows. Sur cet ordinateur, le navigateur enregistre vos t\u00e9l\u00e9chargements.",
       cantPlay: "Ce navigateur ne peut pas lire ce fichier. Il est enregistr\u00e9 : vous pouvez l'ouvrir avec un autre lecteur.",
       dmStarting: "D\u00e9marrage du Gestionnaire de t\u00e9l\u00e9chargements\u2026",
@@ -701,7 +701,7 @@
       dmConnected: "Connesso al Gestore download. I download ora vanno nella cartella scelta nell'app.",
       dmPairWaiting: "Conferma la connessione nella finestra del Gestore download sul tuo PC.",
       dmDenied: "Il Gestore download non ha consentito la connessione.",
-      dmNotInstalled: "L'app Gestore download non \u00e8 in esecuzione. Installa YT Download Manager, completa la configurazione e riprova.",
+      dmNotInstalled: "L'app Gestore download non \u00e8 in esecuzione. Installa Tapedeck, completa la configurazione e riprova.",
       dmWindowsOnly: "L'app Gestore download \u00e8 per Windows. Su questo computer i download li salva il browser.",
       cantPlay: "Questo browser non pu\u00f2 riprodurre il file. \u00c8 salvato, quindi puoi aprirlo con un altro lettore.",
       dmStarting: "Avvio del Gestore download\u2026",
@@ -825,7 +825,7 @@
       dmConnected: "Conectado ao Gerenciador de downloads. Os downloads agora v\u00e3o para a pasta escolhida nele.",
       dmPairWaiting: "Confirme a conex\u00e3o na janela do Gerenciador de downloads no seu PC.",
       dmDenied: "O Gerenciador de downloads n\u00e3o permitiu a conex\u00e3o.",
-      dmNotInstalled: "O app Gerenciador de downloads n\u00e3o est\u00e1 em execu\u00e7\u00e3o. Instale o YT Download Manager, conclua a configura\u00e7\u00e3o e tente novamente.",
+      dmNotInstalled: "O app Gerenciador de downloads n\u00e3o est\u00e1 em execu\u00e7\u00e3o. Instale o Tapedeck, conclua a configura\u00e7\u00e3o e tente novamente.",
       dmWindowsOnly: "O app Gerenciador de downloads \u00e9 para Windows. Neste computador, o navegador salva seus downloads.",
       cantPlay: "Este navegador n\u00e3o consegue reproduzir este arquivo. Ele est\u00e1 salvo, ent\u00e3o voc\u00ea pode abri-lo com outro player.",
       dmStarting: "Iniciando o Gerenciador de downloads\u2026",
@@ -949,7 +949,7 @@
       dmConnected: "Po\u0142\u0105czono z Mened\u017cerem pobierania. Pobrane pliki trafiaj\u0105 teraz do folderu wybranego w aplikacji.",
       dmPairWaiting: "Potwierd\u017a po\u0142\u0105czenie w oknie Mened\u017cera pobierania na komputerze.",
       dmDenied: "Mened\u017cer pobierania nie zezwoli\u0142 na po\u0142\u0105czenie.",
-      dmNotInstalled: "Aplikacja Mened\u017cer pobierania nie dzia\u0142a. Zainstaluj YT Download Manager, doko\u0144cz konfiguracj\u0119 i spr\u00f3buj ponownie.",
+      dmNotInstalled: "Aplikacja Mened\u017cer pobierania nie dzia\u0142a. Zainstaluj Tapedeck, doko\u0144cz konfiguracj\u0119 i spr\u00f3buj ponownie.",
       dmWindowsOnly: "Aplikacja Mened\u017cer pobierania jest dla systemu Windows. Na tym komputerze pobrane pliki zapisuje przegl\u0105darka.",
       cantPlay: "Ta przegl\u0105darka nie mo\u017ce odtworzy\u0107 tego pliku. Jest zapisany, wi\u0119c mo\u017cesz otworzy\u0107 go w innym odtwarzaczu.",
       dmStarting: "Uruchamianie Mened\u017cera pobierania\u2026",
@@ -1073,7 +1073,7 @@
       dmConnected: "\u041c\u0435\u043d\u0435\u0434\u0436\u0435\u0440 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0451\u043d. \u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0442\u0435\u043f\u0435\u0440\u044c \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u044e\u0442\u0441\u044f \u0432 \u043f\u0430\u043f\u043a\u0443, \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u0443\u044e \u0432 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0438.",
       dmPairWaiting: "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435 \u0432 \u043e\u043a\u043d\u0435 \u041c\u0435\u043d\u0435\u0434\u0436\u0435\u0440\u0430 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a \u043d\u0430 \u043a\u043e\u043c\u043f\u044c\u044e\u0442\u0435\u0440\u0435.",
       dmDenied: "\u041c\u0435\u043d\u0435\u0434\u0436\u0435\u0440 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a \u043d\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0438\u043b \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435.",
-      dmNotInstalled: "\u041f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u00ab\u041c\u0435\u043d\u0435\u0434\u0436\u0435\u0440 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a\u00bb \u043d\u0435 \u0437\u0430\u043f\u0443\u0449\u0435\u043d\u043e. \u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435 YT Download Manager, \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0443 \u0438 \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0441\u043d\u043e\u0432\u0430.",
+      dmNotInstalled: "\u041f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u00ab\u041c\u0435\u043d\u0435\u0434\u0436\u0435\u0440 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a\u00bb \u043d\u0435 \u0437\u0430\u043f\u0443\u0449\u0435\u043d\u043e. \u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435 Tapedeck, \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0443 \u0438 \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0441\u043d\u043e\u0432\u0430.",
       dmWindowsOnly: "\u041f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u00ab\u041c\u0435\u043d\u0435\u0434\u0436\u0435\u0440 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a\u00bb \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u0432 Windows. \u041d\u0430 \u044d\u0442\u043e\u043c \u043a\u043e\u043c\u043f\u044c\u044e\u0442\u0435\u0440\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442 \u0431\u0440\u0430\u0443\u0437\u0435\u0440.",
       cantPlay: "\u042d\u0442\u043e\u0442 \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043d\u0435 \u043c\u043e\u0436\u0435\u0442 \u0432\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0444\u0430\u0439\u043b. \u041e\u043d \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d, \u043f\u043e\u044d\u0442\u043e\u043c\u0443 \u0435\u0433\u043e \u043c\u043e\u0436\u043d\u043e \u043e\u0442\u043a\u0440\u044b\u0442\u044c \u0432 \u0434\u0440\u0443\u0433\u043e\u043c \u043f\u0440\u043e\u0438\u0433\u0440\u044b\u0432\u0430\u0442\u0435\u043b\u0435.",
       dmStarting: "\u0417\u0430\u043f\u0443\u0441\u043a \u041c\u0435\u043d\u0435\u0434\u0436\u0435\u0440\u0430 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a\u2026",
@@ -1197,7 +1197,7 @@
       dmConnected: "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u30de\u30cd\u30fc\u30b8\u30e3\u30fc\u306b\u63a5\u7d9a\u3057\u307e\u3057\u305f\u3002\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u306f\u30a2\u30d7\u30ea\u3067\u9078\u3093\u3060\u30d5\u30a9\u30eb\u30c0\u30fc\u306b\u4fdd\u5b58\u3055\u308c\u307e\u3059\u3002",
       dmPairWaiting: "PC \u306e\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u30de\u30cd\u30fc\u30b8\u30e3\u30fc\u306e\u30a6\u30a3\u30f3\u30c9\u30a6\u3067\u63a5\u7d9a\u3092\u8a31\u53ef\u3057\u3066\u304f\u3060\u3055\u3044\u3002",
       dmDenied: "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u30de\u30cd\u30fc\u30b8\u30e3\u30fc\u304c\u63a5\u7d9a\u3092\u8a31\u53ef\u3057\u307e\u305b\u3093\u3067\u3057\u305f\u3002",
-      dmNotInstalled: "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u30de\u30cd\u30fc\u30b8\u30e3\u30fc\u306e\u30a2\u30d7\u30ea\u304c\u8d77\u52d5\u3057\u3066\u3044\u307e\u305b\u3093\u3002YT Download Manager \u3092\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u3057\u3066\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7\u3092\u5b8c\u4e86\u3057\u3066\u304b\u3089\u3001\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002",
+      dmNotInstalled: "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u30de\u30cd\u30fc\u30b8\u30e3\u30fc\u306e\u30a2\u30d7\u30ea\u304c\u8d77\u52d5\u3057\u3066\u3044\u307e\u305b\u3093\u3002Tapedeck \u3092\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u3057\u3066\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7\u3092\u5b8c\u4e86\u3057\u3066\u304b\u3089\u3001\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002",
       dmWindowsOnly: "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u30de\u30cd\u30fc\u30b8\u30e3\u30fc\u306e\u30a2\u30d7\u30ea\u306f Windows \u7528\u3067\u3059\u3002\u3053\u306e\u30b3\u30f3\u30d4\u30e5\u30fc\u30bf\u30fc\u3067\u306f\u3001\u30d6\u30e9\u30a6\u30b6\u30fc\u304c\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u3092\u4fdd\u5b58\u3057\u307e\u3059\u3002",
       cantPlay: "\u3053\u306e\u30d6\u30e9\u30a6\u30b6\u30fc\u3067\u306f\u3053\u306e\u30d5\u30a1\u30a4\u30eb\u3092\u518d\u751f\u3067\u304d\u307e\u305b\u3093\u3002\u30d5\u30a1\u30a4\u30eb\u306f\u4fdd\u5b58\u3055\u308c\u3066\u3044\u308b\u306e\u3067\u3001\u5225\u306e\u30d7\u30ec\u30fc\u30e4\u30fc\u3067\u958b\u3051\u307e\u3059\u3002",
       dmStarting: "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u30de\u30cd\u30fc\u30b8\u30e3\u30fc\u3092\u8d77\u52d5\u3057\u3066\u3044\u307e\u3059\u2026",
@@ -1321,7 +1321,7 @@
       dmConnected: "\u5df2\u8fde\u63a5\u5230\u4e0b\u8f7d\u7ba1\u7406\u5668\u3002\u4e0b\u8f7d\u5185\u5bb9\u73b0\u5728\u4f1a\u4fdd\u5b58\u5230\u4f60\u5728\u5176\u4e2d\u9009\u62e9\u7684\u6587\u4ef6\u5939\u3002",
       dmPairWaiting: "\u8bf7\u5728\u7535\u8111\u4e0a\u7684\u4e0b\u8f7d\u7ba1\u7406\u5668\u7a97\u53e3\u4e2d\u786e\u8ba4\u8fde\u63a5\u3002",
       dmDenied: "\u4e0b\u8f7d\u7ba1\u7406\u5668\u672a\u5141\u8bb8\u8fde\u63a5\u3002",
-      dmNotInstalled: "\u4e0b\u8f7d\u7ba1\u7406\u5668\u5e94\u7528\u672a\u8fd0\u884c\u3002\u8bf7\u5b89\u88c5 YT Download Manager \u5e76\u5b8c\u6210\u8bbe\u7f6e\uff0c\u7136\u540e\u91cd\u8bd5\u3002",
+      dmNotInstalled: "\u4e0b\u8f7d\u7ba1\u7406\u5668\u5e94\u7528\u672a\u8fd0\u884c\u3002\u8bf7\u5b89\u88c5 Tapedeck \u5e76\u5b8c\u6210\u8bbe\u7f6e\uff0c\u7136\u540e\u91cd\u8bd5\u3002",
       dmWindowsOnly: "\u4e0b\u8f7d\u7ba1\u7406\u5668\u5e94\u7528\u4ec5\u9002\u7528\u4e8e Windows\u3002\u5728\u8fd9\u53f0\u7535\u8111\u4e0a\uff0c\u7531\u6d4f\u89c8\u5668\u4fdd\u5b58\u4e0b\u8f7d\u7684\u6587\u4ef6\u3002",
       cantPlay: "\u6b64\u6d4f\u89c8\u5668\u65e0\u6cd5\u64ad\u653e\u8be5\u6587\u4ef6\u3002\u6587\u4ef6\u5df2\u4fdd\u5b58\uff0c\u53ef\u4ee5\u7528\u5176\u4ed6\u64ad\u653e\u5668\u6253\u5f00\u3002",
       dmStarting: "\u6b63\u5728\u542f\u52a8\u4e0b\u8f7d\u7ba1\u7406\u5668\u2026",
@@ -2125,7 +2125,7 @@
   // ---------- sharing the connection with the video ----------
   // Downloads made in this page use the same connection as YouTube's player. Their range requests share
   // a few slots, and fewer (or none) are handed out while the video here plays with a short buffer, so
-  // the player gets the bandwidth it needs first. The Download Manager app gets the same reports.
+  // the player gets the bandwidth it needs first. The Tapedeck app gets the same reports.
   function bufferAhead(v) {
     const t = v.currentTime;
     for (let i = 0; i < v.buffered.length; i++) {
@@ -3336,7 +3336,8 @@ onmessage = async ({ data: m }) => {
     .ysd-item-author{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .ysd-clip{display:inline-flex;align-items:center;gap:3px}
     .ysd-chip{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:500;white-space:nowrap;
-      color:var(--c,var(--ysd-text2));background:color-mix(in srgb,var(--c,var(--ysd-text2)) 14%,transparent);transition:color .2s,background-color .2s}
+      color:var(--ysd-text);background:color-mix(in srgb,var(--ysd-text) 7%,transparent)}
+    .ysd-chip[class*="ysd-c-"]::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--c);transition:background-color .2s}
     .ysd-c-accent{--c:var(--ysd-accent)}.ysd-c-green{--c:var(--ysd-green)}.ysd-c-red{--c:var(--ysd-red)}.ysd-c-amber{--c:var(--ysd-amber)}
     .ysd-item-sub{margin-top:4px;color:var(--ysd-text2);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
     .ysd-item-sub.ysd-notice{color:var(--ysd-amber)}
@@ -3943,7 +3944,7 @@ onmessage = async ({ data: m }) => {
     };
   }
 
-  // With the Download Manager connected, it does the download; otherwise the browser does.
+  // With the Tapedeck app connected, it does the download; otherwise the browser does.
   function startOption(opt, info, opts0 = {}, folderPerm) {
     if (hostGone()) { noteExtReloaded(); return null; }
     if ((info.viaApp || opt.appOnly) && !dmOn()) { noteNoApp(); return null; }
@@ -4034,8 +4035,8 @@ onmessage = async ({ data: m }) => {
     }, perm);
   }
 
-  // ---------- Download Manager (local app) ----------
-  // With the YT Download Manager app installed and connected, downloads go through it: it retrieves the
+  // ---------- Tapedeck app (local) ----------
+  // With the Tapedeck app installed and connected, downloads go through it: it retrieves the
   // streams (yt-dlp), processes them on the PC (FFmpeg) and saves them straight into a normal folder, and
   // it keeps going when the tab is closed. This page only sends requests and shows the progress. Without
   // the app everything keeps working inside the browser.
@@ -4059,7 +4060,7 @@ onmessage = async ({ data: m }) => {
   // Requests with the token go only to an app that proved itself since the connection last failed: another
   // program could have taken the port meanwhile.
   async function dmReq(method, path, body, timeout = 15000) {
-    if (DM.token && !DM.proven && !((await dmHello()) && DM.proven)) throw Object.assign(new Error('Not the Download Manager'), { offline: true });
+    if (DM.token && !DM.proven && !((await dmHello()) && DM.proven)) throw Object.assign(new Error('Not the Tapedeck app'), { offline: true });
     try {
       return await dmRaw(method, path, body, timeout, DM.token);
     } catch (e) {
@@ -4078,7 +4079,7 @@ onmessage = async ({ data: m }) => {
       onload: (r) => {
         if (!r.status) { reject(Object.assign(new Error('Network error'), { offline: true })); return; }
         let j = null;
-        try { j = JSON.parse(r.responseText); } catch { /* not the Download Manager */ }
+        try { j = JSON.parse(r.responseText); } catch { /* not the Tapedeck app */ }
         if (r.status >= 200 && r.status < 300 && j) resolve(j);
         else reject(Object.assign(new Error(`HTTP ${r.status}`), { status: r.status, dm: j?.error }));
       },
@@ -4120,7 +4121,7 @@ onmessage = async ({ data: m }) => {
   async function dmHello() {
     try {
       const p = await dmProve();
-      if (p.state === 'absent' || p.state === 'fail') throw new Error('not the Download Manager');
+      if (p.state === 'absent' || p.state === 'fail') throw new Error('not the Tapedeck app');
       let paired = p.paired;
       // An app from before the proofs says whether it knows the token only when it is sent along.
       if (p.state === 'legacy' && DM.token) paired = !!(await dmRaw('GET', '/v1/hello', null, 3000, DM.token)).paired;
@@ -5230,7 +5231,7 @@ onmessage = async ({ data: m }) => {
 
   const helpItems = () => [
     mText(t('help1')), mText(t('help2')), mText(t('help3')), mText(t('help4')), mText(t('help5', { cmd: t('menuShowToolbar') })),
-    h('div', { class: 'ysd-mtext', style: 'opacity:.7' }, `YT Standalone Downloader ${VERSION}`),
+    h('div', { class: 'ysd-mtext', style: 'opacity:.7' }, `Tapedeck ${VERSION}`),
   ];
   const helpMenu = () => [mHead(t('help')), ...helpItems()];
 
@@ -5756,7 +5757,7 @@ onmessage = async ({ data: m }) => {
     return Promise.resolve(null);
   }
 
-  // The YT Download Manager app (when it runs) takes over drags on Chrome's own border of the window, so it
+  // The Tapedeck app (when it runs) takes over drags on Chrome's own border of the window, so it
   // follows the pointer in the video's shape there as well; it is told the window's shape and limits.
   function pipNative(info) {
     return Promise.resolve(null);

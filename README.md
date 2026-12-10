@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/icon.png" width="96" alt="YT Download Manager icon">
+  <img src="docs/images/icon.png" width="96" alt="Tapedeck icon">
 </p>
 
-<h1 align="center">YT Download Manager</h1>
+<h1 align="center">Tapedeck</h1>
 
 <p align="center">
   A free, open-source <b>YouTube downloader for Windows</b>. Download videos in up to 8K quality, convert
@@ -16,13 +16,13 @@
 
 <p align="center">
   <b><a href="https://github.com/NyxiYT/yt-download-manager/releases/latest">Download the latest release</a></b>
-  ·
+  &nbsp;&nbsp;
   <a href="https://nyxiyt.github.io/yt-download-manager/">Website</a>
 </p>
 
 ![YouTube downloader toolbar under a YouTube video, in YouTube's dark mode](docs/images/toolbar.jpg)
 
-YT Download Manager has two parts that work together:
+Tapedeck was called YT Download Manager until version 1.14.0. It has two parts that work together:
 
 - **The browser extension** adds a small toolbar under every YouTube video and buttons beside every Short.
   This is where you pick what to download.
@@ -190,7 +190,7 @@ scoop bucket add nyxiyt https://github.com/NyxiYT/yt-download-manager
 scoop install nyxiyt/yt-download-manager
 ```
 
-Scoop picks the 64-bit or 32-bit version for you. Then open **YT Download Manager** from the Start menu and
+Scoop picks the 64-bit or 32-bit version for you. Then open **Tapedeck** from the Start menu and
 continue with step 6 of the [Windows 64-bit](#windows-64-bit) guide to add the extension.
 
 ### Linux
@@ -260,7 +260,7 @@ a ring around the clock fills up to show the progress.
 - **Download folder:** open the app (double-click its icon in the system tray, next to the clock) and click
   **Change…** under "Saving to". You can also click **Change** at the bottom of the download history.
 - **Extension settings:** click ⋮ at the right end of the toolbar under a video. There you can change the
-  theme, the language and the download folder, and connect the Download Manager.
+  theme, the language and the download folder, and connect the Tapedeck app.
 
 ![The toolbar's ⋮ menu](docs/images/settings.png)
 
@@ -272,26 +272,26 @@ Every release is installed and run on these before it is published (GitHub's bui
 by hand on Windows 10 and 11 in virtual machines. On the build servers YouTube often refuses playback and
 downloads, so those parts are tested on the virtual machines and on Linux in containers.
 
-| Platform | Result |
+| Platform | Supported |
 |---|---|
-| Windows 11 (x64) | ✅ App and extension: install, upgrade, uninstall, downloads up to 8K, other languages and regions |
-| Windows 11 on ARM | ✅ Both installers, through Windows' emulation |
-| Windows 10 22H2 (x64) | ✅ Extension; the app's install, upgrade and uninstall |
-| Windows 10 22H2 (32-bit) | ✅ App and extension: install, upgrade, uninstall, standard user, downloads, a dropped connection, display scaling up to 200 %, two monitors |
-| Windows Server 2022 and 2025 | ✅ App: both installers, standard user, long paths, other regions |
-| Windows 7 and 8.1 | ❌ Not supported. Chrome and Edge stopped at version 109 there, and the tools the app brings need Windows 10 |
-| Ubuntu 22.04 and 24.04, Debian 12, Fedora 44, Arch, Linux Mint 22.3 | ✅ Extension (no app on Linux), on GNOME and KDE, X11 and Wayland |
-| macOS | ❌ No app. The extension isn't tested there |
+| Windows 11 (x64) | Yes. App and extension: install, upgrade, uninstall, downloads up to 8K, other languages and regions |
+| Windows 11 on ARM | Yes. Both installers, through Windows' emulation |
+| Windows 10 22H2 (x64) | Yes. Extension; the app's install, upgrade and uninstall |
+| Windows 10 22H2 (32-bit) | Yes. App and extension: install, upgrade, uninstall, standard user, downloads, a dropped connection, display scaling up to 200 %, two monitors |
+| Windows Server 2022 and 2025 | Yes. App: both installers, standard user, long paths, other regions |
+| Windows 7 and 8.1 | No. Chrome and Edge stopped at version 109 there, and the tools the app brings need Windows 10 |
+| Ubuntu 22.04 and 24.04, Debian 12, Fedora 44, Arch, Linux Mint 22.3 | Yes. Extension (no app on Linux), on GNOME and KDE, X11 and Wayland |
+| macOS | No. There is no app, and the extension isn't tested there |
 
-| Browser | Result |
+| Browser | Supported |
 |---|---|
-| Google Chrome | ✅ Windows and Linux (also from Flatpak) |
-| Microsoft Edge | ✅ Windows and Linux |
-| Chromium | ✅ Linux: Debian, Fedora, Arch and Mint packages, Snap and Flatpak |
-| Brave | ✅ Linux (also from Flatpak) |
-| Opera | ✅ Linux. No H.264 there, so the preview player can't play MP4 files (it says so) |
-| Vivaldi | ✅ Linux. Asks where to save each download |
-| Firefox and Firefox ESR | ❌ Not supported by the extension |
+| Google Chrome | Yes. Windows and Linux (also from Flatpak) |
+| Microsoft Edge | Yes. Windows and Linux |
+| Chromium | Yes. Linux: Debian, Fedora, Arch and Mint packages, Snap and Flatpak |
+| Brave | Yes. Linux (also from Flatpak) |
+| Opera | Yes. Linux. No H.264 there, so the preview player can't play MP4 files (it says so) |
+| Vivaldi | Yes. Linux. Asks where to save each download |
+| Firefox and Firefox ESR | No. The extension doesn't run there |
 
 ### Video quality
 
@@ -364,7 +364,7 @@ you have and offers **Update**.
 ![The installer offering an update](docs/images/installer-update.png)
 
 **Coming from version 1.8.0 or older?** After this one update, open your browser's extensions page
-(`chrome://extensions`), click the **reload** icon (the round arrow) on the YT Standalone Downloader card and
+(`chrome://extensions`), click the **reload** icon (the round arrow) on the Tapedeck card and
 refresh your YouTube tabs. From then on the extension updates itself.
 
 Installed with Scoop? `scoop update yt-download-manager` works too.
@@ -383,22 +383,22 @@ Open the installer again and click **Uninstall**. It asks once more before it re
 ![The installer asking before it uninstalls](docs/images/installer-uninstall.png)
 
 You can also uninstall it like any other app: open Windows **Settings** → **Apps** → **Installed apps**, find
-**YT Download Manager**, click the three dots next to it and choose **Uninstall**.
+**Tapedeck**, click the three dots next to it and choose **Uninstall**.
 
 Uninstalling removes everything the app put on your PC: the program, its settings, logs, temporary files and
 tools, the shortcuts, and all of its registry entries. Your downloaded videos stay where they are.
 
 Two things are up to you afterwards:
 
-1. Open your browser's extensions page (`chrome://extensions`) and click **Remove** on the YT Standalone
-   Downloader card. This also deletes the extension's settings and download history in the browser.
+1. Open your browser's extensions page (`chrome://extensions`) and click **Remove** on the Tapedeck
+   card. This also deletes the extension's settings and download history in the browser.
 2. Delete the installer file (`YTDownloadManager-Setup-x64.exe`) from your Downloads folder if you still have it.
 
 ### What do I do when a download fails?
 
 1. Open the download history (the clock button). It shows the reason and, often, a button to try again.
 2. Make sure the app is running. Its icon should be in the system tray, next to the clock. If it isn't,
-   start **YT Download Manager** from the Start menu.
+   start **Tapedeck** from the Start menu.
 3. Try again a few minutes later. YouTube sometimes refuses downloads for a short while.
 4. Still failing? [Open an issue](https://github.com/NyxiYT/yt-download-manager/issues/new/choose) and add
    the app's log: open the app, click **Diagnostics**, and attach `manager.log`.
@@ -425,7 +425,7 @@ to date yourself; **Use the built-in one** goes back to the copy the app keeps u
 |---|---|
 | The toolbar doesn't show under videos | Refresh the YouTube tab (F5). Check that the extension is turned on in `chrome://extensions`. If you hid the toolbar, click the extension's icon and choose **Show download toolbar** |
 | The app says **Not connected** | Open or refresh a YouTube tab. The extension connects when YouTube loads. If it still says "Not connected", click the reload icon on the extension's card in `chrome://extensions` |
-| "YouTube refused the download" or downloads stop at once | Make sure the app is running. In the toolbar's ⋮ menu on YouTube, turn on **Download Manager** |
+| "YouTube refused the download" or downloads stop at once | Make sure the app is running. In the toolbar's ⋮ menu on YouTube, turn on **Tapedeck app** |
 | An age-restricted or members-only video won't download | Sign in to YouTube in the same browser, with an account that may watch the video |
 | The toolbar shows up twice | You have both the extension and the userscript turned on. Turn one of them off |
 | Downloads are slow while you watch a video | That's on purpose: downloads make room for your video. They speed up again by themselves |
@@ -440,7 +440,7 @@ to date yourself; **Use the built-in one** goes back to the copy the app keeps u
 ## Support the project
 
 This project is free and made in my spare time. If it saves you time, you can support it with a donation.
-Thank you!
+Thank you.
 
 **Bitcoin (BTC)**
 
@@ -477,7 +477,7 @@ This project is not affiliated with, endorsed by, or connected to YouTube or Goo
 
 ## License
 
-YT Download Manager is released under the [MIT License](LICENSE).
+Tapedeck is released under the [MIT License](LICENSE).
 
 The installers include these programs, each under its own license:
 

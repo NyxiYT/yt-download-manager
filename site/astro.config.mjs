@@ -1,4 +1,4 @@
-// The website of YT Download Manager, published on GitHub Pages at /yt-download-manager/.
+// The website of Tapedeck, published on GitHub Pages at /yt-download-manager/.
 // Pictures come from ../docs/images (the README uses the same files); Astro makes AVIF and WebP versions.
 import { cp } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';

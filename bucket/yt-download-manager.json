@@ -4,7 +4,7 @@
   "homepage": "https://nyxiyt.github.io/yt-download-manager/",
   "license": "MIT",
   "notes": [
-    "Open YT Download Manager from the Start menu and click \"Add to browser\" to add its browser extension.",
+    "Open Tapedeck from the Start menu and click \"Add to browser\" to add its browser extension.",
     "The app updates itself. \"scoop update\" works too."
   ],
   "architecture": {

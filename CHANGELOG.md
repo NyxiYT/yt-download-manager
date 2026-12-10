@@ -1,7 +1,21 @@
 # Changelog
 
-All notable changes to YT Download Manager are listed here. Versions follow
+All notable changes to Tapedeck (called YT Download Manager until 1.14.0) are listed here. Versions follow
 [semantic versioning](https://semver.org): `MAJOR.MINOR.PATCH`.
+
+## [1.14.0] - 2026-12-10
+
+### Changed
+
+- New name: the app and the browser extension are now called Tapedeck. Your settings, downloads and the
+  connection between the extension and the app stay as they are, and the Start menu and desktop shortcuts are
+  replaced with ones under the new name. The installer files keep their names.
+- The extension and the app have a new look, in light and dark: calmer colours, line icons, and a status chip
+  that only colours its dot.
+- Each setting has one place. The extension's settings are in the toolbar's ⋮ menu on YouTube; the options
+  page and the moon button are gone (the theme is under ⋮ > Appearance). The app's tray menu has Open and Exit;
+  the download folder and Start with Windows are in its window.
+- The app's window is about 110 px shorter: the download folder and the browser share one card.
 
 ## [1.13.5] - 2026-12-07
 

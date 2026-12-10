@@ -33,10 +33,10 @@ export type SetupStage = 'start' | 'working' | 'done';
 export function Installer({ stage, pct = 0 }: { stage: SetupStage; pct?: number }) {
   return (
     <div className="win w-setup" role="img" aria-label={stage === 'start' ? 'The installer, with its Install button' : stage === 'working' ? 'The installer while installing' : 'The installer when it is done: Ready, with Close and Open'}>
-      <TitleBar title="YT Download Manager Setup" controls={stage !== 'working'} />
+      <TitleBar title="Tapedeck Setup" controls={stage !== 'working'} />
       <div className="w-body">
         <Logo size={80} />
-        <p className="w-h">YT Download Manager</p>
+        <p className="w-h">Tapedeck</p>
         <p className="w-status">{stage === 'working' ? 'Installing…' : stage === 'done' ? 'Ready.' : ''}</p>
         {stage === 'working' && <div className="w-slim"><i style={{ transform: `scaleX(${pct / 100})` }} /></div>}
         <div className="w-btns">
@@ -90,9 +90,9 @@ export function DownloadDone() {
 export function AppWindow({ connected, copied = false }: { connected: boolean; copied?: boolean }) {
   return (
     <div className="win w-app" role="img" aria-label={connected ? 'The app window: Browser, Connected' : 'The app window: Browser, Not connected, with Add to browser'}>
-      <TitleBar title="YT Download Manager" />
+      <TitleBar title="Tapedeck" />
       <div className="w-app-body">
-        <div className="w-app-head"><Logo size={44} /><div><p className="w-h">YT Download Manager</p><p className="w-status">Ready</p></div></div>
+        <div className="w-app-head"><Logo size={44} /><div><p className="w-h">Tapedeck</p><p className="w-status">Ready</p></div></div>
         <div className="w-card">
           <p className="w-cap">Saving to</p>
           <p className="w-path">C:\Users\Public\Downloads</p>
@@ -112,7 +112,7 @@ export function AppWindow({ connected, copied = false }: { connected: boolean; c
 // ---------- the browser's extensions page (neutral: no browser name or logo) ----------
 export function Extensions({ dev, loaded }: { dev: boolean; loaded: boolean }) {
   return (
-    <div className="win w-ext" role="img" aria-label={loaded ? 'The extensions page with YT Standalone Downloader added' : dev ? 'The extensions page with Developer mode on and Load unpacked' : 'The extensions page with the Developer mode switch'}>
+    <div className="win w-ext" role="img" aria-label={loaded ? 'The extensions page with Tapedeck added' : dev ? 'The extensions page with Developer mode on and Load unpacked' : 'The extensions page with the Developer mode switch'}>
       <div className="w-ext-top">
         <span className="w-ext-h">Extensions</span>
         <span className="w-ext-search" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function Extensions({ dev, loaded }: { dev: boolean; loaded: boolean }) {
       <div className="w-ext-list">
         {loaded ? (
           <div className="w-ext-card">
-            <div className="w-ext-card-top"><Logo size={36} /><div><p className="w-ext-name">YT Standalone Downloader</p><p className="w-ext-desc">Download toolbar under YouTube videos.</p></div></div>
+            <div className="w-ext-card-top"><Logo size={36} /><div><p className="w-ext-name">Tapedeck</p><p className="w-ext-desc">Download toolbar under YouTube videos.</p></div></div>
             <div className="w-ext-card-foot"><Btn className="w-pillbtn">Details</Btn><Btn className="w-pillbtn">Remove</Btn><span className="w-switch on" /></div>
           </div>
         ) : <div className="w-ext-empty" aria-hidden="true" />}

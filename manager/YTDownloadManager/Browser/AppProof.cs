@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 
 namespace YTDM
 {
-    // How the app shows the browser that it is the real YT Download Manager of this PC, and not another
+    // How the app shows the browser that it is the real Tapedeck app of this PC, and not another
     // program that took its local port while the app wasn't running (that one would otherwise get the
     // browser's token and its YouTube sign-in). The browser sends a random nonce to /v1/hello; the app answers
     // HMAC-SHA256(key, nonce + "|" + port): once with the install key, which the installer also puts into the

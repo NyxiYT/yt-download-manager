@@ -1,4 +1,4 @@
-# How YT Download Manager is built
+# How Tapedeck is built
 
 This is for contributors and security reviewers: what the parts are, how they talk to each other, where
 they keep their data, and what they protect against. [CONTRIBUTING.md](../CONTRIBUTING.md) explains how to

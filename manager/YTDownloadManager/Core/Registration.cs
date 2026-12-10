@@ -14,16 +14,20 @@ namespace YTDM
         public const string Protocol = "ytdm";
         public const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\YTDownloadManager";
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        const string RunName = "YT Download Manager";
+        const string RunName = "YT Download Manager"; // The old name; Windows keys the autostart setting to it, so it stays
 
-        public static string ShortcutPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "YT Download Manager.lnk");
-        public static string DesktopShortcutPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "YT Download Manager.lnk");
+        public static string ShortcutPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Tapedeck.lnk");
+        public static string DesktopShortcutPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Tapedeck.lnk");
+        // The shortcuts from before the app was renamed (1.13 and older); an update replaces them.
+        static string[] OldShortcuts => new[] {
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "YT Download Manager.lnk"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "YT Download Manager.lnk") };
 
         public static void RegisterProtocol(string exe)
         {
             using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Classes\" + Protocol))
             {
-                k.SetValue("", "URL:YT Download Manager");
+                k.SetValue("", "URL:Tapedeck");
                 k.SetValue("URL Protocol", "");
                 using (var icon = k.CreateSubKey("DefaultIcon")) icon.SetValue("", "\"" + exe + "\",0");
                 using (var cmd = k.CreateSubKey(@"shell\open\command")) cmd.SetValue("", "\"" + exe + "\" --background \"%1\"");
@@ -34,9 +38,9 @@ namespace YTDM
         {
             using (var k = Registry.CurrentUser.CreateSubKey(UninstallKey))
             {
-                k.SetValue("DisplayName", "YT Download Manager");
+                k.SetValue("DisplayName", "Tapedeck");
                 k.SetValue("DisplayVersion", version);
-                k.SetValue("Publisher", "YT Download Manager");
+                k.SetValue("Publisher", "Tapedeck");
                 k.SetValue("DisplayIcon", "\"" + exe + "\",0");
                 k.SetValue("InstallLocation", Path.GetDirectoryName(exe));
                 k.SetValue("UninstallString", "\"" + exe + "\" --uninstall");
@@ -86,6 +90,7 @@ namespace YTDM
 
         public static void CreateShortcuts(string exe)
         {
+            DeleteOldShortcuts();
             CreateShortcut(exe, ShortcutPath);
             CreateShortcut(exe, DesktopShortcutPath);
         }
@@ -102,7 +107,7 @@ namespace YTDM
                 dynamic l = link;
                 l.TargetPath = exe;
                 l.WorkingDirectory = Path.GetDirectoryName(exe);
-                l.Description = "YT Download Manager";
+                l.Description = "Tapedeck";
                 l.IconLocation = exe + ",0";
                 l.Save();
             }
@@ -141,6 +146,12 @@ namespace YTDM
             catch { }
             try { if (File.Exists(ShortcutPath)) File.Delete(ShortcutPath); } catch { }
             try { if (File.Exists(DesktopShortcutPath)) File.Delete(DesktopShortcutPath); } catch { }
+            DeleteOldShortcuts();
+        }
+
+        static void DeleteOldShortcuts()
+        {
+            foreach (var p in OldShortcuts) try { if (File.Exists(p)) File.Delete(p); } catch { }
         }
 
         static void DeleteValue(string key, string name)

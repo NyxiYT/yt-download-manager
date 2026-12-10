@@ -13,6 +13,7 @@ namespace YTDM
 {
     static class Paths
     {
+        // The folder name from before the app was renamed to Tapedeck; it stays, so settings and installs carry over.
         public const string AppName = "YT Download Manager";
         public const string ExeName = "YTDownloadManager.exe";
         static readonly string LocalAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);

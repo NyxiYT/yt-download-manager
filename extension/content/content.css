@@ -1,7 +1,7 @@
 /* Hallmark · redesign: restyle · scope: app · system: DESIGN.md (locked) · theme: brand · signature: record blue, one accent */
 /* Critique: YouTube's blue and greys, pill buttons and a red 4K badge made the add-on look like YouTube; it now wears the app's colours and stays native in shape. */
 /* Kept as found (restyle): the layout and YouTube's dense spacing, the popover glide, the docked player's clip. The html[dark] block is a theme block (YouTube's own attribute). */
-/* YT Standalone Downloader: toolbar, pickers, history panel and Big Picture on YouTube.
+/* Tapedeck: toolbar, pickers, history panel and Big Picture on YouTube.
    Colors follow YouTube's own theme attribute (html[dark]); the values are DESIGN.md's (Ink, Muted, Record blue). */
 html{--ysd-font:Roboto,Arial,sans-serif;--ysd-mono:ui-monospace,Consolas,monospace;
   --ysd-text:#121826;--ysd-text2:#556070;--ysd-hover:rgba(18,24,38,.06);--ysd-active:rgba(18,24,38,.10);
@@ -282,7 +282,8 @@ html[dark]{--ysd-text:#e9edf5;--ysd-text2:#9aa3b5;--ysd-hover:rgba(233,237,245,.
 .ysd-item-author{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ysd-clip{display:inline-flex;align-items:center;gap:3px}
 .ysd-chip{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:500;white-space:nowrap;
-  color:var(--c,var(--ysd-text2));background:color-mix(in srgb,var(--c,var(--ysd-text2)) 14%,transparent);transition:color .2s,background-color .2s}
+  color:var(--ysd-text);background:color-mix(in srgb,var(--ysd-text) 7%,transparent)}
+.ysd-chip[class*="ysd-c-"]::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--c);transition:background-color .2s}
 .ysd-c-accent{--c:var(--ysd-accent)}.ysd-c-green{--c:var(--ysd-green)}.ysd-c-red{--c:var(--ysd-red)}.ysd-c-amber{--c:var(--ysd-amber)}
 .ysd-item-sub{margin-top:4px;color:var(--ysd-text2);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ysd-item-sub.ysd-notice{color:var(--ysd-amber)}

@@ -151,7 +151,7 @@ namespace YTDM
                 case "errSessionExpired": return "Your YouTube sign-in has changed. Reload the YouTube page, then try again.";
                 case "errDiskFull": return "There isn't enough free space. Free up some space, then press Retry.";
                 case "errEngine": return "The download engine needs an update that couldn't be installed. Check your internet connection, then press Retry.";
-                case "errEngineMissing": return "The Download Manager isn't ready yet. Open it from the Start menu, then press Retry.";
+                case "errEngineMissing": return "Tapedeck isn't ready yet. Open it from the Start menu, then press Retry.";
                 case "errConvert": return "The file couldn't be converted.";
                 case "errVerify": return "The downloaded file was damaged, so it wasn't saved. Press Retry to download it again.";
                 case "errNoThumb": return "No thumbnail is available for this video.";

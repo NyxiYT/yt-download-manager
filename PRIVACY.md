@@ -1,6 +1,6 @@
 # Privacy policy
 
-YT Download Manager (the Windows app, the browser extension and the userscript) has no accounts, no ads, no
+Tapedeck (the Windows app, the browser extension and the userscript) has no accounts, no ads, no
 analytics and no tracking. Nothing is sent to the project or its maintainer. Everything it saves stays on your
 PC. This page lists every connection it makes and why.
 

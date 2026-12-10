@@ -357,8 +357,8 @@ async function youtube(page) {
       // Without the Windows app (always on Linux): the settings entry for it says what to expect.
       await click(yt, '#ysd-bar button[aria-label="More"], #ysd-bar button[aria-label="Settings"], #ysd-bar .ysd-btn[data-pop]:last-of-type');
       await sleep(600);
-      const item = await ev(yt, `const it = [...document.querySelectorAll('.ysd-pop [role="menuitem"], .ysd-pop .ysd-mi, .ysd-pop button')].find((x) => /Download Manager/.test(x.innerText)); if (!it) return null; it.click(); return it.innerText.replace(/\\s+/g, ' ').trim();`);
-      if (!item) throw new Error('no Download Manager entry in the menu');
+      const item = await ev(yt, `const it = [...document.querySelectorAll('.ysd-pop [role="menuitem"], .ysd-pop .ysd-mi, .ysd-pop button')].find((x) => /Tapedeck app|Download Manager/.test(x.innerText)); if (!it) return null; it.click(); return it.innerText.replace(/\\s+/g, ' ').trim();`);
+      if (!item) throw new Error('no Tapedeck app entry in the menu');
       // The last word counts: "Starting..." first, then what happened.
       let msg = '';
       for (let i = 0; i < 40; i++) {

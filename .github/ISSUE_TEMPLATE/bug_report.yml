@@ -49,7 +49,7 @@ body:
     id: app-version
     attributes:
       label: App version
-      description: Windows Settings → Apps → Installed apps → YT Download Manager. Write "none" if you use only the extension.
+      description: Windows Settings → Apps → Installed apps → Tapedeck. Write "none" if you use only the extension.
       placeholder: "1.6.0"
     validations:
       required: true

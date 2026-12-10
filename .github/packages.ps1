@@ -69,8 +69,8 @@ UpgradeBehavior: install
 ProductCode: YTDownloadManager
 ReleaseDate: $date
 AppsAndFeaturesEntries:
-- DisplayName: YT Download Manager
-  Publisher: YT Download Manager
+- DisplayName: Tapedeck
+  Publisher: Tapedeck
   ProductCode: YTDownloadManager
 Installers:
 - Architecture: x64
@@ -94,14 +94,14 @@ Publisher: NyxiYT
 PublisherUrl: https://github.com/NyxiYT
 PublisherSupportUrl: $repo/issues
 Author: NyxiYT
-PackageName: YT Download Manager
+PackageName: Tapedeck
 PackageUrl: https://nyxiyt.github.io/yt-download-manager/
 License: MIT
 LicenseUrl: $repo/blob/main/LICENSE
 Copyright: Copyright (c) 2026 NyxiYT
 ShortDescription: Free YouTube downloader for Windows. Download videos in up to 8K quality, MP3, Shorts, thumbnails and subtitles.
 Description: |-
-  YT Download Manager adds a download toolbar under every YouTube video and a Download button beside every Short.
+  Tapedeck adds a download toolbar under every YouTube video and a Download button beside every Short.
   The Windows app does the downloading in the background: videos in up to 8K quality (with 60 fps and HDR),
   music as MP3, M4A, Opus or WAV, clips of a video, thumbnails and subtitles. It runs locally and is built on
   yt-dlp and FFmpeg. After installing, open the app and click "Add to browser" to add its browser extension.
@@ -131,7 +131,7 @@ $scoop = [ordered]@{
   homepage     = 'https://nyxiyt.github.io/yt-download-manager/'
   license      = 'MIT'
   notes        = @(
-    'Open YT Download Manager from the Start menu and click "Add to browser" to add its browser extension.',
+    'Open Tapedeck from the Start menu and click "Add to browser" to add its browser extension.',
     'The app updates itself. "scoop update" works too.'
   )
   architecture = [ordered]@{

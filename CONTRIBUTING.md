@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping! Bug fixes, translations and small improvements are very welcome.
+Thanks for helping. Bug fixes, translations and small improvements are very welcome.
 For bigger changes, please [start a discussion](https://github.com/NyxiYT/yt-download-manager/discussions)
 first, so we can agree on the idea before you spend time on it.
 

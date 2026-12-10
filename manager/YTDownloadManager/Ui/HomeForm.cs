@@ -174,11 +174,10 @@ namespace YTDM
                 try { Process.Start(new ProcessStartInfo("explorer.exe", Args.Quote(Paths.Logs)) { UseShellExecute = true }); } catch { }
             };
             left.Controls.Add(log);
-            var more = new LinkLabel { Text = S.T("AdvTitle"), AutoSize = true, Font = Ui.Small, LinkColor = Ui.Text2, ActiveLinkColor = Ui.Text, LinkBehavior = LinkBehavior.HoverUnderline, Margin = new Padding(Ui.S(6), 0, 0, 0), UseMnemonic = false };
+            var more = new LinkLabel { Text = S.T("AdvTitle"), AutoSize = true, Font = Ui.Small, LinkColor = Ui.Text2, ActiveLinkColor = Ui.Text, LinkBehavior = LinkBehavior.HoverUnderline, Margin = new Padding(Ui.S(16), 0, 0, 0), UseMnemonic = false };
             more.LinkClicked += (s, e) => adv.Visible = !adv.Visible;
-            left.Controls.Add(new Label { Text = "·", AutoSize = true, Font = Ui.Small, ForeColor = Ui.Text2, Margin = new Padding(Ui.S(6), 0, 0, 0), UseMnemonic = false });
             left.Controls.Add(more);
-            left.Controls.Add(new Label { Text = "·  " + S.T("HomeVersion", App.Version), AutoSize = true, Font = Ui.Small, ForeColor = Ui.Text2, Margin = new Padding(Ui.S(6), 0, 0, 0), UseMnemonic = false });
+            left.Controls.Add(new Label { Text = S.T("HomeVersion", App.Version), AutoSize = true, Font = Ui.Small, ForeColor = Ui.Text2, Margin = new Padding(Ui.S(16), 0, 0, 0), UseMnemonic = false });
             var close = Ui.Button(S.T("Close"), (s, e) => Close(), true);
             close.Margin = new Padding(0);
             close.Anchor = AnchorStyles.Right;

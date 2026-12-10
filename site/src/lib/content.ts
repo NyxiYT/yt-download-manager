@@ -16,12 +16,12 @@ export const SITE_URL = 'https://nyxiyt.github.io/yt-download-manager/';
 
 // Search engines and link previews: the previous site's tags, unchanged.
 export const seo = {
-  title: 'YT Download Manager – Free YouTube Downloader for Windows (8K, MP3, Shorts)',
+  title: 'Tapedeck – Free YouTube Downloader for Windows (8K, MP3, Shorts)',
   description:
     'Free, open-source YouTube downloader for Windows. Download videos in up to 8K quality, convert YouTube to MP3, and save Shorts, thumbnails and subtitles with one click from a toolbar under every video.',
   keywords:
     'YouTube downloader, YouTube video downloader, YouTube to MP3, YouTube Shorts downloader, 8K YouTube downloader, 4K YouTube downloader, free YouTube downloader for Windows, yt-dlp GUI, Chrome extension YouTube download',
-  ogTitle: 'YT Download Manager – Free YouTube Downloader for Windows',
+  ogTitle: 'Tapedeck – Free YouTube Downloader for Windows',
   ogDescription:
     'Download videos in up to 8K quality, YouTube to MP3, Shorts, thumbnails and subtitles from a toolbar under every video. Free and open source.',
   twitterDescription:
@@ -102,7 +102,7 @@ export const oldWay = {
     ['Files pass through their server', 'Straight to your PC'],
   ],
   left: 'Converter sites',
-  right: 'YT Download Manager',
+  right: 'Tapedeck',
 };
 
 export const install = {

@@ -1,5 +1,5 @@
 // Service worker: makes the network requests the YouTube page itself isn't allowed to make (other
-// sites' images and files, and the local YT Download Manager app), on behalf of the content script,
+// sites' images and files, and the local Tapedeck app), on behalf of the content script,
 // and says whether the app is running and knows this browser (dmStatus). It keeps no state of its own.
 
 // Only these addresses (the same as the manifest's host permissions) can be requested.
@@ -269,7 +269,7 @@ function bytesToBase64(bytes) {
   return btoa(s);
 }
 
-// Is the YT Download Manager app running, and does it know this browser?
+// Is the Tapedeck app running, and does it know this browser?
 async function dmStatus() {
   const app = await appConfig();
   const p = await proveApp(app);
@@ -282,7 +282,7 @@ async function dmStatus() {
 // Connects to the app on its own, without asking anyone: the app recognizes this extension by its ID
 // (fixed by the key in manifest.json, sent by the browser as the request's Origin). Runs when the
 // extension is installed or updated and when the browser starts; YouTube tabs do the same when they
-// find the app running but not connected. Turning "Use the Download Manager" off stops it.
+// find the app running but not connected. Turning "Use the Tapedeck app" off stops it.
 async function dmAutoConnect() {
   const app = await appConfig();
   if (!app.useManager) return { ok: false };
