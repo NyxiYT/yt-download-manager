@@ -250,7 +250,7 @@ preview player can't play MP4 files; the downloaded files themselves are fine. S
 ### Find your downloads
 
 Click the **clock button** in YouTube's top bar, next to YouTube's own buttons. It lists your downloads.
-Click the **folder icon** next to a download to open the folder it is in. While something downloads,
+With the app, click the **folder icon** next to a download to open the folder it is in. While something downloads,
 a ring around the clock fills up to show the progress.
 
 ![The download history](docs/images/download-history.png)
