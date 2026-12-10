@@ -3,6 +3,7 @@
 // (Product, Help, Project, Legal), and under a hairline the legal line on the left and the film's credit on the
 // right. No settings here: they are in the nav (Toggles.astro). Links that leave the page open in a new tab.
 import { appIcon } from '../lib/app-icon';
+import { AI } from '../lib/anim-icons';
 import { DOWNLOAD_X64, EXTENSION_ZIP, footer } from '../lib/content';
 const ext = (href: string) => href.startsWith('http');
 ---
@@ -12,8 +13,8 @@ const ext = (href: string) => href.startsWith('http');
       <div class="foot-brand">
         <span class="foot-name"><span class="foot-mark" set:html={appIcon(32)} />Tapedeck</span>
         <p class="foot-line">{footer.brand}</p>
-        <a class="btn btn-primary btn-sm foot-dl os-win" href={DOWNLOAD_X64} data-download>{footer.download}</a>
-        <a class="btn btn-primary btn-sm foot-dl os-ext" href={EXTENSION_ZIP} data-download>{footer.download}</a>
+        <a class="btn btn-primary btn-sm foot-dl os-win" href={DOWNLOAD_X64} data-download><Fragment set:html={AI.cassette} />{footer.download}</a>
+        <a class="btn btn-primary btn-sm foot-dl os-ext" href={EXTENSION_ZIP} data-download><Fragment set:html={AI.cassette} />{footer.download}</a>
       </div>
       {footer.columns.map((c) => (
         <nav class="foot-col" aria-label={c.title}>
