@@ -4,7 +4,7 @@ The userscript stays the single source for the toolbar's logic; this script swap
 manager's APIs for extension ones and writes:
   extension/content/content.js   the toolbar (isolated content-script world)
   extension/content/content.css  its styles (formerly GM_addStyle)
-  extension/content/i18n.js      translations shared with the popup and options page
+  extension/content/i18n.js      translations shared with the popup
 Run: python convert.py
 """
 import json
@@ -69,59 +69,18 @@ HIDDEN = {
     'ja': "ツールバーを隠しました。拡張機能のアイコンの「{cmd}」で元に戻せます",
     'zh': "工具栏已隐藏。可通过扩展程序图标中的“{cmd}”恢复",
 }
-EXTRA_KEYS = ['popNoYoutube', 'popOpenYoutube', 'optGeneral', 'optShowToolbar', 'optDmHint', 'optDmDisconnect',
-              'optDmNotConnected', 'optAbout', 'optAboutText', 'optHistoryCleared', 'optDmUse']
+EXTRA_KEYS = ['popNoYoutube', 'popOpenYoutube']  # the popup's own text
 EXTRA = {
-    'en': ["Open a YouTube video to use the download toolbar.", "Open YouTube", "General", "Show the download toolbar under videos",
-           "With the YT Download Manager app installed, downloads are saved to a folder on your PC (your Downloads folder unless you pick another) and keep going when the tab is closed. The extension connects to the app on its own.",
-           "Disconnect", "not connected", "About",
-           "Everything runs on your PC. MP3 encoding uses lamejs (LGPL-3.0). FFmpeg (ffmpeg.wasm, GPL) is downloaded from jsDelivr the first time it's needed and kept in your browser.",
-           "Download history cleared.", "Send downloads to the Download Manager"],
-    'de': ["Öffne ein YouTube-Video, um die Download-Leiste zu nutzen.", "YouTube öffnen", "Allgemein", "Download-Leiste unter Videos anzeigen",
-           "Ist die App YT Download Manager installiert, werden Downloads in einem Ordner auf deinem PC gespeichert (deinem Downloads-Ordner, wenn du keinen anderen wählst) und laufen weiter, wenn der Tab geschlossen wird. Die Erweiterung verbindet sich von selbst mit der App.",
-           "Trennen", "nicht verbunden", "Info",
-           "Alles läuft auf deinem PC. Die MP3-Umwandlung nutzt lamejs (LGPL-3.0). FFmpeg (ffmpeg.wasm, GPL) wird beim ersten Bedarf von jsDelivr geladen und im Browser gespeichert.",
-           "Download-Verlauf gelöscht.", "Downloads an den Download-Manager senden"],
-    'es': ["Abre un vídeo de YouTube para usar la barra de descargas.", "Abrir YouTube", "General", "Mostrar la barra de descargas debajo de los vídeos",
-           "Con la app YT Download Manager instalada, las descargas se guardan en una carpeta de tu PC (tu carpeta de Descargas, salvo que elijas otra) y continúan aunque cierres la pestaña. La extensión se conecta a la app por sí sola.",
-           "Desconectar", "no conectado", "Información",
-           "Todo se ejecuta en tu PC. La conversión a MP3 usa lamejs (LGPL-3.0). FFmpeg (ffmpeg.wasm, GPL) se descarga de jsDelivr la primera vez que hace falta y se guarda en el navegador.",
-           "Historial de descargas borrado.", "Enviar las descargas al Gestor de descargas"],
-    'fr': ["Ouvrez une vidéo YouTube pour utiliser la barre de téléchargement.", "Ouvrir YouTube", "Général", "Afficher la barre de téléchargement sous les vidéos",
-           "Avec l'application YT Download Manager installée, les téléchargements sont enregistrés dans un dossier de votre PC (votre dossier Téléchargements, sauf si vous en choisissez un autre) et continuent même si l'onglet est fermé. L'extension se connecte à l'application toute seule.",
-           "Déconnecter", "non connecté", "À propos",
-           "Tout s'exécute sur votre PC. La conversion MP3 utilise lamejs (LGPL-3.0). FFmpeg (ffmpeg.wasm, GPL) est téléchargé depuis jsDelivr la première fois qu'il est nécessaire et conservé dans le navigateur.",
-           "Historique des téléchargements effacé.", "Envoyer les téléchargements au Gestionnaire de téléchargements"],
-    'it': ["Apri un video di YouTube per usare la barra dei download.", "Apri YouTube", "Generale", "Mostra la barra dei download sotto i video",
-           "Con l'app YT Download Manager installata, i download vengono salvati in una cartella del PC (la cartella Download, se non ne scegli un'altra) e continuano anche se chiudi la scheda. L'estensione si collega all'app da sola.",
-           "Disconnetti", "non connesso", "Informazioni",
-           "Tutto funziona sul tuo PC. La conversione in MP3 usa lamejs (LGPL-3.0). FFmpeg (ffmpeg.wasm, GPL) viene scaricato da jsDelivr la prima volta che serve e conservato nel browser.",
-           "Cronologia dei download cancellata.", "Invia i download al Gestore download"],
-    'pt': ["Abra um vídeo do YouTube para usar a barra de downloads.", "Abrir o YouTube", "Geral", "Mostrar a barra de downloads abaixo dos vídeos",
-           "Com o app YT Download Manager instalado, os downloads são salvos em uma pasta do seu PC (sua pasta Downloads, a menos que você escolha outra) e continuam mesmo com a aba fechada. A extensão se conecta ao app sozinha.",
-           "Desconectar", "não conectado", "Sobre",
-           "Tudo roda no seu PC. A conversão para MP3 usa lamejs (LGPL-3.0). O FFmpeg (ffmpeg.wasm, GPL) é baixado do jsDelivr na primeira vez que for necessário e fica guardado no navegador.",
-           "Histórico de downloads apagado.", "Enviar downloads para o Gerenciador de downloads"],
-    'pl': ["Otwórz film w YouTube, aby korzystać z paska pobierania.", "Otwórz YouTube", "Ogólne", "Pokazuj pasek pobierania pod filmami",
-           "Gdy aplikacja YT Download Manager jest zainstalowana, pobrane pliki trafiają do folderu na komputerze (do folderu Pobrane, chyba że wybierzesz inny), a pobieranie trwa nawet po zamknięciu karty. Rozszerzenie łączy się z aplikacją samo.",
-           "Rozłącz", "nie połączono", "Informacje",
-           "Wszystko działa na Twoim komputerze. Konwersja do MP3 używa lamejs (LGPL-3.0). FFmpeg (ffmpeg.wasm, GPL) jest pobierany z jsDelivr przy pierwszym użyciu i przechowywany w przeglądarce.",
-           "Historia pobierania wyczyszczona.", "Wysyłaj pobieranie do Menedżera pobierania"],
-    'ru': ["Откройте видео на YouTube, чтобы пользоваться панелью загрузки.", "Открыть YouTube", "Общие", "Показывать панель загрузки под видео",
-           "Если установлено приложение YT Download Manager, файлы сохраняются в папку на компьютере (в папку «Загрузки», если не выбрать другую), а загрузка продолжается даже после закрытия вкладки. Расширение подключается к приложению само.",
-           "Отключить", "не подключён", "О расширении",
-           "Всё работает на вашем компьютере. Для MP3 используется lamejs (LGPL-3.0). FFmpeg (ffmpeg.wasm, GPL) загружается с jsDelivr при первой необходимости и хранится в браузере.",
-           "История загрузок очищена.", "Передавать загрузки Менеджеру загрузок"],
-    'ja': ["ダウンロードツールバーを使うには YouTube の動画を開いてください。", "YouTube を開く", "全般", "動画の下にダウンロードツールバーを表示",
-           "YT Download Manager アプリがインストールされていると、ダウンロードは PC 上のフォルダー（別のフォルダーを選ばない限り「ダウンロード」フォルダー）に保存され、タブを閉じても続きます。拡張機能はアプリに自動で接続します。",
-           "接続を解除", "未接続", "このアプリについて",
-           "すべて PC 上で動作します。MP3 変換には lamejs (LGPL-3.0) を使用します。FFmpeg (ffmpeg.wasm、GPL) は初めて必要になったときに jsDelivr からダウンロードされ、ブラウザーに保存されます。",
-           "ダウンロード履歴を消去しました。", "ダウンロードをダウンロードマネージャーに送る"],
-    'zh': ["打开一个 YouTube 视频即可使用下载工具栏。", "打开 YouTube", "常规", "在视频下方显示下载工具栏",
-           "安装 YT Download Manager 应用后，下载内容会保存到电脑上的文件夹（除非另选，否则为“下载”文件夹），即使关闭标签页也会继续下载。扩展程序会自动连接到该应用。",
-           "断开连接", "未连接", "关于",
-           "一切都在你的电脑上运行。MP3 转换使用 lamejs（LGPL-3.0）。FFmpeg（ffmpeg.wasm，GPL）会在首次需要时从 jsDelivr 下载并保存在浏览器中。",
-           "下载历史已清除。", "将下载交给下载管理器"],
+    'en': ["Open a YouTube video to use the download toolbar.", "Open YouTube"],
+    'de': ["Öffne ein YouTube-Video, um die Download-Leiste zu nutzen.", "YouTube öffnen"],
+    'es': ["Abre un vídeo de YouTube para usar la barra de descargas.", "Abrir YouTube"],
+    'fr': ["Ouvrez une vidéo YouTube pour utiliser la barre de téléchargement.", "Ouvrir YouTube"],
+    'it': ["Apri un video di YouTube per usare la barra dei download.", "Apri YouTube"],
+    'pt': ["Abra um vídeo do YouTube para usar a barra de downloads.", "Abrir o YouTube"],
+    'pl': ["Otwórz film w YouTube, aby korzystać z paska pobierania.", "Otwórz YouTube"],
+    'ru': ["Откройте видео на YouTube, чтобы пользоваться панелью загрузки.", "Открыть YouTube"],
+    'ja': ["ダウンロードツールバーを使うには YouTube の動画を開いてください。", "YouTube を開く"],
+    'zh': ["打开一个 YouTube 视频即可使用下载工具栏。", "打开 YouTube"],
 }
 ORDER = ['en', 'de', 'es', 'fr', 'it', 'pt', 'pl', 'ru', 'ja', 'zh']
 js = lambda v: json.dumps(v, ensure_ascii=True)
@@ -147,7 +106,7 @@ assert seen_help == 10 and seen_hidden == 10 and lang_i == 9
 i18n_block = NL.join(out)
 dedent = lambda t: NL.join(l[2:] if l.startswith('  ') else l for l in t.split(NL))
 i18n_js = (
-    "// Interface text in 10 languages, shared by the content script, the popup and the options page.\n"
+    "// Interface text in 10 languages, shared by the content script and the popup.\n"
     "// Add a language by adding an object with the same keys; missing keys fall back to English. A value\n"
     "// can be a plain string or plural forms ({ one, few, many, other }) chosen with {n}.\n"
     + dedent(names_line).replace('const LANG_NAMES =', 'globalThis.YSD_LANG_NAMES =', 1)
@@ -191,7 +150,7 @@ SHIM = r"""
   // What a userscript manager used to provide, on standard extension APIs:
   // - settings, history and the Download Manager connection live in chrome.storage.local. They are read
   //   once here so the rest of the code reads them synchronously, and are kept in sync with other tabs,
-  //   the popup and the options page;
+  //   and the popup;
   // - requests to other sites go through the service worker, which holds the host permissions;
   // - YouTube's own page scripts are reached through content/page-bridge.js, which runs in the page.
   // After the extension is reloaded or updated, this copy stays in pages that were already open but
@@ -369,7 +328,7 @@ body = b + r"""  // Commands from the extension's popup for this tab (formerly t
     }
   });
 
-  // Settings changed in the options page (or another tab) apply right away.
+  // Settings changed in another tab apply right away.
   onValueChange('settings', (_k, _o, value, remote) => {
     if (!remote || !value) return;
     const lang = settings.lang;

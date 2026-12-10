@@ -1,6 +1,6 @@
 // Service worker: makes the network requests the YouTube page itself isn't allowed to make (other
 // sites' images and files, and the local YT Download Manager app), on behalf of the content script,
-// and answers the popup's and options page's status questions. It keeps no state of its own.
+// and says whether the app is running and knows this browser (dmStatus). It keeps no state of its own.
 
 // Only these addresses (the same as the manifest's host permissions) can be requested.
 const ALLOWED = [
@@ -31,9 +31,6 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       return false;
     case 'dmStatus':
       dmStatus().then(reply);
-      return true;
-    case 'dmClear':
-      dmClear().then(reply);
       return true;
     case 'dmAutoConnect':
       dmAutoConnect().then(reply);
@@ -403,14 +400,3 @@ function watchTabs(on) {
 watchTabs(true); // added at once, so a waiting update still wakes this worker; dropped when none waits
 chrome.storage.local.get('extPending').then(({ extPending }) => watchTabs(!!extPending), () => {});
 
-// Clears the finished downloads the app lists (options page "Clear"). Does nothing if it isn't running.
-async function dmClear() {
-  const app = await appConfig();
-  if (!app.token || !(await appTrusted(app))) return { ok: false };
-  try {
-    const r = await appRequest(app.port, '/v1/jobs/clear', { method: 'POST', token: app.token });
-    return { ok: r.ok };
-  } catch {
-    return { ok: false };
-  }
-}

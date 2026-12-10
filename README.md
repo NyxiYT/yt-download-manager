@@ -425,7 +425,7 @@ to date yourself; **Use the built-in one** goes back to the copy the app keeps u
 |---|---|
 | The toolbar doesn't show under videos | Refresh the YouTube tab (F5). Check that the extension is turned on in `chrome://extensions`. If you hid the toolbar, click the extension's icon and choose **Show download toolbar** |
 | The app says **Not connected** | Open or refresh a YouTube tab. The extension connects when YouTube loads. If it still says "Not connected", click the reload icon on the extension's card in `chrome://extensions` |
-| "YouTube refused the download" or downloads stop at once | Make sure the app is running. In the extension's options, turn on **Send downloads to the Download Manager** |
+| "YouTube refused the download" or downloads stop at once | Make sure the app is running. In the toolbar's ⋮ menu on YouTube, turn on **Download Manager** |
 | An age-restricted or members-only video won't download | Sign in to YouTube in the same browser, with an account that may watch the video |
 | The toolbar shows up twice | You have both the extension and the userscript turned on. Turn one of them off |
 | Downloads are slow while you watch a video | That's on purpose: downloads make room for your video. They speed up again by themselves |

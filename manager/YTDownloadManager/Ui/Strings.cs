@@ -89,8 +89,6 @@ namespace YTDM
 
             ["TrayActive"] = "YT Download Manager · downloading {0}",
             ["MnOpen"] = "Open",
-            ["MnOpenFolder"] = "Open download folder",
-            ["MnChangeFolder"] = "Change download folder…",
             ["MnExit"] = "Exit",
             ["ExitAsk"] = "Downloads are still running. They continue next time. Exit now?",
             ["ApiFail"] = "YT Download Manager couldn't start. Restart your PC and try again.",
@@ -184,8 +182,6 @@ namespace YTDM
 
             ["TrayActive"] = "YT Download Manager · lädt {0} herunter",
             ["MnOpen"] = "Öffnen",
-            ["MnOpenFolder"] = "Download-Ordner öffnen",
-            ["MnChangeFolder"] = "Download-Ordner ändern…",
             ["MnExit"] = "Beenden",
             ["ExitAsk"] = "Downloads laufen noch. Sie werden beim nächsten Mal fortgesetzt. Jetzt beenden?",
             ["ApiFail"] = "YT Download Manager konnte nicht starten. Starte den PC neu und versuche es noch einmal.",
@@ -279,8 +275,6 @@ namespace YTDM
 
             ["TrayActive"] = "YT Download Manager · descargando {0}",
             ["MnOpen"] = "Abrir",
-            ["MnOpenFolder"] = "Abrir carpeta de descargas",
-            ["MnChangeFolder"] = "Cambiar carpeta de descargas…",
             ["MnExit"] = "Salir",
             ["ExitAsk"] = "Todavía hay descargas en curso. Seguirán la próxima vez. ¿Salir ahora?",
             ["ApiFail"] = "YT Download Manager no pudo iniciarse. Reinicia el PC e inténtalo de nuevo.",
@@ -374,8 +368,6 @@ namespace YTDM
 
             ["TrayActive"] = "YT Download Manager · {0} en cours",
             ["MnOpen"] = "Ouvrir",
-            ["MnOpenFolder"] = "Ouvrir le dossier de téléchargement",
-            ["MnChangeFolder"] = "Changer de dossier de téléchargement…",
             ["MnExit"] = "Quitter",
             ["ExitAsk"] = "Des téléchargements sont en cours. Ils reprendront la prochaine fois. Quitter maintenant ?",
             ["ApiFail"] = "YT Download Manager n'a pas pu démarrer. Redémarrez le PC et réessayez.",
@@ -469,8 +461,6 @@ namespace YTDM
 
             ["TrayActive"] = "YT Download Manager · {0} in download",
             ["MnOpen"] = "Apri",
-            ["MnOpenFolder"] = "Apri cartella download",
-            ["MnChangeFolder"] = "Cambia cartella download…",
             ["MnExit"] = "Esci",
             ["ExitAsk"] = "Ci sono download in corso. Riprenderanno la prossima volta. Uscire ora?",
             ["ApiFail"] = "Impossibile avviare YT Download Manager. Riavvia il PC e riprova.",
@@ -564,8 +554,6 @@ namespace YTDM
 
             ["TrayActive"] = "YT Download Manager · baixando {0}",
             ["MnOpen"] = "Abrir",
-            ["MnOpenFolder"] = "Abrir pasta de downloads",
-            ["MnChangeFolder"] = "Alterar pasta de downloads…",
             ["MnExit"] = "Sair",
             ["ExitAsk"] = "Ainda há downloads em andamento. Eles continuam na próxima vez. Sair agora?",
             ["ApiFail"] = "Não foi possível iniciar o YT Download Manager. Reinicie o PC e tente novamente.",
@@ -659,8 +647,6 @@ namespace YTDM
 
             ["TrayActive"] = "YT Download Manager · pobieranie: {0}",
             ["MnOpen"] = "Otwórz",
-            ["MnOpenFolder"] = "Otwórz folder pobranych",
-            ["MnChangeFolder"] = "Zmień folder pobranych…",
             ["MnExit"] = "Zakończ",
             ["ExitAsk"] = "Pobieranie wciąż trwa. Zostanie wznowione następnym razem. Zakończyć teraz?",
             ["ApiFail"] = "Nie udało się uruchomić YT Download Manager. Uruchom ponownie komputer i spróbuj jeszcze raz.",
@@ -754,8 +740,6 @@ namespace YTDM
 
             ["TrayActive"] = "YT Download Manager · загрузок: {0}",
             ["MnOpen"] = "Открыть",
-            ["MnOpenFolder"] = "Открыть папку загрузок",
-            ["MnChangeFolder"] = "Изменить папку загрузок…",
             ["MnExit"] = "Выход",
             ["ExitAsk"] = "Загрузки ещё идут. Они продолжатся в следующий раз. Выйти сейчас?",
             ["ApiFail"] = "Не удалось запустить YT Download Manager. Перезагрузите компьютер и попробуйте снова.",
@@ -849,8 +833,6 @@ namespace YTDM
 
             ["TrayActive"] = "YT Download Manager · {0} 件ダウンロード中",
             ["MnOpen"] = "開く",
-            ["MnOpenFolder"] = "ダウンロード フォルダーを開く",
-            ["MnChangeFolder"] = "ダウンロード フォルダーを変更…",
             ["MnExit"] = "終了",
             ["ExitAsk"] = "ダウンロードがまだ実行中です。次回、続きから再開します。今すぐ終了しますか?",
             ["ApiFail"] = "YT Download Manager を起動できませんでした。PC を再起動して、もう一度お試しください。",
@@ -944,8 +926,6 @@ namespace YTDM
 
             ["TrayActive"] = "YT Download Manager · 正在下载 {0} 个",
             ["MnOpen"] = "打开",
-            ["MnOpenFolder"] = "打开下载文件夹",
-            ["MnChangeFolder"] = "更改下载文件夹…",
             ["MnExit"] = "退出",
             ["ExitAsk"] = "仍有下载正在进行，下次会继续。现在退出吗？",
             ["ApiFail"] = "无法启动 YT Download Manager。请重启电脑后重试。",

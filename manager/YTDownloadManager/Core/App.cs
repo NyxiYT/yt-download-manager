@@ -26,7 +26,7 @@ namespace YTDM
         public readonly ApiServer Api = new ApiServer();
         readonly Control ui = new Control();
         readonly NotifyIcon tray = new NotifyIcon();
-        ToolStripMenuItem keepItem, updateItem;
+        ToolStripMenuItem updateItem;
         Action balloonClick;
         readonly System.Windows.Forms.Timer idleTimer = new System.Windows.Forms.Timer { Interval = 15000 };
         readonly DateTime started = DateTime.UtcNow;
@@ -230,11 +230,6 @@ namespace YTDM
             updateItem.Click += (s, e) => InstallUpdate(true);
             menu.Items.Add(updateItem);
             menu.Items.Add(S.T("MnOpen"), null, (s, e) => ShowHome());
-            menu.Items.Add(S.T("MnOpenFolder"), null, (s, e) => OpenFolder());
-            menu.Items.Add(S.T("MnChangeFolder"), null, async (s, e) => await ChooseFolder());
-            keepItem = new ToolStripMenuItem(S.T("HomeStartup")) { Checked = Settings.Current.KeepRunning };
-            keepItem.Click += (s, e) => SetKeepRunning(!Settings.Current.KeepRunning);
-            menu.Items.Add(keepItem);
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(S.T("MnExit"), null, (s, e) => ExitApp(true));
             return menu;
@@ -325,7 +320,6 @@ namespace YTDM
             Settings.Current.KeepRunning = on;
             Settings.Current.Save();
             Registration.SetAutostart(Paths.Exe, on);
-            if (keepItem != null) keepItem.Checked = on;
             home?.RefreshState();
         }
 

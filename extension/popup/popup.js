@@ -1,6 +1,6 @@
-// Toolbar button popup: the two commands the userscript manager's menu used to offer (show the
-// download toolbar, open the download history) for the current YouTube tab, the Download Manager's
-// state, and a way into the settings.
+// Toolbar button popup: only what the YouTube page can't offer itself. On YouTube it brings back a
+// hidden toolbar, or opens the download history; elsewhere it opens YouTube. Every setting lives in
+// the toolbar's own menu on YouTube.
 // Lucide line icons (ISC license), as in the content script.
 const ICONS = {
   toolbar: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2ZM3 15h18',
@@ -33,10 +33,6 @@ function el(tag, props = {}, ...kids) {
   const lang = YSD_PICK_LANG(settings.lang || 'auto');
   const T = (key, vars) => YSD_TR(lang, key, vars);
   document.documentElement.lang = lang;
-  document.getElementById('version').textContent = chrome.runtime.getManifest().version;
-  const settingsBtn = document.getElementById('settings');
-  settingsBtn.textContent = T('settings');
-  settingsBtn.addEventListener('click', () => chrome.runtime.openOptionsPage());
 
   const main = document.getElementById('main');
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -58,24 +54,13 @@ function el(tag, props = {}, ...kids) {
   }
 
   if (onYouTube) {
-    main.append(
-      el('button', { className: 'item', type: 'button', onclick: () => command('showToolbar') }, icon('toolbar'), el('span', {}, T('menuShowToolbar'))),
-      el('button', { className: 'item', type: 'button', onclick: () => command('openHistory') }, icon('history'), el('span', {}, T('menuOpenHistory'))),
-    );
+    main.append(settings.barHidden
+      ? el('button', { className: 'item', type: 'button', onclick: () => command('showToolbar') }, icon('toolbar'), el('span', {}, T('menuShowToolbar')))
+      : el('button', { className: 'item', type: 'button', onclick: () => command('openHistory') }, icon('history'), el('span', {}, T('menuOpenHistory'))));
   } else {
     main.append(
       el('p', { className: 'note' }, T('popNoYoutube')),
       el('button', { className: 'primary', type: 'button', onclick: () => { chrome.tabs.create({ url: 'https://www.youtube.com/' }); window.close(); } }, T('popOpenYoutube')),
     );
-  }
-
-  // Download Manager app: only mentioned once it has been connected.
-  const dm = await chrome.runtime.sendMessage({ type: 'dmStatus' }).catch(() => null);
-  if (dm?.token) {
-    document.getElementById('dm').hidden = false;
-    document.getElementById('dm-label').textContent = T('dmTitle');
-    const st = document.getElementById('dm-state');
-    st.textContent = dm.running && dm.paired ? T('dmConnectedHint') : T('dmNotRunning');
-    st.classList.toggle('ok', dm.running && dm.paired);
   }
 })();

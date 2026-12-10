@@ -1,5 +1,5 @@
 // Compatibility run of the browser extension in one Chromium-based browser: loads the unpacked extension,
-// then checks its background worker, options page and popup, and on a YouTube video the toolbar, Big Picture
+// then checks its background worker and popup, and on a YouTube video the toolbar, Big Picture
 // with the scroll-to-mini-player switch, picture-in-picture, the download history, the message about the
 // Windows app, the quality list, a thumbnail and a video downloaded in the browser, the preview player, a
 // Short, a playlist and a right-to-left page. Writes one result per area to <out>.json and exits with 1
@@ -273,14 +273,6 @@ async function youtube(page) {
       return `${result.version}, background worker running, loaded with ${result.loadedBy}`;
     });
 
-    await area('options-page', async () => {
-      const p = await openPage(`chrome-extension://${EXT_ID}/options/options.html`);
-      if (!(await until(p, `document.querySelector('select') && document.body.innerText.length > 50`))) throw new Error('the options page stays empty');
-      const s = await ev(p, `return { selects: document.querySelectorAll('select').length, status: (document.querySelector('.pill, #status, [data-status]')?.innerText || '').trim() };`);
-      await send('Target.closeTarget', { targetId: p.targetId });
-      return `${s.selects} choices, status "${s.status}"`;
-    });
-
     await area('popup', async () => {
       const p = await openPage(`chrome-extension://${EXT_ID}/popup/popup.html`);
       if (!(await until(p, `document.body && document.body.innerText.trim().length > 10`))) throw new Error('the popup stays empty');
@@ -424,7 +416,7 @@ async function youtube(page) {
     await area('app-connection', async () => {
       if (!APP) return 'skip: the Windows app is not part of this run';
       // Running: the extension connected by itself when it was installed.
-      const o = await openPage(`chrome-extension://${EXT_ID}/options/options.html`);
+      const o = await openPage(`chrome-extension://${EXT_ID}/popup/popup.html`); // any extension page can read its storage
       let token = '';
       for (let i = 0; i < 30 && !token; i++) {
         await sleep(500);

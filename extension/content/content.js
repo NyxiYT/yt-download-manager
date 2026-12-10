@@ -8,7 +8,7 @@
   // What a userscript manager used to provide, on standard extension APIs:
   // - settings, history and the Download Manager connection live in chrome.storage.local. They are read
   //   once here so the rest of the code reads them synchronously, and are kept in sync with other tabs,
-  //   the popup and the options page;
+  //   and the popup;
   // - requests to other sites go through the service worker, which holds the host permissions;
   // - YouTube's own page scripts are reached through content/page-bridge.js, which runs in the page.
   // After the extension is reloaded or updated, this copy stays in pages that were already open but
@@ -162,7 +162,6 @@
     image: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2ZM7 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M0 0m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21',
     captions: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2ZM7 15h4m4 0h2M7 11h2m4 0h4',
     camera: 'M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4zM9 13a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
-    moon: 'M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401',
     focus: 'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2',
     home: 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
     pip: 'M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4M14 13h6a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-3a2 2 0 0 1 2 -2Z',
@@ -3564,7 +3563,6 @@ onmessage = async ({ data: m }) => {
   function viewMenu() {
     const v = mainVideo();
     return [
-      mItem({ label: t('themeDark'), iconName: 'moon', toggle: isDark(), onClick: () => setYtTheme(isDark() ? 'light' : 'dark') }),
       mItem({ label: t('focusMode'), iconName: 'focus', toggle: focusOn, stay: true, onClick: () => setFocus(!focusOn) }),
       document.pictureInPictureEnabled ? mItem({ label: t('pip'), iconName: 'pip', toggle: pipOn(), onClick: togglePip }) : null,
       mItem({ label: t('loop'), iconName: 'repeat', toggle: !!v?.loop, stay: true, onClick: toggleLoop }),
@@ -4481,7 +4479,6 @@ onmessage = async ({ data: m }) => {
   function updateBarStates() {
     if (!bar) return;
     const v = mainVideo();
-    setBtn(btns.moon, isDark(), t(isDark() ? 'tipToLight' : 'tipToDark'));
     setBtn(btns.focus, focusOn, t(focusOn ? 'tipFocusOff' : 'tipFocusOn'));
     setBtn(btns.pip, pipOn(), t(pipOn() ? 'tipPipOff' : 'pip'));
     setBtn(btns.loop, !!v?.loop, t(v?.loop ? 'tipLoopOff' : 'loop'));
@@ -4507,11 +4504,10 @@ onmessage = async ({ data: m }) => {
     const hide = barBtn('close', t('hideToolbar'), hideBar, { cls: 'ysd-sm' });
     let right;
     if (mode === 'full') {
-      btns.moon = barBtn('moon', '', () => setYtTheme(isDark() ? 'light' : 'dark'));
       btns.focus = barBtn('focus', '', () => setFocus(!focusOn));
       btns.pip = document.pictureInPictureEnabled ? barBtn('pip', '', togglePip) : null;
       btns.loop = barBtn('repeat', '', toggleLoop);
-      right = [btns.moon, btns.focus, btns.pip, btns.loop, h('span', { class: 'ysd-sep' }), more,
+      right = [btns.focus, btns.pip, btns.loop, h('span', { class: 'ysd-sep' }), more,
         barBtn('help', t('help'), (b) => openPopover(b, helpMenu, 'ysd-menu'), { cls: 'ysd-sm', popup: true }), hide];
     } else {
       right = [barBtn('tune', t('tipView'), (b) => openPopover(b, viewMenu, 'ysd-menu'), { popup: true }), more, hide];
@@ -5509,7 +5505,7 @@ onmessage = async ({ data: m }) => {
     }
   });
 
-  // Settings changed in the options page (or another tab) apply right away.
+  // Settings changed in another tab apply right away.
   onValueChange('settings', (_k, _o, value, remote) => {
     if (!remote || !value) return;
     const lang = settings.lang;

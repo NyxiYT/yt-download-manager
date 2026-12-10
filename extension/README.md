@@ -71,8 +71,8 @@ The extension connects to the app on its own, with nothing to click: when it is 
 browser starts, and whenever a YouTube tab finds the app running. The app recognizes the extension by
 its ID, which the `key` in `manifest.json` fixes (`cgjpjebkpfjhaedhimgenbemfmgmkmjj` wherever the
 folder is loaded from); anything else that asks, including the Tampermonkey script, still needs **Allow**
-in the app's window. To keep downloads in the browser, turn off **Send downloads to the Download
-Manager** in the options.
+in the app's window. To keep downloads in the browser, turn off **Download Manager** in the
+toolbar's ⋮ menu on YouTube, where all the extension's settings are.
 
 The extension talks to the app on `127.0.0.1` through its service worker.
 
@@ -113,15 +113,14 @@ converting never takes processor time from the browser.
 extension/
 ├── manifest.json               Manifest V3
 ├── background/
-│   └── service-worker.js       Requests the page itself can't make, and Download Manager status
+│   └── service-worker.js       Requests the page itself can't make
 ├── content/
 │   ├── content.js              The toolbar, pickers, downloads, history panel, Big Picture
 │   ├── content.css             Its styles, which follow YouTube's light and dark theme
-│   ├── i18n.js                 Interface text in 10 languages, shared with the popup and options page
+│   ├── i18n.js                 Interface text in 10 languages, shared with the popup
 │   ├── page-bridge.js          Runs in YouTube's own page context (see below)
 │   └── vendor/lame.min.js      lamejs 1.2.1, the built-in MP3 encoder (LGPL-3.0)
-├── popup/                      The toolbar button's menu
-├── options/                    The settings page
+├── popup/                      The toolbar button's menu: brings back a hidden toolbar
 ├── assets/
 │   ├── icons/                  16, 32, 48 and 128 px
 │   └── images/logo.png
@@ -136,7 +135,7 @@ Run `python extension-build/convert.py` after changing the userscript.
 
 | Userscript | Extension |
 |---|---|
-| `GM_getValue` / `GM_setValue` / `GM_addValueChangeListener` | `chrome.storage.local` and `chrome.storage.onChanged` (synced between tabs, the popup and the options page) |
+| `GM_getValue` / `GM_setValue` / `GM_addValueChangeListener` | `chrome.storage.local` and `chrome.storage.onChanged` (synced between tabs and the popup) |
 | `GM_xmlhttpRequest` + `@connect` | The page's own `fetch` for YouTube, googlevideo and jsDelivr. Everything else goes through the service worker, which has the host permissions |
 | `GM_addStyle` | `content/content.css`, declared in the manifest |
 | `GM_registerMenuCommand` | The popup behind the toolbar button, which sends commands with `chrome.tabs.sendMessage` |

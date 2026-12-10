@@ -9,9 +9,7 @@
   --divider: rgba(18, 24, 38, .1);
   --accent: #2f6bf0;
   --accent-press: #2457cc;
-  --accent-text: #2558d6;
   --on-accent: #fff;
-  --ok: #178a4c;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -21,8 +19,6 @@
     --text2: #9aa3b5;
     --hover: rgba(233, 237, 245, .08);
     --divider: rgba(233, 237, 245, .1);
-    --accent-text: #7fa6ff;
-    --ok: #4cc38a;
   }
 }
 
@@ -42,9 +38,7 @@ header {
   border-bottom: 1px solid var(--divider);
 }
 header img { border-radius: 6px; }
-header div { display: flex; flex-direction: column; min-width: 0; }
 header b { font-weight: 500; }
-header small { color: var(--text2); font-size: 12px; line-height: 16px; }
 
 main { padding: 8px 0; }
 .item {
@@ -78,37 +72,5 @@ main { padding: 8px 0; }
   transition: background-color .12s;
 }
 .primary:hover, .primary:active { background: var(--accent-press); }
-.primary:focus-visible, .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-#dm {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
-  border-top: 1px solid var(--divider);
-  color: var(--text2);
-  font-size: 13px;
-}
-#dm[hidden] { display: none; }
-/* The app's state: the word, with a dot that is green once connected. */
-.state { display: inline-flex; align-items: center; gap: 8px; }
-.state::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--text2); }
-.state.ok { color: var(--text); }
-.state.ok::before { background: var(--ok); }
-
-footer {
-  display: flex;
-  justify-content: flex-end;
-  padding: 6px 8px 8px;
-  border-top: 1px solid var(--divider);
-}
-.link {
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  color: var(--accent-text);
-  font: 500 13px/18px var(--font);
-  cursor: pointer;
-}
-.link:hover { background: var(--hover); }

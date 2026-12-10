@@ -141,20 +141,16 @@ test('pairing with the app that proves itself', async () => {
 });
 
 test('an app from before the proofs still gets downloads, with the token', async () => {
-  const { send, sent } = load({ app: { proofs: false, tokens: ['tok'] }, ext: { key: null, storage: { dmToken: 'tok' } } });
+  const { send } = load({ app: { proofs: false, tokens: ['tok'] }, ext: { key: null, storage: { dmToken: 'tok' } } });
   const st = await send({ type: 'dmStatus' });
   assert.equal(st.running, true);
   assert.equal(st.paired, true);
-  assert.equal((await send({ type: 'dmClear' })).ok, true);
-  assert.equal(sent('/v1/jobs/clear').length, 1);
 });
 
 test('once the app proved itself, one without proofs counts as not running', async () => {
   const { send, sent } = load({ app: { proofs: false, tokens: ['tok'] }, ext: { key: null, storage: { dmToken: 'tok', dmVerified: true } } });
   assert.equal((await send({ type: 'dmStatus' })).running, false);
-  assert.equal((await send({ type: 'dmClear' })).ok, false);
   assert.ok(sent('/v1/hello').every((h) => h.token === ''), 'the token went to it');
-  assert.equal(sent('/v1/jobs/clear').length, 0);
 });
 
 test('with an install key, an app without proofs counts as not running', async () => {
