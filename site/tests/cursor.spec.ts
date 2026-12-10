@@ -86,8 +86,9 @@ for (const width of WIDTHS) {
       test(`install step ${step}`, async ({ page }) => {
         const seen = await watch(page);
         await page.goto('./#install');
-        await page.locator('#install').scrollIntoViewIfNeeded();
-        // the stepper is hydrated when it comes into view; click only once it can answer
+        // the download cards come first, and on phones they fill the screen: scroll to the stepper itself.
+        // It is hydrated when it comes into view; click only once it can answer.
+        await page.locator('#step-tab-1').scrollIntoViewIfNeeded();
         await expect(page.locator('astro-island[component-url*="InstallSteps"]:not([ssr])')).toHaveCount(1, { timeout: 20_000 });
         await page.locator(`#step-tab-${step}`).click();
         await expect(page.locator(`#step-tab-${step}`)).toHaveAttribute('aria-selected', 'true');
