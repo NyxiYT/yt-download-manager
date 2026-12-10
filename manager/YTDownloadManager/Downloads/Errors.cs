@@ -97,8 +97,9 @@ namespace YTDM
         {
             var e = LastError(stderr);
             var all = stderr ?? "";
-            // YouTube's "Sign in to confirm you're not a bot": marked, since a sign-in can get past it (Session.MayHelp).
-            if (Has(e, "not a bot")) return (Cls.Permanent, "errBlocked", new Dictionary<string, object> { ["bot"] = true });
+            // YouTube's "Sign in to confirm you're not a bot" (since December 2026 also "... you're human"): marked,
+            // since a sign-in can get past it (Session.MayHelp).
+            if (Has(e, "not a bot|confirm you.re human")) return (Cls.Permanent, "errBlocked", new Dictionary<string, object> { ["bot"] = true });
             if (Has(e, "HTTP Error 403|403: Forbidden")) return (Cls.Expired, null, null);
             if (Has(e, "HTTP Error 429|Too Many Requests")) return (Cls.RateLimited, null, null);
             if (Has(e, "HTTP Error 5[0-9][0-9]")) return (Cls.Transient, null, null);

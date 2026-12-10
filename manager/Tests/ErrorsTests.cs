@@ -33,6 +33,15 @@ namespace YTDM.Tests
             Assert.AreEqual("errBlocked", k);
         }
 
+        [TestMethod]
+        public void BotCheckAsConfirmYoureHuman()
+        {
+            var (c, k, x) = Errors.Classify("ERROR: [youtube] aqz-KE-bpKQ: Sign in to confirm you’re human. Use --cookies-from-browser or --cookies for the authentication.");
+            Assert.AreEqual(Cls.Permanent, c);
+            Assert.AreEqual("errBlocked", k);
+            Assert.AreEqual(true, x["bot"]);
+        }
+
         // Only the last ERROR line decides: a warning about a 429 earlier doesn't make a 503 a rate limit.
         [TestMethod]
         public void LastErrorLineDecides()

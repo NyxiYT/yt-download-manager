@@ -17,6 +17,11 @@ All notable changes to Tapedeck (called YT Download Manager until 1.14.0) are li
   the download folder and Start with Windows are in its window.
 - The app's window is about 110 px shorter: the download folder and the browser share one card.
 
+### Fixed
+
+- YouTube's newer bot check ("Sign in to confirm you're human") showed yt-dlp's raw message. It now gets the
+  same clear message as "confirm you're not a bot", and the same sign-in retry.
+
 ## [1.13.5] - 2026-12-07
 
 ### Added
