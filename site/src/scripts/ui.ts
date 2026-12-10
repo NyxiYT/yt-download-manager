@@ -60,10 +60,10 @@ document.addEventListener('click', async (e) => {
   setTimeout(() => { btn.removeAttribute('data-done'); if (status) status.textContent = ''; }, 1800);
 });
 
-// ---------- download buttons: the arrow becomes a check when the download starts (the link itself downloads) ----------
+// ---------- download buttons: the icon becomes a check when the download starts (the link itself downloads) ----------
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest<HTMLElement>('[data-download]');
-  if (!a || !$('.ai-download', a)) return;
+  if (!a || !$('.ai-download, .ai-cassette', a)) return;
   a.setAttribute('data-done', '');
   setTimeout(() => a.removeAttribute('data-done'), 2200);
 });

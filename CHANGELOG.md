@@ -16,6 +16,7 @@ All notable changes to Tapedeck (called YT Download Manager until 1.14.0) are li
   page and the moon button are gone (the theme is under ⋮ > Appearance). The app's tray menu has Open and Exit;
   the download folder and Start with Windows are in its window.
 - The app's window is about 110 px shorter: the download folder and the browser share one card.
+- The website's Download buttons show the app's cassette, filled, instead of an arrow.
 
 ### Fixed
 

@@ -6,6 +6,8 @@ const svg = (name: string, body: string) =>
 
 export const AI = {
   download: svg('download', '<path class="m-drop" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M5 19.5h14"/><path class="m-done" pathLength="1" d="m7.5 12 3 3 6-6.5"/>'),
+  // The app's cassette, filled (reels and foot cut out), on the buttons that download the app.
+  cassette: svg('cassette', '<path class="m-body" fill="currentColor" stroke="none" fill-rule="evenodd" d="M4.75 4.25h14.5a3 3 0 0 1 3 3v9.5a3 3 0 0 1-3 3H4.75a3 3 0 0 1-3-3v-9.5a3 3 0 0 1 3-3ZM6.1 11a2.4 2.4 0 1 0 4.8 0 2.4 2.4 0 1 0-4.8 0Zm7 0a2.4 2.4 0 1 0 4.8 0 2.4 2.4 0 1 0-4.8 0ZM7.2 18.25l1.4-2.5h6.8l1.4 2.5Z"/><path class="m-done" pathLength="1" d="m7.5 12 3 3 6-6.5"/>'),
   camera: svg('camera', '<path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.5-2h6l1.5 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><circle class="m-shutter" cx="12" cy="13" r="3.5"/>'),
   music: svg('music', '<g class="m-bob"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></g>'),
   scissors: svg('scissors', '<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path class="m-blade-a" d="M8 8.5 19 17"/><path class="m-blade-b" d="M8 15.5 19 7"/>'),
