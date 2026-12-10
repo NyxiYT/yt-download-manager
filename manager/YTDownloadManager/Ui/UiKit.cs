@@ -27,7 +27,7 @@ namespace YTDM
         public static readonly Color Text2 = Dark ? Color.FromArgb(0x9A, 0xA3, 0xB5) : Color.FromArgb(0x55, 0x60, 0x70);
         public static readonly Color Border = Dark ? Color.FromArgb(0x2B, 0x30, 0x3A) : Color.FromArgb(0xE2, 0xE4, 0xE8); // Ink at 10%
         public static readonly Color Card = Dark ? Color.FromArgb(0x16, 0x1B, 0x25) : Color.White;
-        public static readonly Color Ok = Dark ? Color.FromArgb(0x6C, 0xCB, 0x5F) : Color.FromArgb(0x0F, 0x7B, 0x0F);
+        public static readonly Color Ok = Dark ? Color.FromArgb(0x4C, 0xC3, 0x8A) : Color.FromArgb(0x17, 0x8A, 0x4C); // the "Connected" dot
         public static readonly Color Bad = Dark ? Color.FromArgb(0xFF, 0x99, 0xA4) : Color.FromArgb(0xC4, 0x2B, 0x1C); // real failures only
         public static readonly Color Warn = Dark ? Color.FromArgb(0xF5, 0xB0, 0x41) : Color.FromArgb(0x9D, 0x5D, 0x00);
         // Fields and secondary buttons in dark mode, and the edge of a field.
@@ -292,7 +292,7 @@ namespace YTDM
         }
     }
 
-    // A status badge: a colored dot and a word on a lightly tinted pill ("Connected"). The dot is the state, so no halo.
+    // A status badge ("Connected"): the word in the text colour on a quiet neutral chip; only the dot carries the state.
     sealed class Pill : Control
     {
         Color color = Ui.Text2;
@@ -321,13 +321,13 @@ namespace YTDM
             var back = Parent?.BackColor ?? Ui.Back;
             g.Clear(back);
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            using (var p = Draw.Round(new RectangleF(0, 0, Width - 1, Height - 1), (Height - 1) / 2f))
-            using (var b = new SolidBrush(Draw.Mix(back, color, Ui.Dark ? 0.16 : 0.12)))
+            using (var p = Draw.Round(new RectangleF(0, 0, Width - 1, Height - 1), Ui.S(6)))
+            using (var b = new SolidBrush(Draw.Mix(back, Ui.Text, Ui.Dark ? 0.07 : 0.05)))
                 g.FillPath(b, p);
             float d = Ui.S(8), x = Ui.S(12), y = (Height - d) / 2f;
             using (var dot = new SolidBrush(color)) g.FillEllipse(dot, x, y, d, d);
             var r = new Rectangle(Ui.S(26), 0, Width - Ui.S(26), Height);
-            TextRenderer.DrawText(g, Text, Font, r, color, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
+            TextRenderer.DrawText(g, Text, Font, r, Ui.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
         }
     }
 

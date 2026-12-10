@@ -13,7 +13,8 @@
   --knob: #fff;
   --knob-shadow: 0 1px 2px rgba(18, 24, 38, .3);
   --track: rgba(18, 24, 38, .2);
-  --ok: #0f7b0f;
+  --ok: #178a4c;
+  --chip: #f2f3f5;
   --wait: #a35a00;
   --field: #fff;
   --field-hover: #f4f5f7;
@@ -32,7 +33,8 @@
     --hover: rgba(233, 237, 245, .08);
     --knob-shadow: 0 1px 2px rgba(0, 0, 0, .4);
     --track: rgba(233, 237, 245, .22);
-    --ok: #6ccb5f;
+    --ok: #4cc38a;
+    --chip: #1f2531;
     --wait: #f2b84b;
     --field: #0f131b;
     --field-hover: #232b3a;
@@ -89,7 +91,7 @@ h2 {
 .row[hidden] { display: none; }
 .hint { margin: 6px 0 8px; color: var(--text2); font-size: 13px; line-height: 19px; }
 .muted { color: var(--text2); }
-/* Connection status: a dot and a word on a tinted pill. */
+/* Connection status: the word in the text colour on a quiet chip; only the dot carries the state. */
 .pill {
   --c: var(--text2);
   display: inline-flex;
@@ -98,8 +100,8 @@ h2 {
   height: 28px;
   padding: 0 12px 0 10px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--c) 14%, transparent);
-  color: var(--c);
+  background: var(--chip);
+  color: var(--text);
   font-weight: 500;
 }
 .pill::before {

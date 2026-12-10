@@ -11,7 +11,7 @@
   --accent-press: #2457cc;
   --accent-text: #2558d6;
   --on-accent: #fff;
-  --ok: #0f7b0f;
+  --ok: #178a4c;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -22,7 +22,7 @@
     --hover: rgba(233, 237, 245, .08);
     --divider: rgba(233, 237, 245, .1);
     --accent-text: #7fa6ff;
-    --ok: #6ccb5f;
+    --ok: #4cc38a;
   }
 }
 
@@ -90,7 +90,11 @@ main { padding: 8px 0; }
   font-size: 13px;
 }
 #dm[hidden] { display: none; }
-.state.ok { color: var(--ok); }
+/* The app's state: the word, with a dot that is green once connected. */
+.state { display: inline-flex; align-items: center; gap: 8px; }
+.state::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--text2); }
+.state.ok { color: var(--text); }
+.state.ok::before { background: var(--ok); }
 
 footer {
   display: flex;
