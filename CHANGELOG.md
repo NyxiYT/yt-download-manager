@@ -17,6 +17,8 @@ All notable changes to Tapedeck (called YT Download Manager until 1.14.0) are li
   the download folder and Start with Windows are in its window.
 - The app's window is about 110 px shorter: the download folder and the browser share one card.
 - The website's Download buttons, in the menu bar, the page and the footer, show the app's cassette, filled.
+- The website's setup section starts with three download cards: Windows 64-bit (recommended), Windows 32-bit,
+  and the extension on its own, each naming its file.
 
 ### Fixed
 

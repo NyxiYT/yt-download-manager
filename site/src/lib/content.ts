@@ -4,7 +4,8 @@
 export const REPO = 'https://github.com/NyxiYT/yt-download-manager';
 export const RELEASES = `${REPO}/releases/latest`;
 export const DOWNLOAD_X64 = `${RELEASES}/download/YTDownloadManager-Setup-x64.exe`;
-export const EXTENSION_ZIP = `${RELEASES}/download/YTStandaloneDownloader-Extension.zip`;
+export const DOWNLOAD_X86 = `${RELEASES}/download/YTDownloadManager-Setup-x86.exe`;
+export const EXTENSION_ZIP =`${RELEASES}/download/YTStandaloneDownloader-Extension.zip`;
 export const GUIDE = `${REPO}#install`;
 export const LINUX_GUIDE = `${REPO}#linux`;
 export const CHANGELOG = `${REPO}/blob/main/CHANGELOG.md`;
@@ -107,6 +108,13 @@ export const oldWay = {
 
 export const install = {
   title: 'Set up in three steps.',
+  cards: [
+    { title: 'Windows, 64-bit', text: 'Most Windows PCs, including Windows on ARM.', file: 'YTDownloadManager-Setup-x64.exe', href: DOWNLOAD_X64, recommended: true },
+    { title: 'Windows, 32-bit', text: 'Older PCs with 32-bit Windows.', file: 'YTDownloadManager-Setup-x86.exe', href: DOWNLOAD_X86, recommended: false },
+    { title: 'Extension only', text: 'Linux, or without the app. Up to 1080p.', file: 'YTStandaloneDownloader-Extension.zip', href: EXTENSION_ZIP, recommended: false },
+  ],
+  recommended: 'Recommended',
+  download: 'Download',
   steps: [
     { n: 1, title: 'Download', text: 'Open the installer. If Windows warns you, click More info, then Run anyway.', loop: '0:07' },
     { n: 2, title: 'Install', text: 'Click Install, then Open. No admin rights needed.', loop: '0:08' },
