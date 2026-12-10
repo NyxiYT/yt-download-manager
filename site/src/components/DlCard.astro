@@ -1,0 +1,13 @@
+---
+import { cassette } from '../lib/icons';
+interface Props { title: string; text: string; file: string; href: string; recommended?: boolean; id?: string }
+const { title, text, file, href, recommended = false, id } = Astro.props;
+---
+<div class="dl-card" id={id}>
+  <div class="dl-label">
+    <div class="top"><span class="h3">{title}</span>{recommended && <span class="tag">Recommended</span>}</div>
+    <p>{text}</p>
+    <span class="mono">{file}</span>
+  </div>
+  <a class="btn btn-primary" href={href}><Fragment set:html={cassette} />Download<span class="sr"> {title}</span></a>
+</div>
