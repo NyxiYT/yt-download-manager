@@ -255,12 +255,12 @@ namespace YTDM
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             MinimumSize = MaximumSize = new Size(width, 0);
-            Padding = new Padding(Ui.S(16), Ui.S(12), Ui.S(16), Ui.S(14));
-            Margin = new Padding(0, 0, 0, Ui.S(12));
+            Padding = new Padding(Ui.S(16), Ui.S(10), Ui.S(16), Ui.S(10));
+            Margin = new Padding(0, 0, 0, Ui.S(8));
             BackColor = Ui.Card;
             Inner = width - Padding.Horizontal;
             if (title != null)
-                Controls.Add(new Label { Text = title, AutoSize = true, Font = Ui.Small, ForeColor = Ui.Text2, Margin = new Padding(0, 0, 0, Ui.S(6)), UseMnemonic = false });
+                Controls.Add(new Label { Text = title, AutoSize = true, Font = Ui.Small, ForeColor = Ui.Text2, Margin = new Padding(0, 0, 0, Ui.S(4)), UseMnemonic = false });
         }
 
         // A row with text on the left and a control on the right.

@@ -6,8 +6,8 @@ using System.Windows.Forms;
 
 namespace YTDM
 {
-    // The app's window (Start menu, tray): where files go, whether a browser is connected, and its few
-    // settings (start with Windows, language). Each part sits on its own card.
+    // The app's window (Start menu, tray): where files go and whether a browser is connected (one card),
+    // then its few settings (another). Kept short: each row is a label with its control on the right.
     sealed class HomeForm : Form
     {
         readonly App app;
@@ -34,9 +34,9 @@ namespace YTDM
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             int w = Ui.S(400);
 
-            var flow = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Padding = new Padding(Ui.S(20), Ui.S(18), Ui.S(20), Ui.S(14)) };
+            var flow = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Padding = new Padding(Ui.S(20), Ui.S(16), Ui.S(20), Ui.S(12)) };
 
-            var head = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, Margin = new Padding(0, 0, 0, Ui.S(16)) };
+            var head = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, Margin = new Padding(0, 0, 0, Ui.S(12)) };
             head.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, Ui.S(60)));
             head.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             var logo = new PictureBox { Image = Ui.AppBitmap(48), SizeMode = PictureBoxSizeMode.Zoom, Size = new Size(Ui.S(48), Ui.S(48)), Margin = new Padding(0) };
@@ -70,19 +70,17 @@ namespace YTDM
             retry.Visible = false;
             flow.Controls.Add(retry);
 
-            var save = new Card(w, S.T("HomeSaving"));
-            folderPath = new Label { AutoSize = true, MaximumSize = new Size(save.Inner, 0), ForeColor = Ui.Text, Margin = new Padding(0, 0, 0, Ui.S(10)), UseMnemonic = false };
-            save.Controls.Add(folderPath);
+            // Where files go (the folder, with Open and Change beside the label) and the browser's state.
+            var br = new Card(w);
             var fb = new FlowLayoutPanel { FlowDirection = FlowDirection.LeftToRight, AutoSize = true, WrapContents = false, Margin = new Padding(0) };
-            fb.ControlAdded += (s, e) => e.Control.Margin = new Padding(0, 0, Ui.S(8), 0);
+            fb.ControlAdded += (s, e) => e.Control.Margin = new Padding(fb.Controls.Count > 1 ? Ui.S(8) : 0, 0, 0, 0);
             fb.Controls.Add(Ui.Button(S.T("Open"), (s, e) => app.OpenFolder()));
             fb.Controls.Add(Ui.Button(S.T("Change"), async (s, e) => { await app.ChooseFolder(); RefreshState(); }));
-            save.Controls.Add(fb);
-            flow.Controls.Add(save);
-
-            var br = new Card(w, S.T("HomeBrowser"));
-            browser = new Pill { Margin = new Padding(0, Ui.S(2), 0, 0) };
-            br.Controls.Add(browser);
+            br.Line(S.T("HomeSaving"), fb);
+            folderPath = new Label { AutoSize = true, MaximumSize = new Size(br.Inner, 0), ForeColor = Ui.Text2, Margin = new Padding(0, Ui.S(2), 0, 0), UseMnemonic = false };
+            br.Controls.Add(folderPath);
+            browser = new Pill();
+            br.Line(S.T("HomeBrowser"), browser, true);
             // The extension can't be added from outside the browser: open its extensions page with the
             // folder path ready on the clipboard.
             add = Ui.Button(S.T("HomeAdd"), (s, e) =>
@@ -91,7 +89,7 @@ namespace YTDM
                 ExtensionHelp.OpenExtensionsPage();
                 addHint.Visible = true;
             }, true);
-            add.Margin = new Padding(0, Ui.S(12), 0, 0);
+            add.Margin = new Padding(0, Ui.S(8), 0, 0);
             br.Controls.Add(add);
             addHint = new Label { Text = S.T("HomeAddHint"), AutoSize = true, MaximumSize = new Size(br.Inner, 0), ForeColor = Ui.Text2, Font = Ui.Small, Margin = new Padding(0, Ui.S(8), 0, 0), Visible = false, UseMnemonic = false };
             br.Controls.Add(addHint);
