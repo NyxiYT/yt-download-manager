@@ -1,5 +1,8 @@
-// Fade-up on scroll. Blocks are found by selector, so pages need no markup for it. When a block and something
-// inside it both match, only the inner ones animate, which gives rows and cards their stagger.
+// Page motion: inertia scrolling (Lenis) and reveals on scroll. Blocks are found by selector, so pages need no
+// markup. When a block and something inside it both match, only the inner ones animate, which staggers rows and
+// cards. Pictures and cards "pop" (scale with a small overshoot); text fades up.
+import Lenis from 'lenis';
+
 const SELECTORS = [
   '.hero-text > *', '.hero-shot',
   '.section > .wrap > *', '.section > :not(.wrap)', '.stack > *', '.rows > .row', '.shelf > *',
@@ -7,19 +10,33 @@ const SELECTORS = [
   '.side', '.group > *', '.group > div > *', '.release', '.faq > details', '.fixes tr', '.repair > *', '.shots > *',
   '.policy > *', '.pledge', '.dl-card',
 ].join(',');
+const POP = '.tray, .td-wrap, .dl-card, .shelf > *, .pledge, .shots > *';
 
-export function initReveal() {
+export function initMotion() {
   (window as unknown as { __reveal: boolean }).__reveal = true;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const lenis = new Lenis({
+    autoRaf: true,
+    lerp: 0.085,
+    wheelMultiplier: 0.9,
+    anchors: { offset: -88 },
+    // Lists and panels that scroll on their own keep native scrolling.
+    prevent: (node) => !!node.closest('[data-lenis-prevent], .td-pop, .table-scroll, pre, .code'),
+  });
+  // Same-page hash links from scripts (Features side list, Help deep links) still land smoothly.
+  addEventListener('hashchange', () => { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) lenis.scrollTo(t, { offset: -88 }); });
+
   if (!document.documentElement.classList.contains('reveal-on')) return;
   const all = [...document.querySelectorAll<HTMLElement>(`main :is(${SELECTORS})`)];
   const items = all.filter((el) => !all.some((o) => o !== el && el.contains(o)));
   const io = new IntersectionObserver((entries) => {
     entries.filter((e) => e.isIntersecting).forEach((e, i) => {
       const el = e.target as HTMLElement;
-      el.style.setProperty('--reveal-delay', `${Math.min(i, 6) * 70}ms`);
+      el.style.setProperty('--reveal-delay', `${Math.min(i, 7) * 85}ms`);
       el.classList.add('in');
       io.unobserve(el);
     });
-  }, { rootMargin: '0px 0px -6% 0px' });
-  items.forEach((el) => { el.dataset.reveal = ''; io.observe(el); });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  items.forEach((el) => { el.dataset.reveal = el.matches(POP) ? 'pop' : 'up'; io.observe(el); });
 }
