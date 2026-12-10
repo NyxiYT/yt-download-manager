@@ -88,7 +88,7 @@ YT Download Manager has two parts that work together:
 - **Picture-in-picture for Shorts.** Watch Shorts in a small window on top of your other windows. Scroll or
   use the arrow keys to go to the next Short. The window keeps the video's shape when you resize it.
 - **Back and forward through Shorts.** Going back shows the Shorts you already watched, in order.
-- **Loop and theme.** Repeat a video, or switch YouTube between light and dark with one click.
+- **Loop and theme.** Repeat a video, or switch YouTube between light and dark from the toolbar's ⋮ menu.
 - **10 languages.** The extension and the app speak English, German, Spanish, French, Italian, Portuguese, Polish,
   Russian, Japanese and Chinese.
 
@@ -259,10 +259,10 @@ a ring around the clock fills up to show the progress.
 
 - **Download folder:** open the app (double-click its icon in the system tray, next to the clock) and click
   **Change…** under "Saving to". You can also click **Change** at the bottom of the download history.
-- **Extension settings:** right-click the extension's icon in the browser toolbar and choose **Options**.
-  There you can change the language, hide the toolbar, and more.
+- **Extension settings:** click ⋮ at the right end of the toolbar under a video. There you can change the
+  theme, the language and the download folder, and connect the Download Manager.
 
-![The extension's settings](docs/images/settings.png)
+![The toolbar's ⋮ menu](docs/images/settings.png)
 
 ## System requirements and compatibility
 
