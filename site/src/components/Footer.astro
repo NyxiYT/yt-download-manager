@@ -42,11 +42,11 @@ const cols: [string, [string, string][]][] = [
     root.dataset.theme = choice === 'system' ? (dark.matches ? 'night' : 'light') : choice;
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === choice)));
   };
-  const saved = () => { try { return localStorage.getItem('theme') || 'system'; } catch { return 'system'; } };
+  const saved = () => { try { return localStorage.getItem('theme-choice') || 'system'; } catch { return 'system'; } };
   apply(saved());
   buttons.forEach((b) => b.addEventListener('click', () => {
     const choice = b.dataset.themeSet!;
-    try { choice === 'system' ? localStorage.removeItem('theme') : localStorage.setItem('theme', choice); } catch {}
+    try { choice === 'system' ? localStorage.removeItem('theme-choice') : localStorage.setItem('theme-choice', choice); } catch {}
     apply(choice);
   }));
   dark.addEventListener('change', () => { if (saved() === 'system') apply('system'); });

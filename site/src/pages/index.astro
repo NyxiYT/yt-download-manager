@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Shot from '../components/Shot.astro';
 import DlCard from '../components/DlCard.astro';
+import ToolbarDemo from '../components/ToolbarDemo.astro';
 import { DOWNLOAD_X64 } from '../lib/content';
 import { cassette } from '../lib/icons';
 import { latestRelease } from '../lib/release';
@@ -81,7 +82,7 @@ const rows = [
         <h2 class="h2">Try the toolbar</h2>
         <p class="small muted">This is the real toolbar. Pick a format and press Download.</p>
       </div>
-      <Shot name="Home-Download-audio" alt="The Download audio panel over the video: MP3 at 320 kb/s with cover art, the full length" sizes="(max-width: 1296px) 100vw, 1200px" />
+      <ToolbarDemo />
     </div>
   </section>
 
