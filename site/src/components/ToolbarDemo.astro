@@ -139,6 +139,13 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
           <span class="td-clock" data-clock>0:00 / 0:00</span>
           <input class="td-seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek" data-seek />
         </div>
+        <!-- The extension's cover while the video plays in picture-in-picture (#ysd-pipcover). -->
+        <div class="td-pipcover" role="status" data-pipcover hidden>
+          <Fragment set:html={ic('pip', 'td-pip-icon')} />
+          <b>Playing in picture-in-picture</b>
+          <span class="td-pip-hint">The video keeps playing in a small window that stays on top of your other windows, even when you switch tabs.</span>
+          <button class="td-primary" type="button" data-pip-back><Fragment set:html={ic('pip')} /><span>Play here again</span></button>
+        </div>
       </div>
 
       <div class="td-bar" role="toolbar" aria-label="Download toolbar">
@@ -635,6 +642,10 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     const pip = q('[data-pip]');
     if (!document.pictureInPictureEnabled) pip.hidden = true;
     pip.addEventListener('click', () => (document.pictureInPictureElement ? document.exitPictureInPicture() : v.requestPictureInPicture()).catch(() => {}));
+    const cover = q('[data-pipcover]');
+    v.addEventListener('enterpictureinpicture', () => { cover.hidden = false; pip.classList.add('td-on'); });
+    v.addEventListener('leavepictureinpicture', () => { cover.hidden = true; pip.classList.remove('td-on'); });
+    q('[data-pip-back]').addEventListener('click', () => { document.exitPictureInPicture().catch(() => {}); });
 
     paint();
   }
@@ -696,6 +707,17 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     opacity: 0; transition: opacity 0.12s var(--t-ease);
   }
   .td-player:hover .td-ctl, .td-ctl:focus-within { opacity: 1; }
+  .td-pipcover {
+    position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: calc(12 * var(--u)); padding: calc(40 * var(--u)); border-radius: calc(12 * var(--u));
+    background: #0f131b; color: #e9edf5; text-align: center; font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u));
+    animation: td-fade 0.3s var(--t-ease);
+  }
+  @keyframes td-fade { from { opacity: 0; } }
+  .td-stage .td-pip-icon { width: calc(40 * var(--u)); height: calc(40 * var(--u)); opacity: 0.8; }
+  .td-pipcover b { font-size: calc(20 * var(--u)); line-height: 1.3; font-weight: 500; }
+  .td-pip-hint { max-width: calc(440 * var(--u)); color: #9aa3b5; line-height: 1.45; }
+  .td-pipcover .td-primary { flex: none; margin: calc(6 * var(--u)) 0 0; }
   .td-ctl .td-ibtn { color: #e9edf5; }
   .td-ctl .td-ibtn:hover { background: rgb(233 237 245 / 0.12); }
   .td-play svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
@@ -736,7 +758,7 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
 
   /* ---------- panels (.ysd-pop) ---------- */
   .td-pop {
-    position: absolute; left: calc(var(--x) * var(--u)); bottom: calc(40.3 * var(--u)); z-index: 2;
+    position: absolute; left: calc(var(--x) * var(--u)); bottom: calc(50 * var(--u)); z-index: 2; /* 8 px clear of the button */
     width: calc(340 * var(--u)); max-height: calc(560 * var(--u)); overflow-x: hidden; overflow-y: auto;
     background: var(--raised); border-radius: calc(14 * var(--u)); box-shadow: var(--t-shadow);
   }

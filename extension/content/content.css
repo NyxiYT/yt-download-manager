@@ -176,6 +176,8 @@ html[dark]{--ysd-text:#e9edf5;--ysd-text2:#9aa3b5;--ysd-hover:rgba(233,237,245,.
 .ysd-secondary:hover{background:var(--ysd-hover)}
 .ysd-secondary:focus-visible,.ysd-textbtn:focus-visible,.ysd-link:focus-visible,.ysd-mini:focus-visible,.ysd-seg button:focus-visible,.ysd-toast button:focus-visible,#ysd-back:focus-visible{outline:2px solid var(--ysd-accent);outline-offset:1px}
 .ysd-thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--ysd-field)}
+.ysd-thumb.ysd-shot{object-fit:contain}
+.ysd-msg[hidden]{display:none}
 .ysd-thumb.ysd-tall{width:auto;height:240px;aspect-ratio:9/16;margin:0 auto}
 .ysd-spin{width:16px;height:16px;flex:none;border:2px solid var(--ysd-track);border-top-color:var(--ysd-accent);border-radius:50%;animation:ysd-rot .8s linear infinite}
 @keyframes ysd-rot{to{transform:rotate(360deg)}}

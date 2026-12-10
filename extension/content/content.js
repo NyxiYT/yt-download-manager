@@ -2425,10 +2425,9 @@ onmessage = async ({ data: m }) => {
     const stamp = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(pad2).join('-');
     const info = liteInfo();
     if (dmOn()) {
-      dmSaveShot(c, `${safeName(info.title)} ${stamp}.png`, { vid: info.vid, title: info.title, author: info.author, format: 'PNG', quality: `${c.width}x${c.height}` });
-      return;
+      return dmSaveShot(c, `${safeName(info.title)} ${stamp}.png`, { vid: info.vid, title: info.title, author: info.author, format: 'PNG', quality: `${c.width}x${c.height}` });
     }
-    runJob({ vid: info.vid, title: info.title, author: info.author, format: 'PNG', quality: `${c.width}x${c.height}`, key: null }, async () => {
+    return runJob({ vid: info.vid, title: info.title, author: info.author, format: 'PNG', quality: `${c.width}x${c.height}`, key: null }, async () => {
       const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
       if (!blob) throw new UserError('errFrame');
       return { blob, name: `${safeName(info.title)} ${stamp}.png` };
@@ -3123,6 +3122,14 @@ onmessage = async ({ data: m }) => {
     renderPopover(dir);
   }
 
+  // Layout size, not getBoundingClientRect: while the pop-in animation runs, that is scaled down and the
+  // panel would end up too close to its button. Not offsetHeight either, which rounds.
+  const popSize = () => {
+    const cs = getComputedStyle(pop.el);
+    return { width: parseFloat(cs.width), height: parseFloat(cs.height) };
+  };
+  const POP_GAP = 8; // between a panel and its button
+
   function placePopover() {
     if (!pop.el || !pop.anchor) return;
     // From the Shorts column: beside the button, on the side with room (over the Short otherwise).
@@ -3130,14 +3137,14 @@ onmessage = async ({ data: m }) => {
       const r = pop.anchor.getBoundingClientRect();
       pop.el.style.maxHeight = `${innerHeight - 16}px`;
       pop.el.style.width = '';
-      let m = pop.el.getBoundingClientRect();
+      let m = popSize();
       const roomRight = innerWidth - r.right - 20;
       const roomLeft = r.left - 20;
       const right = roomRight >= m.width || roomRight >= roomLeft;
       const room = right ? roomRight : roomLeft;
       if (room < m.width && room >= 260) { // narrower rather than over the button
         pop.el.style.width = `${room}px`;
-        m = pop.el.getBoundingClientRect();
+        m = popSize();
       }
       const left = right ? r.right + 12 : r.left - m.width - 12;
       pop.el.style.left = `${clamp(left, 8, Math.max(8, innerWidth - m.width - 8))}px`;
@@ -3145,18 +3152,18 @@ onmessage = async ({ data: m }) => {
       return;
     }
     const r = pop.anchor.getBoundingClientRect();
-    const below = innerHeight - r.bottom - 12;
-    const above = r.top - 12;
+    const below = innerHeight - r.bottom - POP_GAP - 8;
+    const above = r.top - POP_GAP - 8;
     pop.el.style.maxHeight = 'none';
     const need = pop.el.scrollHeight;
     // below if it fits, else above if it fits, else whichever side has more room
     const flip = need > below && (need <= above || above > below);
     pop.el.style.maxHeight = `${Math.max(160, flip ? above : below)}px`;
-    const m = pop.el.getBoundingClientRect();
+    const m = popSize();
     let left = r.left;
     if (left + m.width > innerWidth - 8) left = r.right - m.width;
     pop.el.style.left = `${clamp(left, 8, Math.max(8, innerWidth - m.width - 8))}px`;
-    pop.el.style.top = `${Math.max(8, flip ? r.top - m.height - 6 : r.bottom + 6)}px`;
+    pop.el.style.top = `${Math.max(8, flip ? r.top - m.height - POP_GAP : r.bottom + POP_GAP)}px`;
   }
 
   function closePopover(force) {
@@ -3265,7 +3272,7 @@ onmessage = async ({ data: m }) => {
     return null;
   }
 
-  function popFoot(summary, run) {
+  function popFoot(summary, run, iconName = 'download', label = t('download')) {
     const btn = h('button', {
       class: 'ysd-primary',
       onclick: () => {
@@ -3273,9 +3280,9 @@ onmessage = async ({ data: m }) => {
         if (!state.pinned || !job) return job && closePopover(true);
         btn.replaceChildren(icon('check', 18), h('span', {}, t('added')));
         btn.disabled = true;
-        setTimeout(() => { if (btn.isConnected) { btn.replaceChildren(icon('download', 18), h('span', {}, t('download'))); btn.disabled = false; } }, 1200);
+        setTimeout(() => { if (btn.isConnected) { btn.replaceChildren(icon(iconName, 18), h('span', {}, label)); btn.disabled = false; } }, 1200);
       },
-    }, icon('download', 18), h('span', {}, t('download')));
+    }, icon(iconName, 18), h('span', {}, label));
     return h('div', { class: 'ysd-pop-foot' }, h('span', { class: 'ysd-pop-sum' }, summary), btn);
   }
 
@@ -3492,6 +3499,62 @@ onmessage = async ({ data: m }) => {
       popFoot(`${SUB_FORMATS[fmt].label} \u00b7 ${opt.label}`, () => startOption(opt, info, { subFormat: fmt })))];
   }
 
+  // The frame as it will be saved, kept up to date while the panel is open: on every seek, and about four
+  // times a second while the video plays. The preview is drawn small, so it costs playback next to nothing.
+  function shotPop() {
+    const canvas = h('canvas', { class: 'ysd-thumb ysd-shot', role: 'img', 'aria-label': t('shotPreview') });
+    const err = h('div', { class: 'ysd-msg ysd-err' });
+    const sum = h('span');
+    const foot = popFoot(sum, takeScreenshot, 'camera', t('shotSave'));
+    const save = foot.querySelector('.ysd-primary');
+    const ctx = canvas.getContext('2d');
+    let shown; // the error on screen ('' for none)
+    let drawnAt = -1;
+    let tainted = null; // checked once: reading pixels back on every frame would stall playback
+    const draw = () => {
+      const v = mainVideo();
+      // Copy-protected video draws black, so it gets a message instead of a black picture.
+      let key = !v?.videoWidth ? 'errNotReady' : v.mediaKeys ? 'errShotDrm' : tainted ? 'errFrame' : '';
+      if (!key) {
+        const dpr = devicePixelRatio || 1;
+        const k = Math.min(1, 308 * dpr / v.videoWidth, 173 * dpr / v.videoHeight); // the box at the screen's resolution
+        const w = Math.max(1, Math.round(v.videoWidth * k));
+        const ht = Math.max(1, Math.round(v.videoHeight * k));
+        if (canvas.width !== w || canvas.height !== ht) Object.assign(canvas, { width: w, height: ht });
+        try {
+          ctx.drawImage(v, 0, 0, w, ht);
+          if (tainted === null) {
+            ctx.getImageData(0, 0, 1, 1); // throws on a canvas the video made unreadable
+            tainted = false;
+          }
+        } catch {
+          tainted = true;
+          key = 'errFrame';
+        }
+        drawnAt = v.currentTime;
+        if (!key) sum.replaceChildren(`PNG \u00b7 ${v.videoWidth}\u00d7${v.videoHeight} \u00b7 ${fmtClock(Math.floor(v.currentTime))}`); // the file name's second
+      }
+      if (key === shown) return;
+      shown = key;
+      if (key) { // no stale or black picture next to the message
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sum.replaceChildren('PNG');
+      }
+      err.replaceChildren(...(key ? [icon('error', 18), h('span', {}, t(key))] : []));
+      err.hidden = !key;
+      save.disabled = !!key;
+    };
+    draw();
+    const v = mainVideo();
+    const timer = setInterval(() => {
+      if (!canvas.isConnected) { clearInterval(timer); v?.removeEventListener('seeked', draw); return; }
+      const cur = mainVideo();
+      if (!cur || cur.currentTime !== drawnAt || shown) draw(); // playing, or a video still loading
+    }, 250);
+    v?.addEventListener('seeked', draw);
+    return [popHead('camera', t('tipShot')), popBody(canvas, err, foot)];
+  }
+
   // Download folder dialog: explains the browser's rule before the native picker opens.
   function folderPop() {
     const st = folderState;
@@ -3553,7 +3616,7 @@ onmessage = async ({ data: m }) => {
       mItem({ label: t('tipThumb'), iconName: 'image', stay: true, onClick: go(thumbPop) }),
       mItem({ label: t('tipSubs'), iconName: 'captions', stay: true, onClick: go(subsPop) }),
       mSep(),
-      mItem({ label: t('tipShot'), iconName: 'camera', onClick: takeScreenshot }),
+      mItem({ label: t('tipShot'), iconName: 'camera', stay: true, onClick: go(shotPop) }),
       ...(shortsBox?.contains(anchor) && shortsBox.classList.contains('ysd-compact') ? [mSep(), // ⋮ had no room: its menu is here
         mItem({ label: t('settings'), iconName: 'tune', stay: true, chevron: true, onClick: () => openPopover(anchor, settingsMenu, 'ysd-menu', { swap: true }) })] : []),
     ];
@@ -4497,7 +4560,7 @@ onmessage = async ({ data: m }) => {
     const left = mode === 'tiny'
       ? [barBtn('download', t('download'), (b) => openPopover(b, downloadMenu, 'ysd-menu'), { cls: 'ysd-labeled', label: t('download'), popup: true })]
       : [picker('video', 'tipVideo', videoPop), picker('music', 'tipAudio', audioPop), picker('image', 'tipThumb', thumbPop),
-        picker('captions', 'tipSubs', subsPop), barBtn('camera', t('tipShot'), () => takeScreenshot())];
+        picker('captions', 'tipSubs', subsPop), picker('camera', 'tipShot', shotPop)];
     const more = barBtn('more', t('settings'), (b) => { openPopover(b, settingsMenu, 'ysd-menu'); if (dmOn()) dmSync(); }, { cls: 'ysd-sm', popup: true });
     btns.more = more;
     const hide = barBtn('close', t('hideToolbar'), hideBar, { cls: 'ysd-sm' });

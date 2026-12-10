@@ -242,6 +242,7 @@
       errClip: 'The selected clip is outside the video.',
       errNotReady: "The video isn't ready yet.",
       errFrame: "Couldn't capture this frame.",
+      shotSave: 'Save', shotPreview: 'The frame that will be saved', errShotDrm: 'This video is copy-protected, so its frames can\u2019t be saved.',
       errFolder: 'No permission for the downloads folder.',
       errMoved: 'The file was moved or deleted.',
       errDecode: "This audio couldn't be converted.",
@@ -366,6 +367,7 @@
       errClip: 'Der gew\u00e4hlte Clip liegt au\u00dferhalb des Videos.',
       errNotReady: 'Das Video ist noch nicht bereit.',
       errFrame: 'Dieses Bild konnte nicht aufgenommen werden.',
+      shotSave: 'Speichern', shotPreview: 'Das Bild, das gespeichert wird', errShotDrm: 'Dieses Video ist kopiergesch\u00fctzt, deshalb k\u00f6nnen keine Bilder daraus gespeichert werden.',
       errFolder: 'Keine Berechtigung f\u00fcr den Download-Ordner.',
       errMoved: 'Die Datei wurde verschoben oder gel\u00f6scht.',
       errDecode: 'Dieses Audio konnte nicht umgewandelt werden.',
@@ -490,6 +492,7 @@
       errClip: 'El clip seleccionado est\u00e1 fuera del v\u00eddeo.',
       errNotReady: 'El v\u00eddeo a\u00fan no est\u00e1 listo.',
       errFrame: 'No se pudo capturar este fotograma.',
+      shotSave: 'Guardar', shotPreview: 'El fotograma que se guardar\u00e1', errShotDrm: 'Este v\u00eddeo est\u00e1 protegido contra copia, as\u00ed que no se pueden guardar sus fotogramas.',
       errFolder: 'Sin permiso para la carpeta de descargas.',
       errMoved: 'El archivo se ha movido o eliminado.',
       errDecode: 'No se pudo convertir este audio.',
@@ -614,6 +617,7 @@
       errClip: "L'extrait choisi est en dehors de la vid\u00e9o.",
       errNotReady: "La vid\u00e9o n'est pas encore pr\u00eate.",
       errFrame: 'Impossible de capturer cette image.',
+      shotSave: 'Enregistrer', shotPreview: 'L\u2019image qui sera enregistr\u00e9e', errShotDrm: 'Cette vid\u00e9o est prot\u00e9g\u00e9e contre la copie : ses images ne peuvent pas \u00eatre enregistr\u00e9es.',
       errFolder: "Pas d'autorisation pour le dossier de t\u00e9l\u00e9chargement.",
       errMoved: 'Le fichier a \u00e9t\u00e9 d\u00e9plac\u00e9 ou supprim\u00e9.',
       errDecode: 'Impossible de convertir cet audio.',
@@ -738,6 +742,7 @@
       errClip: 'La clip selezionata \u00e8 fuori dal video.',
       errNotReady: 'Il video non \u00e8 ancora pronto.',
       errFrame: 'Impossibile catturare questo fotogramma.',
+      shotSave: 'Salva', shotPreview: 'Il fotogramma che verr\u00e0 salvato', errShotDrm: 'Questo video \u00e8 protetto da copia, quindi non si possono salvare i suoi fotogrammi.',
       errFolder: 'Nessuna autorizzazione per la cartella dei download.',
       errMoved: 'Il file \u00e8 stato spostato o eliminato.',
       errDecode: 'Impossibile convertire questo audio.',
@@ -862,6 +867,7 @@
       errClip: 'O clipe selecionado est\u00e1 fora do v\u00eddeo.',
       errNotReady: 'O v\u00eddeo ainda n\u00e3o est\u00e1 pronto.',
       errFrame: 'N\u00e3o foi poss\u00edvel capturar este quadro.',
+      shotSave: 'Salvar', shotPreview: 'O quadro que ser\u00e1 salvo', errShotDrm: 'Este v\u00eddeo \u00e9 protegido contra c\u00f3pia, e seus quadros n\u00e3o podem ser salvos.',
       errFolder: 'Sem permiss\u00e3o para a pasta de downloads.',
       errMoved: 'O arquivo foi movido ou exclu\u00eddo.',
       errDecode: 'N\u00e3o foi poss\u00edvel converter este \u00e1udio.',
@@ -986,6 +992,7 @@
       errClip: 'Wybrany klip wykracza poza film.',
       errNotReady: 'Film nie jest jeszcze gotowy.',
       errFrame: 'Nie uda\u0142o si\u0119 przechwyci\u0107 tej klatki.',
+      shotSave: 'Zapisz', shotPreview: 'Klatka, kt\u00f3ra zostanie zapisana', errShotDrm: 'Ten film jest zabezpieczony przed kopiowaniem, wi\u0119c nie mo\u017cna zapisa\u0107 jego klatek.',
       errFolder: 'Brak uprawnie\u0144 do folderu pobierania.',
       errMoved: 'Plik zosta\u0142 przeniesiony lub usuni\u0119ty.',
       errDecode: 'Nie uda\u0142o si\u0119 przekonwertowa\u0107 tego d\u017awi\u0119ku.',
@@ -1110,6 +1117,7 @@
       errClip: '\u0412\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0439 \u0444\u0440\u0430\u0433\u043c\u0435\u043d\u0442 \u0432\u044b\u0445\u043e\u0434\u0438\u0442 \u0437\u0430 \u043f\u0440\u0435\u0434\u0435\u043b\u044b \u0432\u0438\u0434\u0435\u043e.',
       errNotReady: '\u0412\u0438\u0434\u0435\u043e \u0435\u0449\u0451 \u043d\u0435 \u0433\u043e\u0442\u043e\u0432\u043e.',
       errFrame: '\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0437\u0430\u0445\u0432\u0430\u0442\u0438\u0442\u044c \u044d\u0442\u043e\u0442 \u043a\u0430\u0434\u0440.',
+      shotSave: '\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c', shotPreview: '\u041a\u0430\u0434\u0440, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u0431\u0443\u0434\u0435\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d', errShotDrm: '\u042d\u0442\u043e \u0432\u0438\u0434\u0435\u043e \u0437\u0430\u0449\u0438\u0449\u0435\u043d\u043e \u043e\u0442 \u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f, \u043f\u043e\u044d\u0442\u043e\u043c\u0443 \u0435\u0433\u043e \u043a\u0430\u0434\u0440\u044b \u043d\u0435\u043b\u044c\u0437\u044f \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c.',
       errFolder: '\u041d\u0435\u0442 \u0434\u043e\u0441\u0442\u0443\u043f\u0430 \u043a \u043f\u0430\u043f\u043a\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a.',
       errMoved: '\u0424\u0430\u0439\u043b \u0431\u044b\u043b \u043f\u0435\u0440\u0435\u043c\u0435\u0449\u0451\u043d \u0438\u043b\u0438 \u0443\u0434\u0430\u043b\u0451\u043d.',
       errDecode: '\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043a\u043e\u043d\u0432\u0435\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u044d\u0442\u043e \u0430\u0443\u0434\u0438\u043e.',
@@ -1234,6 +1242,7 @@
       errClip: '\u9078\u629e\u3057\u305f\u30af\u30ea\u30c3\u30d7\u304c\u52d5\u753b\u306e\u7bc4\u56f2\u5916\u3067\u3059\u3002',
       errNotReady: '\u52d5\u753b\u306e\u6e96\u5099\u304c\u3067\u304d\u3066\u3044\u307e\u305b\u3093\u3002',
       errFrame: '\u3053\u306e\u30d5\u30ec\u30fc\u30e0\u3092\u30ad\u30e3\u30d7\u30c1\u30e3\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f\u3002',
+      shotSave: '\u4fdd\u5b58', shotPreview: '\u4fdd\u5b58\u3055\u308c\u308b\u30d5\u30ec\u30fc\u30e0', errShotDrm: '\u3053\u306e\u52d5\u753b\u306f\u30b3\u30d4\u30fc\u4fdd\u8b77\u3055\u308c\u3066\u3044\u308b\u305f\u3081\u3001\u30d5\u30ec\u30fc\u30e0\u3092\u4fdd\u5b58\u3067\u304d\u307e\u305b\u3093\u3002',
       errFolder: '\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u30d5\u30a9\u30eb\u30c0\u3078\u306e\u30a2\u30af\u30bb\u30b9\u8a31\u53ef\u304c\u3042\u308a\u307e\u305b\u3093\u3002',
       errMoved: '\u30d5\u30a1\u30a4\u30eb\u304c\u79fb\u52d5\u307e\u305f\u306f\u524a\u9664\u3055\u308c\u307e\u3057\u305f\u3002',
       errDecode: '\u3053\u306e\u97f3\u58f0\u3092\u5909\u63db\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f\u3002',
@@ -1358,6 +1367,7 @@
       errClip: '\u6240\u9009\u7247\u6bb5\u8d85\u51fa\u4e86\u89c6\u9891\u8303\u56f4\u3002',
       errNotReady: '\u89c6\u9891\u5c1a\u672a\u51c6\u5907\u597d\u3002',
       errFrame: '\u65e0\u6cd5\u622a\u53d6\u6b64\u753b\u9762\u3002',
+      shotSave: '\u4fdd\u5b58', shotPreview: '\u5c06\u8981\u4fdd\u5b58\u7684\u753b\u9762', errShotDrm: '\u6b64\u89c6\u9891\u53d7\u590d\u5236\u4fdd\u62a4\uff0c\u65e0\u6cd5\u4fdd\u5b58\u753b\u9762\u3002',
       errFolder: '\u6ca1\u6709\u4e0b\u8f7d\u6587\u4ef6\u5939\u7684\u6743\u9650\u3002',
       errMoved: '\u6587\u4ef6\u5df2\u88ab\u79fb\u52a8\u6216\u5220\u9664\u3002',
       errDecode: '\u65e0\u6cd5\u8f6c\u6362\u6b64\u97f3\u9891\u3002',
@@ -3230,6 +3240,8 @@ onmessage = async ({ data: m }) => {
     .ysd-secondary:hover{background:var(--ysd-hover)}
     .ysd-secondary:focus-visible,.ysd-textbtn:focus-visible,.ysd-link:focus-visible,.ysd-mini:focus-visible,.ysd-seg button:focus-visible,.ysd-toast button:focus-visible,#ysd-back:focus-visible{outline:2px solid var(--ysd-accent);outline-offset:1px}
     .ysd-thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--ysd-field)}
+    .ysd-thumb.ysd-shot{object-fit:contain}
+    .ysd-msg[hidden]{display:none}
     .ysd-thumb.ysd-tall{width:auto;height:240px;aspect-ratio:9/16;margin:0 auto}
     .ysd-spin{width:16px;height:16px;flex:none;border:2px solid var(--ysd-track);border-top-color:var(--ysd-accent);border-radius:50%;animation:ysd-rot .8s linear infinite}
     @keyframes ysd-rot{to{transform:rotate(360deg)}}
@@ -4025,10 +4037,9 @@ onmessage = async ({ data: m }) => {
     const stamp = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(pad2).join('-');
     const info = liteInfo();
     if (dmOn()) {
-      dmSaveShot(c, `${safeName(info.title)} ${stamp}.png`, { vid: info.vid, title: info.title, author: info.author, format: 'PNG', quality: `${c.width}x${c.height}` });
-      return;
+      return dmSaveShot(c, `${safeName(info.title)} ${stamp}.png`, { vid: info.vid, title: info.title, author: info.author, format: 'PNG', quality: `${c.width}x${c.height}` });
     }
-    runJob({ vid: info.vid, title: info.title, author: info.author, format: 'PNG', quality: `${c.width}x${c.height}`, key: null }, async () => {
+    return runJob({ vid: info.vid, title: info.title, author: info.author, format: 'PNG', quality: `${c.width}x${c.height}`, key: null }, async () => {
       const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
       if (!blob) throw new UserError('errFrame');
       return { blob, name: `${safeName(info.title)} ${stamp}.png` };
@@ -4741,6 +4752,14 @@ onmessage = async ({ data: m }) => {
     renderPopover(dir);
   }
 
+  // Layout size, not getBoundingClientRect: while the pop-in animation runs, that is scaled down and the
+  // panel would end up too close to its button. Not offsetHeight either, which rounds.
+  const popSize = () => {
+    const cs = getComputedStyle(pop.el);
+    return { width: parseFloat(cs.width), height: parseFloat(cs.height) };
+  };
+  const POP_GAP = 8; // between a panel and its button
+
   function placePopover() {
     if (!pop.el || !pop.anchor) return;
     // From the Shorts column: beside the button, on the side with room (over the Short otherwise).
@@ -4748,14 +4767,14 @@ onmessage = async ({ data: m }) => {
       const r = pop.anchor.getBoundingClientRect();
       pop.el.style.maxHeight = `${innerHeight - 16}px`;
       pop.el.style.width = '';
-      let m = pop.el.getBoundingClientRect();
+      let m = popSize();
       const roomRight = innerWidth - r.right - 20;
       const roomLeft = r.left - 20;
       const right = roomRight >= m.width || roomRight >= roomLeft;
       const room = right ? roomRight : roomLeft;
       if (room < m.width && room >= 260) { // narrower rather than over the button
         pop.el.style.width = `${room}px`;
-        m = pop.el.getBoundingClientRect();
+        m = popSize();
       }
       const left = right ? r.right + 12 : r.left - m.width - 12;
       pop.el.style.left = `${clamp(left, 8, Math.max(8, innerWidth - m.width - 8))}px`;
@@ -4763,18 +4782,18 @@ onmessage = async ({ data: m }) => {
       return;
     }
     const r = pop.anchor.getBoundingClientRect();
-    const below = innerHeight - r.bottom - 12;
-    const above = r.top - 12;
+    const below = innerHeight - r.bottom - POP_GAP - 8;
+    const above = r.top - POP_GAP - 8;
     pop.el.style.maxHeight = 'none';
     const need = pop.el.scrollHeight;
     // below if it fits, else above if it fits, else whichever side has more room
     const flip = need > below && (need <= above || above > below);
     pop.el.style.maxHeight = `${Math.max(160, flip ? above : below)}px`;
-    const m = pop.el.getBoundingClientRect();
+    const m = popSize();
     let left = r.left;
     if (left + m.width > innerWidth - 8) left = r.right - m.width;
     pop.el.style.left = `${clamp(left, 8, Math.max(8, innerWidth - m.width - 8))}px`;
-    pop.el.style.top = `${Math.max(8, flip ? r.top - m.height - 6 : r.bottom + 6)}px`;
+    pop.el.style.top = `${Math.max(8, flip ? r.top - m.height - POP_GAP : r.bottom + POP_GAP)}px`;
   }
 
   function closePopover(force) {
@@ -4883,7 +4902,7 @@ onmessage = async ({ data: m }) => {
     return null;
   }
 
-  function popFoot(summary, run) {
+  function popFoot(summary, run, iconName = 'download', label = t('download')) {
     const btn = h('button', {
       class: 'ysd-primary',
       onclick: () => {
@@ -4891,9 +4910,9 @@ onmessage = async ({ data: m }) => {
         if (!state.pinned || !job) return job && closePopover(true);
         btn.replaceChildren(icon('check', 18), h('span', {}, t('added')));
         btn.disabled = true;
-        setTimeout(() => { if (btn.isConnected) { btn.replaceChildren(icon('download', 18), h('span', {}, t('download'))); btn.disabled = false; } }, 1200);
+        setTimeout(() => { if (btn.isConnected) { btn.replaceChildren(icon(iconName, 18), h('span', {}, label)); btn.disabled = false; } }, 1200);
       },
-    }, icon('download', 18), h('span', {}, t('download')));
+    }, icon(iconName, 18), h('span', {}, label));
     return h('div', { class: 'ysd-pop-foot' }, h('span', { class: 'ysd-pop-sum' }, summary), btn);
   }
 
@@ -5110,6 +5129,62 @@ onmessage = async ({ data: m }) => {
       popFoot(`${SUB_FORMATS[fmt].label} \u00b7 ${opt.label}`, () => startOption(opt, info, { subFormat: fmt })))];
   }
 
+  // The frame as it will be saved, kept up to date while the panel is open: on every seek, and about four
+  // times a second while the video plays. The preview is drawn small, so it costs playback next to nothing.
+  function shotPop() {
+    const canvas = h('canvas', { class: 'ysd-thumb ysd-shot', role: 'img', 'aria-label': t('shotPreview') });
+    const err = h('div', { class: 'ysd-msg ysd-err' });
+    const sum = h('span');
+    const foot = popFoot(sum, takeScreenshot, 'camera', t('shotSave'));
+    const save = foot.querySelector('.ysd-primary');
+    const ctx = canvas.getContext('2d');
+    let shown; // the error on screen ('' for none)
+    let drawnAt = -1;
+    let tainted = null; // checked once: reading pixels back on every frame would stall playback
+    const draw = () => {
+      const v = mainVideo();
+      // Copy-protected video draws black, so it gets a message instead of a black picture.
+      let key = !v?.videoWidth ? 'errNotReady' : v.mediaKeys ? 'errShotDrm' : tainted ? 'errFrame' : '';
+      if (!key) {
+        const dpr = devicePixelRatio || 1;
+        const k = Math.min(1, 308 * dpr / v.videoWidth, 173 * dpr / v.videoHeight); // the box at the screen's resolution
+        const w = Math.max(1, Math.round(v.videoWidth * k));
+        const ht = Math.max(1, Math.round(v.videoHeight * k));
+        if (canvas.width !== w || canvas.height !== ht) Object.assign(canvas, { width: w, height: ht });
+        try {
+          ctx.drawImage(v, 0, 0, w, ht);
+          if (tainted === null) {
+            ctx.getImageData(0, 0, 1, 1); // throws on a canvas the video made unreadable
+            tainted = false;
+          }
+        } catch {
+          tainted = true;
+          key = 'errFrame';
+        }
+        drawnAt = v.currentTime;
+        if (!key) sum.replaceChildren(`PNG \u00b7 ${v.videoWidth}\u00d7${v.videoHeight} \u00b7 ${fmtClock(Math.floor(v.currentTime))}`); // the file name's second
+      }
+      if (key === shown) return;
+      shown = key;
+      if (key) { // no stale or black picture next to the message
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sum.replaceChildren('PNG');
+      }
+      err.replaceChildren(...(key ? [icon('error', 18), h('span', {}, t(key))] : []));
+      err.hidden = !key;
+      save.disabled = !!key;
+    };
+    draw();
+    const v = mainVideo();
+    const timer = setInterval(() => {
+      if (!canvas.isConnected) { clearInterval(timer); v?.removeEventListener('seeked', draw); return; }
+      const cur = mainVideo();
+      if (!cur || cur.currentTime !== drawnAt || shown) draw(); // playing, or a video still loading
+    }, 250);
+    v?.addEventListener('seeked', draw);
+    return [popHead('camera', t('tipShot')), popBody(canvas, err, foot)];
+  }
+
   // Download folder dialog: explains the browser's rule before the native picker opens.
   function folderPop() {
     const st = folderState;
@@ -5171,7 +5246,7 @@ onmessage = async ({ data: m }) => {
       mItem({ label: t('tipThumb'), iconName: 'image', stay: true, onClick: go(thumbPop) }),
       mItem({ label: t('tipSubs'), iconName: 'captions', stay: true, onClick: go(subsPop) }),
       mSep(),
-      mItem({ label: t('tipShot'), iconName: 'camera', onClick: takeScreenshot }),
+      mItem({ label: t('tipShot'), iconName: 'camera', stay: true, onClick: go(shotPop) }),
       ...(shortsBox?.contains(anchor) && shortsBox.classList.contains('ysd-compact') ? [mSep(), // ⋮ had no room: its menu is here
         mItem({ label: t('settings'), iconName: 'tune', stay: true, chevron: true, onClick: () => openPopover(anchor, settingsMenu, 'ysd-menu', { swap: true }) })] : []),
     ];
@@ -6113,7 +6188,7 @@ onmessage = async ({ data: m }) => {
     const left = mode === 'tiny'
       ? [barBtn('download', t('download'), (b) => openPopover(b, downloadMenu, 'ysd-menu'), { cls: 'ysd-labeled', label: t('download'), popup: true })]
       : [picker('video', 'tipVideo', videoPop), picker('music', 'tipAudio', audioPop), picker('image', 'tipThumb', thumbPop),
-        picker('captions', 'tipSubs', subsPop), barBtn('camera', t('tipShot'), () => takeScreenshot())];
+        picker('captions', 'tipSubs', subsPop), picker('camera', 'tipShot', shotPop)];
     const more = barBtn('more', t('settings'), (b) => { openPopover(b, settingsMenu, 'ysd-menu'); if (dmOn()) dmSync(); }, { cls: 'ysd-sm', popup: true });
     btns.more = more;
     const hide = barBtn('close', t('hideToolbar'), hideBar, { cls: 'ysd-sm' });
