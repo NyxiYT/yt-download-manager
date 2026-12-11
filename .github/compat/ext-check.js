@@ -355,7 +355,8 @@ async function youtube(page) {
 
     await area('windows-app-message', async () => {
       // Without the Windows app (always on Linux): the settings entry for it says what to expect.
-      await click(yt, '#ysd-bar button[aria-label="More"], #ysd-bar button[aria-label="Settings"], #ysd-bar .ysd-btn[data-pop]:last-of-type');
+      // The ⋮ button is the only small toolbar button that opens a menu; the camera opens a panel too since 1.15.0.
+      await click(yt, '#ysd-bar .ysd-btn.ysd-sm[data-pop]');
       await sleep(600);
       const item = await ev(yt, `const it = [...document.querySelectorAll('.ysd-pop [role="menuitem"], .ysd-pop .ysd-mi, .ysd-pop button')].find((x) => /Tapedeck app|Download Manager/.test(x.innerText)); if (!it) return null; it.click(); return it.innerText.replace(/\\s+/g, ' ').trim();`);
       if (!item) throw new Error('no Tapedeck app entry in the menu');
