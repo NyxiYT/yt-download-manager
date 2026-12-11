@@ -137,7 +137,8 @@ const rows = [
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .hero-meta { margin-top: 24px; }
   .phone-note { display: none; }
-  .hero-shot { width: 100%; }
+  /* Global: the figure is rendered by Shot, outside this page's scope. Without a width it shrinks to the unloaded picture. */
+  .hero :global(.hero-shot) { width: 100%; }
 
   .shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
   .shelf p { margin-top: 15px; }
@@ -145,8 +146,8 @@ const rows = [
   .flow { display: grid; gap: 12px; }
   .flow li { display: flex; gap: 16px; }
   .flow .n { flex: none; width: 10px; font-size: 16px; line-height: 1.6; padding-top: 2px; color: var(--muted); }
-  .parts-shot { width: 380px; }
-  .watch-shot { width: 416px; }
+  :global(.parts-shot) { width: 380px; max-width: 100%; }
+  :global(.watch-shot) { width: 416px; max-width: 100%; }
 
   .pledge { background: var(--plastic); border: 1px solid var(--plastic-rim); border-radius: 24px; padding: 12px; }
   .pledge-label { background: var(--label); border-radius: 14px; padding: 20px 56px 56px; }
@@ -164,7 +165,7 @@ const rows = [
   @media (max-width: 960px) {
     .shelf { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
     .shelf li:last-child { grid-column: 1 / -1; }
-    .parts-shot, .watch-shot { width: 100%; }
+    :global(.parts-shot), :global(.watch-shot) { width: 100%; }
     .pledge-label { padding: 20px 32px 40px; }
     .pledge-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
     .get .dl-card { width: 100%; }
