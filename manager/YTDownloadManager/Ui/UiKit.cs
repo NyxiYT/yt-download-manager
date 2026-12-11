@@ -454,7 +454,21 @@ namespace YTDM
 
         string Current => items.FirstOrDefault(i => i.Key == value).Value ?? "";
 
-        protected override void OnClick(EventArgs e) { Focus(); ShowMenu(); base.OnClick(e); }
+        // A press on the box while its list is open closes the list first (the menu does that before the press
+        // reaches the box); the click that follows must then not open it again.
+        int? closedByPress;
+        bool swallowClick;
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            swallowClick = closedByPress is int t && unchecked(Environment.TickCount - t) < 250;
+            closedByPress = null;
+            base.OnMouseDown(e);
+        }
+        protected override void OnClick(EventArgs e)
+        {
+            if (swallowClick) { swallowClick = false; base.OnClick(e); return; }
+            Focus(); ShowMenu(); base.OnClick(e);
+        }
         protected override void OnKeyDown(KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Space || e.KeyCode == Keys.Enter || e.KeyCode == Keys.Down || (e.Alt && e.KeyCode == Keys.Down)) { ShowMenu(); e.Handled = true; }
@@ -485,6 +499,8 @@ namespace YTDM
             menu.MinimumSize = new Size(Width, 0);
             menu.Closed += (s, e) =>
             {
+                if (e.CloseReason == ToolStripDropDownCloseReason.AppClicked && ClientRectangle.Contains(PointToClient(MousePosition)))
+                    closedByPress = Environment.TickCount;
                 open = false;
                 Invalidate();
                 BeginInvoke((Action)menu.Dispose);
