@@ -16,6 +16,7 @@ const cols: [string, [string, string][]][] = [
         <a class="brand" href={base}><Fragment set:html={appIcon} /><span>Tapedeck</span></a>
         <p>Free YouTube downloader for Windows.</p>
         <div class="theme-switch" role="group" aria-label="Theme">
+          <span class="ts-pill" aria-hidden="true"></span>
           <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
           <button type="button" data-theme-set="night" aria-pressed="false">Dark</button>
           <button type="button" data-theme-set="system" aria-pressed="true">System</button>
@@ -38,12 +39,22 @@ const cols: [string, [string, string][]][] = [
   const root = document.documentElement;
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-set]');
+  // The highlight slides to the pressed button; placed without a slide on load.
+  const pill = document.querySelector<HTMLElement>('.ts-pill');
+  const place = () => {
+    const b = document.querySelector<HTMLElement>('[data-theme-set][aria-pressed="true"]');
+    if (pill && b) { pill.style.left = `${b.offsetLeft}px`; pill.style.width = `${b.offsetWidth}px`; }
+  };
   const apply = (choice: string) => {
     root.dataset.theme = choice === 'system' ? (dark.matches ? 'night' : 'light') : choice;
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === choice)));
+    place();
   };
   const saved = () => { try { return localStorage.getItem('theme-choice') || 'system'; } catch { return 'system'; } };
   apply(saved());
+  addEventListener('resize', place);
+  // Slides only once the font is in, so a late width change doesn't slide it.
+  (document.fonts?.ready ?? Promise.resolve()).then(() => { place(); requestAnimationFrame(() => pill?.classList.add('ts-ready')); });
   buttons.forEach((b) => b.addEventListener('click', () => {
     const choice = b.dataset.themeSet!;
     try { choice === 'system' ? localStorage.removeItem('theme-choice') : localStorage.setItem('theme-choice', choice); } catch {}

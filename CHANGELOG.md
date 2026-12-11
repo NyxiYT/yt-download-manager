@@ -3,6 +3,19 @@
 All notable changes to Tapedeck (called YT Download Manager until 1.14.0) are listed here. Versions follow
 [semantic versioning](https://semver.org): `MAJOR.MINOR.PATCH`.
 
+## [1.15.1] - 2026-12-11
+
+### Changed
+
+- The app's switches slide and fade when you turn them on or off, and its dropdowns fade their colours, turn
+  their arrow and fade the list in. With Windows' animation effects off, they change at once as before.
+- The website's theme switch (Light, Dark, System) slides its highlight to the choice.
+
+### Fixed
+
+- A second click on one of the app's dropdowns opened its list again instead of closing it.
+- Uninstalling could leave the desktop shortcut behind when Windows still held it open for a moment.
+
 ## [1.15.0] - 2026-12-11
 
 ### Added
