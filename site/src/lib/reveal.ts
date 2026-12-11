@@ -28,8 +28,9 @@ function setUp() {
     lerp: 0.1,
     wheelMultiplier: 0.9,
     anchors: { offset: -88 },
-    // Lists and panels that scroll on their own keep native scrolling.
-    prevent: (node) => !!node.closest('[data-lenis-prevent], .td-pop, .table-scroll, pre, .code'),
+    // Only panels that really scroll on their own keep native scrolling: a wheel over anything else, like the
+    // requirements table or a code block, must glide too, or the page jumps and then snaps back.
+    prevent: (node) => !!node.closest('[data-lenis-prevent], .td-pop'),
   });
   // Grabbing the scrollbar (or clicking anywhere) mid-glide ends the glide, so the two never pull against each other.
   addEventListener('pointerdown', () => { if (lenis.isScrolling === 'smooth') lenis.scrollTo(scrollY, { immediate: true, force: true }); }, { passive: true });
