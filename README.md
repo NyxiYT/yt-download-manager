@@ -61,7 +61,7 @@ Tapedeck was called YT Download Manager until version 1.14.0. It has two parts t
 - **Thumbnails.** Save a video's preview picture in full size. Shorts also offer their tall portrait picture.
 - **Subtitles.** Save the video's subtitles as a file: the track on screen is picked for you, also when the
   player translates it. The player and its captions don't change while you download.
-- **Screenshots.** Save the exact frame you are watching as a picture.
+- **Screenshots.** See the frame you are watching in a preview, then save it as a picture.
 - **YouTube Shorts.** Every Short gets a Download button beside it, with the same choices as normal videos.
 - **Age-restricted and members-only videos.** If your YouTube account may watch a video, the app can download
   it too, using your own sign-in from the browser.

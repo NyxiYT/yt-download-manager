@@ -3,6 +3,18 @@
 All notable changes to Tapedeck (called YT Download Manager until 1.14.0) are listed here. Versions follow
 [semantic versioning](https://semver.org): `MAJOR.MINOR.PATCH`.
 
+## [1.15.0] - 2026-12-11
+
+### Added
+
+- The camera in the toolbar opens a panel with a preview of the frame before you save it. The preview follows
+  the video while it plays and after a seek; Save keeps the file name and the place it is saved to.
+- On a copy-protected video the screenshot panel says that its frames can't be saved.
+
+### Fixed
+
+- Toolbar panels almost touched the button under them. They now keep an 8 px gap.
+
 ## [1.14.0] - 2026-12-10
 
 ### Changed
