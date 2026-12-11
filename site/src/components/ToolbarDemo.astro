@@ -9,26 +9,29 @@ const VID = 'aqz-KE-bpKQ';
 const TITLE = 'Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film';
 const DUR = 635;
 
-// yt-dlp's answer for the video, run through the extension's rules (from the old demo's data).
+// The extension's list for this film: each size is the video stream plus the AAC stream (140, 10,271,496 bytes) as
+// YouTube states them. 2160p60 is the size the extension shows when it's paired with the app.
 const video = [
-  ['v2160', '2160p60', '4K', 'AV1', 722716776], ['v1440', '1440p60', '2K', 'AV1', 322825809],
-  ['v1080', '1080p60', 'HD', 'H.264', 267891149], ['v720', '720p60', 'HD', 'H.264', 160796363],
-  ['v480', '480p', '', 'H.264', 38478640], ['v360', '360p', '', 'H.264', 28565606],
-  ['v240', '240p', '', 'H.264', 19594979], ['v144', '144p', '', 'H.264', 14595389],
+  ['v2160', '2160p60', '4K', 'AV1', 732e6], ['v1440', '1440p60', '2K', 'AV1', 336340584],
+  ['v1080', '1080p60', 'HD', 'H.264', 292480667], ['v720', '720p60', 'HD', 'H.264', 170253253],
+  ['v480', '480p', '', 'H.264', 42449825], ['v360', '360p', '', 'H.264', 30115730],
+  ['v240', '240p', '', 'H.264', 20097537], ['v144', '144p', '', 'H.264', 14812918],
 ] as const;
-// [key, format, kbps, hint, size, approx, trimmable, cover]. MP3 and WAV sizes come from the film's length.
+// [key, format, kbps, hint, size, approx, cover]. MP3 and WAV sizes come from the film's length.
 const audio = [
-  ['mp3-320', 'MP3', 320, 'cover', 320 * 125 * DUR, true, true, true],
-  ['mp3-192', 'MP3', 192, 'cover', 192 * 125 * DUR, true, true, true],
-  ['mp3-128', 'MP3', 128, 'cover', 128 * 125 * DUR, true, true, true],
-  ['m4a', 'M4A', 129, 'original quality', 10271496, false, true, true],
-  ['opus', 'OPUS', 129, 'original quality', 10202210, false, false, false],
-  ['wav', 'WAV', 0, '', DUR * 44100 * 4, true, true, false],
+  ['mp3-320', 'MP3', 320, 'cover', 320 * 125 * DUR, true, true],
+  ['mp3-192', 'MP3', 192, 'cover', 192 * 125 * DUR, true, true],
+  ['mp3-128', 'MP3', 128, 'cover', 128 * 125 * DUR, true, true],
+  ['m4a', 'M4A', 131, 'original quality', 10271496, false, true],
+  ['opus', 'OPUS', 144, 'original quality', 10206682, false, false],
+  ['wav', 'WAV', 0, '', DUR * 44100 * 4, true, false],
 ] as const;
+// YouTube keeps this film's largest thumbnail at 1278 × 720.
 const thumbs = [
-  ['maxresdefault', 'Maximum resolution', '1280×720'], ['sddefault', 'Standard', '640×480'],
+  ['maxresdefault', 'Maximum resolution', '1278×720'], ['sddefault', 'Standard', '640×480'],
   ['hqdefault', 'High', '480×360'], ['mqdefault', 'Medium', '320×180'],
 ] as const;
+const subFormats = [['srt', 'SRT'], ['vtt', 'WebVTT'], ['ttml', 'TTML'], ['srv3', 'SRV3']] as const;
 
 // content.js fmtSize / fmtKbps / fmtTime
 const nf = (o: Intl.NumberFormatOptions) => new Intl.NumberFormat('en', o);
@@ -63,13 +66,14 @@ const P: Record<string, string> = {
   info: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 16v-4M12 8h.01',
   error: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 8L12 12M12 16L12.01 16',
   play: 'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z',
+  auto: 'M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3',
   pause: 'M15 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1ZM6 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1Z',
 };
 const ic = (name: string, cls = '') =>
   `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${P[name]}"/></svg>`;
 
-const opt = (label: string, hint = '', right = '', badge = '', hintCls = '') =>
-  `<span class="td-opt"><span class="td-opt-label">${label}</span>${badge ? `<span class="td-badge">${badge}</span>` : ''}` +
+const opt = (label: string, hint = '', right = '', badge = '', hintCls = '', icon = '') =>
+  `<span class="td-opt">${icon ? ic(icon) : ''}<span class="td-opt-label">${label}</span>${badge ? `<span class="td-badge">${badge}</span>` : ''}` +
   `${hint ? `<span class="td-opt-hint ${hintCls}">${hint}</span>` : ''}${right ? `<span class="td-opt-right">${right}</span>` : ''}</span>`;
 
 const select = (id: string, label: string, cur: string) =>
@@ -96,12 +100,11 @@ const trim = (k: string) =>
     `<div><div class="td-label" id="td-${k}-${w}">${w === 'start' ? 'Start' : 'End'}</div><div class="td-time-box">` +
     `<input type="text" inputmode="numeric" spellcheck="false" aria-labelledby="td-${k}-${w}" value="${w === 'start' ? '00:00' : mmss(DUR)}" data-${w} />` +
     `<button class="td-ibtn td-xs" type="button" aria-label="Use the current video time" data-now="${w}">${ic('timer')}</button></div></div>`).join('') +
-  `</div>${sw('sync', 'Sync with player')}</div>` +
-  (k === 'audio' ? `<p class="td-note">${ic('info')}Trimming works with MP3, M4A and WAV.</p>` : '');
+  `</div>${sw('sync', 'Sync with player')}</div>`;
 
 const head = (k: string, icon: string, title: string) =>
   `<div class="td-pop-head"><span class="td-pop-title" id="td-${k}-t">${ic(icon)}<span>${title}</span></span>` +
-  `<button class="td-ibtn td-xs" type="button" aria-label="Keep open" aria-pressed="false" data-pin>${ic('pin')}</button>` +
+  `<button class="td-ibtn td-xs" type="button" aria-label="Keep open" data-pin>${ic('pin')}</button>` +
   `<button class="td-ibtn td-xs" type="button" aria-label="Close" data-close>${ic('close')}</button></div>`;
 
 const foot = (sum: string, label = 'Download', icon = 'download') =>
@@ -111,11 +114,13 @@ const foot = (sum: string, label = 'Download', icon = 'download') =>
 const v0 = video[0];
 const a0 = audio[0];
 const videoItems = video.map(([key, q, badge, codec, size]) => ({ value: key, html: opt(q, codec, fmtSize(size), badge), data: { size, codec } }));
-const audioItems = audio.map(([key, f, k, hint, size, approx, trimmable, cover]) => ({
+const audioItems = audio.map(([key, f, k, hint, size, approx, cover]) => ({
   value: key,
   html: opt(audioLabel(f, k), hint === 'cover' ? 'with cover art' : hint, `${approx ? '~' : ''}${fmtSize(size)}`, '', hint === 'cover' ? 'td-cover-hint' : ''),
-  data: { size, approx, trimmable, cover, fmt: f === 'OPUS' ? 'Opus' : f },
+  data: { size, approx, cover, fmt: f === 'OPUS' ? 'Opus' : f },
 }));
+// The film's one subtitle track: YouTube's automatic English captions.
+const subsOpt = opt('English', 'en', '', '', '', 'auto');
 const thumbItems = thumbs.map(([key, label, res]) => ({ value: key, html: opt(label, '', res), data: { res } }));
 const est = (size: number, approx: boolean) => `${approx ? '~' : ''}${fmtSize(size)}`;
 
@@ -128,7 +133,7 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
 ---
 <div class="td-wrap">
   <Shot name="Home-Download-audio" alt="The Download audio panel over the video: MP3 at 320 kb/s with cover art, the full length" class="td-still" sizes="100vw" />
-  <figure class="tray td" data-td data-vid={VID} data-title={TITLE} data-dur={DUR} data-base={base}>
+  <figure class="tray td" data-td data-vid={VID} data-title={TITLE} data-dur={DUR}>
     <div class="td-stage" data-stage>
       <div class="td-player">
         <video class="td-video" playsinline preload="metadata" poster={`${base}media/film-poster.jpg`} aria-label="Big Buck Bunny, a short film by the Blender Foundation">
@@ -165,33 +170,34 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
         </div>
       </div>
 
-      <div class="td-pop" id="td-pop-video" role="dialog" aria-labelledby="td-video-t" data-pop="video" style="--x: 2" data-trimmable hidden
+      <div class="td-pop" id="td-pop-video" role="dialog" aria-labelledby="td-video-t" data-pop="video" style="--x: 2" hidden
         set:html={head('video', 'video', 'Download video') + '<div class="td-pop-body">' + select('video', 'Quality', opt(v0[1], v0[3], fmtSize(v0[4]), v0[2])) +
           trim('video') + foot(`MP4 · ${v0[3]} · ${fmtSize(v0[4])}`) + '</div>'} />
 
-      <div class="td-pop" id="td-pop-audio" role="dialog" aria-labelledby="td-audio-t" data-pop="audio" style="--x: 40" data-cover-fits data-trimmable hidden
+      <div class="td-pop" id="td-pop-audio" role="dialog" aria-labelledby="td-audio-t" data-pop="audio" style="--x: 40" data-cover-fits hidden
         set:html={head('audio', 'music', 'Download audio') + '<div class="td-pop-body">' + select('audio', 'Format', audioItems[0].html) +
           sw('coverbox', 'Embed cover art') + trim('audio') + foot(`MP3 · ${est(a0[4], a0[5])}`) + '</div>'} />
 
       <div class="td-pop" id="td-pop-thumb" role="dialog" aria-labelledby="td-thumb-t" data-pop="thumb" style="--x: 78" hidden
         set:html={head('thumb', 'image', 'Download thumbnail') + '<div class="td-pop-body">' +
           `<img class="td-thumb" alt="Thumbnail preview" width="1280" height="720" data-thumb-img data-src="${thumbUrl('maxresdefault')}" />` +
-          select('thumb', 'Quality', thumbItems[0].html) + `<p class="td-msg td-err" data-err hidden></p>` + foot('JPG · 1280×720') + '</div>'} />
+          select('thumb', 'Quality', thumbItems[0].html) + `<p class="td-msg td-err" data-err hidden></p>` + foot(`JPG · ${thumbs[0][2]}`) + '</div>'} />
 
       <div class="td-pop" id="td-pop-subs" role="dialog" aria-labelledby="td-subs-t" data-pop="subs" style="--x: 116" hidden
-        set:html={head('subs', 'captions', 'Download subtitles') + '<div class="td-pop-body" data-subs-body>' +
-          `<p class="td-msg"><span class="td-spin"></span>Loading formats…</p></div>`} />
+        set:html={head('subs', 'captions', 'Download subtitles') + '<div class="td-pop-body">' +
+          `<div>${select('subs', 'Language', subsOpt)}<p class="td-note td-auto-note">${ic('auto')}Auto-generated subtitles are marked with this icon</p></div>` +
+          `<div><div class="td-label" id="td-subs-f">File format</div><div class="td-seg" role="radiogroup" aria-labelledby="td-subs-f">` +
+          subFormats.map(([k, label], i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-fmt="${k}">${label}</button>`).join('') +
+          `</div></div><p class="td-msg td-err" data-err hidden></p>` + foot('SRT · English') + '</div>'} />
 
       <div class="td-pop" id="td-pop-shot" role="dialog" aria-labelledby="td-shot-t" data-pop="shot" style="--x: 154" hidden
         set:html={head('shot', 'camera', 'Save a screenshot of this frame') + '<div class="td-pop-body">' +
           `<canvas class="td-thumb" width="1280" height="720" role="img" aria-label="The frame that will be saved" data-shot-canvas></canvas>` +
-          `<p class="td-msg td-err" data-err hidden></p>` + foot('PNG · 1280×720', 'Save', 'camera') + '</div>'} />
+          `<p class="td-msg td-err" data-err hidden></p>` + foot('PNG', 'Save', 'camera') + '</div>'} />
 
-      <Fragment set:html={list('video', 'Quality', videoItems, v0[0]) + list('audio', 'Format', audioItems, a0[0]) + list('thumb', 'Quality', thumbItems, thumbs[0][0])} />
-      <template data-icon-info set:html={ic('info')} />
-      <template data-icon-expand set:html={ic('expand')} />
-      <template data-icon-go set:html={ic('download', 'td-i-go') + ic('check', 'td-i-ok')} />
-      <template data-icon-check set:html={ic('check')} />
+      <Fragment set:html={list('video', 'Quality', videoItems, v0[0]) + list('audio', 'Format', audioItems, a0[0]) + list('thumb', 'Quality', thumbItems, thumbs[0][0]) +
+        list('subs', 'Language', [{ value: 'en', html: subsOpt }], 'en')} />
+      <template data-icon-error set:html={ic('error')} />
       <p class="sr" aria-live="polite" data-live></p>
     </div>
   </figure>
@@ -206,7 +212,8 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
   }
   const pad2 = (n: number) => String(Math.floor(n)).padStart(2, '0');
   const mmss = (s: number) => { s = Math.max(0, Math.round(s)); return `${pad2(s / 60)}:${pad2(s % 60)}`; };
-  const clock = (s: number) => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${pad2(s % 60)}`; };
+  // fmtClock rounds; the screenshot's time is floored before it (the file name's second)
+  const clock = (s: number) => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${pad2(s % 60)}`; };
   const parseTime = (str: string) => {
     const parts = str.trim().replace(',', '.').split(':');
     if (!parts[0] || parts.length > 3) return NaN;
@@ -233,20 +240,34 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30_000);
   }
-  interface Json3 { events?: { tStartMs: number; dDurationMs?: number; segs?: { utf8?: string }[] }[] }
-  function cues(j: Json3) {
-    const out: { start: number; end: number; text: string }[] = [];
-    for (const e of j.events || []) {
-      const text = (e.segs || []).map((s) => s.utf8 || '').join('').trim();
-      if (text) out.push({ start: e.tStartMs, end: e.tStartMs + (e.dDurationMs || 2000), text });
-    }
-    for (let i = 0; i < out.length - 1; i++) out[i].end = Math.min(out[i].end, out[i + 1].start);
-    return out;
-  }
+  // The film's automatic English captions as YouTube's json3 has them, [start ms, duration ms, text]. They're kept here:
+  // YouTube doesn't let another site ask for them.
+  const CAPTIONS: [number, number, string][] = [
+    [195192, 2020, '[music]'], [239732, 2020, '[music]'], [254959, 3168, 'Heat. [music]'], [258239, 3000, 'Heat.'], [266000, 3000, 'Heat. Heat.'],
+    [270518, 2020, '[music]'], [298028, 2020, '[music]'], [396080, 3000, 'Heat.'], [414560, 3000, 'Heat.'], [420160, 3000, 'Heat. Heat.'],
+    [501735, 2020, '[music]'], [513919, 2281, 'Heat. Heat. [music]'], [521385, 3055, '[music] Heat'], [528591, 2020, '[music]'], [539071, 2020, '[music]'],
+    [545120, 2521, 'up here. [music]'], [550861, 3179, '[music]'], [551040, 3000, 'Heat.'], [555040, 4391, 'Heat.'], [557411, 2020, '[music]'],
+    [585040, 3000, 'Heat. Heat.'], [592126, 2020, '[music]'], [597366, 2020, '[music]'], [605120, 3000, 'Heat.'], [609156, 2020, '[music]'],
+    [618880, 3000, 'Heat.'],
+  ];
+  // content.js json3ToSrt: a cue ends where the next one starts
+  const cues = CAPTIONS.map(([start, dur, text], i) => ({ start, end: Math.min(start + dur, CAPTIONS[i + 1]?.[0] ?? Infinity), text }));
   const stamp = (ms: number, sep: string) => `${pad2(ms / 3600000)}:${pad2((ms / 60000) % 60)}:${pad2((ms / 1000) % 60)}${sep}${String(Math.floor(ms % 1000)).padStart(3, '0')}`;
-  const toSrt = (j: Json3) => cues(j).map((c, i) => `${i + 1}\n${stamp(c.start, ',')} --> ${stamp(c.end, ',')}\n${c.text}\n`).join('\n');
-  const toVtt = (j: Json3) => `WEBVTT\n\n${cues(j).map((c) => `${stamp(c.start, '.')} --> ${stamp(c.end, '.')}\n${c.text}\n`).join('\n')}`;
-  interface SubTrack { key: string; lang: string; label: string; auto: boolean; files: { json3: string } }
+  const xml = (s: string) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const SUBS: Record<string, { label: string; type: string; text: () => string }> = {
+    srt: { label: 'SRT', type: 'application/x-subrip', text: () => cues.map((c, i) => `${i + 1}\n${stamp(c.start, ',')} --> ${stamp(c.end, ',')}\n${c.text}\n`).join('\n') },
+    vtt: { label: 'WebVTT', type: 'text/vtt', text: () => `WEBVTT\n\n${cues.map((c) => `${stamp(c.start, '.')} --> ${stamp(c.end, '.')}\n${c.text}\n`).join('\n')}` },
+    ttml: {
+      label: 'TTML', type: 'application/ttml+xml',
+      text: () => `<?xml version="1.0" encoding="utf-8" ?>\n<tt xml:lang="en" xmlns="http://www.w3.org/ns/ttml"><body><div>\n` +
+        cues.map((c) => `<p begin="${stamp(c.start, '.')}" end="${stamp(c.end, '.')}">${xml(c.text)}</p>`).join('\n') + '\n</div></body></tt>\n',
+    },
+    srv3: {
+      label: 'SRV3', type: 'application/xml',
+      text: () => `<?xml version="1.0" encoding="utf-8" ?><timedtext format="3">\n<body>\n` +
+        CAPTIONS.map(([t, d, text]) => `<p t="${t}" d="${d}">${xml(text)}</p>`).join('\n') + '\n</body>\n</timedtext>\n',
+    },
+  };
 
   const td = document.querySelector<HTMLElement>('[data-td]');
   if (td) init(td);
@@ -254,7 +275,7 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
   function init(td: HTMLElement) {
     const q = <T extends Element = HTMLElement>(s: string, el: ParentNode = td) => el.querySelector<T>(s)!;
     const qa = <T extends Element = HTMLElement>(s: string, el: ParentNode = td) => [...el.querySelectorAll<T>(s)];
-    const { vid = '', title = '', base = '/' } = td.dataset;
+    const { vid = '', title = '' } = td.dataset;
     const DUR = Number(td.dataset.dur);
     const stage = q('[data-stage]');
     const v = q<HTMLVideoElement>('video');
@@ -287,11 +308,11 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     for (const b of qa('[data-close]')) b.addEventListener('click', () => { const k = open; setOpen(null); if (k) toolBtn(k).focus(); });
     for (const b of qa('[data-pin]')) {
       b.addEventListener('click', () => {
-        const on = b.getAttribute('aria-pressed') !== 'true';
-        for (const x of qa('[data-pin]')) { x.setAttribute('aria-pressed', String(on)); x.classList.toggle('td-on', on); }
+        const on = !b.classList.contains('td-on');
+        for (const x of qa('[data-pin]')) { x.setAttribute('aria-label', on ? 'Close when clicking outside' : 'Keep open'); x.classList.toggle('td-on', on); }
       });
     }
-    const pinned = () => q('[data-pin]').getAttribute('aria-pressed') === 'true';
+    const pinned = () => q('[data-pin]').classList.contains('td-on');
 
     document.addEventListener('pointerdown', (e) => {
       const t = e.target as Element;
@@ -377,6 +398,8 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     const setStart = (x: number) => { clip.start = Math.max(0, Math.min(x, clip.end - minLen)); };
     const setEnd = (x: number) => { clip.end = Math.max(clip.start + minLen, Math.min(x, DUR)); };
     const isFull = () => clip.start <= 0.05 && clip.end >= DUR - 0.05;
+    // As in the extension, the player follows the trim handles (the clip never follows the player).
+    const seekTo = (x: number) => { if (sync) v.currentTime = x; };
     function paint() {
       for (const t of qa('[data-trim]')) {
         const a = q<HTMLInputElement>('[data-a]', t);
@@ -400,90 +423,75 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     for (const t of qa('[data-trim]')) {
       const a = q<HTMLInputElement>('[data-a]', t);
       const b = q<HTMLInputElement>('[data-b]', t);
-      a.addEventListener('input', () => { setStart(+a.value); paint(); });
-      b.addEventListener('input', () => { setEnd(+b.value); paint(); });
+      a.addEventListener('input', () => { setStart(+a.value); paint(); seekTo(clip.start); });
+      b.addEventListener('input', () => { setEnd(+b.value); paint(); seekTo(clip.end); });
       q('[data-reset]', t).addEventListener('click', () => { clip.start = 0; clip.end = DUR; paint(); });
       for (const w of ['start', 'end'] as const) {
         const input = q<HTMLInputElement>(`[data-${w}]`, t);
         const set = w === 'start' ? setStart : setEnd;
-        const commit = () => { const x = parseTime(input.value); if (isFinite(x)) set(x); input.blur(); paint(); };
+        const commit = () => { const x = parseTime(input.value); if (isFinite(x)) { set(x); seekTo(clip[w]); } input.blur(); paint(); };
         input.addEventListener('change', commit);
         input.addEventListener('keydown', (e) => { if (e.key === 'Enter') commit(); });
         input.addEventListener('blur', paint);
       }
       for (const n of qa('[data-now]', t)) n.addEventListener('click', () => { (n.dataset.now === 'start' ? setStart : setEnd)(v.currentTime); paint(); });
-      q<HTMLInputElement>('[data-sync]', t).addEventListener('change', (e) => { sync = (e.target as HTMLInputElement).checked; if (sync) setStart(v.currentTime); paint(); });
+      q<HTMLInputElement>('[data-sync]', t).addEventListener('change', (e) => { sync = (e.target as HTMLInputElement).checked; paint(); });
     }
 
-    // ---------- the two simulated downloads ----------
+    // ---------- sizes (content.js estimate) ----------
     const ratio = () => (clip.end - clip.start) / DUR;
-    const est = (size: number, approx: boolean, trimmable: boolean) => {
-      const r = trimmable ? ratio() : 1;
-      return `${approx || r < 1 ? '~' : ''}${fmtSize(size * r)}`;
-    };
+    const est = (size: number, approx: boolean) => `${approx || ratio() < 1 ? '~' : ''}${fmtSize(size * ratio())}`;
     function totals() {
       const vo = chosen('video');
-      q('[data-total]', pop('video')).textContent = `MP4 · ${vo.dataset.codec} · ${est(+vo.dataset.size!, false, true)}`;
+      q('[data-total]', pop('video')).textContent = `MP4 · ${vo.dataset.codec} · ${est(+vo.dataset.size!, false)}`;
       const ao = chosen('audio');
-      q('[data-total]', pop('audio')).textContent = `${ao.dataset.fmt} · ${est(+ao.dataset.size!, ao.dataset.approx === 'true', ao.dataset.trimmable === 'true')}`;
+      q('[data-total]', pop('audio')).textContent = `${ao.dataset.fmt} · ${est(+ao.dataset.size!, ao.dataset.approx === 'true')}`;
     }
     pick.video = totals;
     pick.audio = (item) => {
-      const p = pop('audio');
-      p.toggleAttribute('data-cover-fits', item.dataset.cover === 'true');
-      p.toggleAttribute('data-trimmable', item.dataset.trimmable === 'true');
+      pop('audio').toggleAttribute('data-cover-fits', item.dataset.cover === 'true');
       totals();
     };
     q<HTMLInputElement>('[data-coverbox]').addEventListener('change', (e) => td.toggleAttribute('data-no-cover', !(e.target as HTMLInputElement).checked));
 
-    const label = (btn: HTMLElement, text: string) => { q('[data-label]', btn).textContent = text; };
-    function finish(btn: HTMLElement, text: string, idle: string) {
-      btn.dataset.state = 'done';
-      btn.style.setProperty('--p', '1');
-      label(btn, text);
+    // ---------- the panels' main button (content.js popFoot) ----------
+    // Video and audio are only acted out (a browser can't convert the film); the others save real files. Like the
+    // extension, the panel closes once it's done, or says "Added" for a moment while it's kept open.
+    function showError(k: string, text: string) {
+      const err = pop(k).querySelector<HTMLElement>('[data-err]');
+      if (err) { err.innerHTML = `${q('[data-icon-error]').innerHTML}<span>${esc(text)}</span>`; err.hidden = false; }
       live.textContent = text;
-      setTimeout(() => { delete btn.dataset.state; btn.style.setProperty('--p', '0'); label(btn, idle); }, 1800);
     }
-    function simulate(btn: HTMLElement) {
-      if (btn.dataset.state) return;
-      btn.dataset.state = 'run';
-      live.textContent = 'Downloading';
-      const t0 = performance.now();
-      const step = (now: number) => {
-        const p = Math.min(1, (now - t0) / 2600);
-        btn.style.setProperty('--p', String(p));
-        label(btn, `${Math.floor(p * 100)}%`);
-        if (p < 1) requestAnimationFrame(step);
-        else finish(btn, 'Downloaded', 'Download');
-      };
-      requestAnimationFrame(step);
-    }
-    async function save(k: string, run: () => Promise<void>) {
+    function go(k: string, run: () => Promise<void> = async () => {}) {
       const p = pop(k);
-      const btn = q('[data-go]', p);
-      const err = p.querySelector<HTMLElement>('[data-err]');
-      if (btn.dataset.state) return;
-      const idle = q('[data-label]', btn).textContent!;
-      btn.dataset.state = 'run';
-      label(btn, 'Saving…');
-      if (err) err.hidden = true;
-      try {
-        await run();
-        finish(btn, 'Saved', idle);
-      } catch (e) {
-        delete btn.dataset.state;
-        label(btn, idle);
-        const text = e instanceof SaveError ? e.message : 'Something went wrong. Try again.';
-        if (err) { err.textContent = text; err.hidden = false; }
-        live.textContent = text;
-      }
+      const btn = q<HTMLButtonElement>('[data-go]', p);
+      btn.addEventListener('click', async () => {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        const err = p.querySelector<HTMLElement>('[data-err]');
+        if (err) err.hidden = true;
+        try {
+          await run();
+        } catch (e) {
+          btn.disabled = false;
+          showError(k, e instanceof SaveError ? e.message : 'Something went wrong. Please try again.');
+          return;
+        }
+        live.textContent = 'Added';
+        if (!pinned()) { btn.disabled = false; if (open === k) setOpen(null); return; }
+        const idle = q('[data-label]', btn).textContent!;
+        btn.dataset.state = 'done';
+        q('[data-label]', btn).textContent = 'Added';
+        setTimeout(() => { delete btn.dataset.state; q('[data-label]', btn).textContent = idle; btn.disabled = false; }, 1200);
+      });
     }
-    q('[data-go]', pop('video')).addEventListener('click', (e) => simulate(e.currentTarget as HTMLElement));
-    q('[data-go]', pop('audio')).addEventListener('click', (e) => simulate(e.currentTarget as HTMLElement));
+    go('video');
+    go('audio');
 
     // ---------- thumbnail: YouTube's image server allows any page to fetch it ----------
     const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${vid}/${key}.jpg`;
     const thumbImg = q<HTMLImageElement>('[data-thumb-img]');
+    const thumbSum = () => { q('[data-total]', pop('thumb')).textContent = `JPG · ${q('.td-opt-right', chosen('thumb')).textContent}`; };
     let probed = false;
     const onOpen: Record<string, () => void> = {
       thumb() {
@@ -494,14 +502,14 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
         for (const item of qa('[data-list="thumb"] .td-dd-item')) {
           const img = new Image();
           img.onload = () => {
-            if (img.naturalWidth > 120) q('.td-opt-right', item).textContent = `${img.naturalWidth}×${img.naturalHeight}`;
-            else unavailable(item);
+            if (img.naturalWidth <= 120) return unavailable(item);
+            q('.td-opt-right', item).textContent = `${img.naturalWidth}×${img.naturalHeight}`;
+            if (item.getAttribute('aria-selected') === 'true') choose('thumb', item);
           };
           img.onerror = () => unavailable(item);
           img.src = thumbUrl(item.dataset.value!);
         }
       },
-      subs: loadSubs,
       shot: drawShot,
     };
     function unavailable(item: HTMLElement) {
@@ -514,65 +522,29 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     }
     pick.thumb = (item) => {
       thumbImg.src = thumbUrl(item.dataset.value!);
-      q('[data-total]', pop('thumb')).textContent = `JPG · ${q('.td-opt-right', item).textContent}`;
+      thumbSum();
     };
-    q('[data-go]', pop('thumb')).addEventListener('click', () => save('thumb', async () => {
+    go('thumb', async () => {
       let r: Response;
       try { r = await fetch(thumbUrl(chosen('thumb').dataset.value!)); } catch { throw new SaveError("Couldn't reach YouTube's image server. Check your connection and try again."); }
       if (!r.ok) throw new SaveError('This thumbnail size is not available.');
       saveBlob(await r.blob(), `${safeName(title)}.jpg`);
-    }));
+    });
 
-    // ---------- subtitles: saved next to the page (YouTube doesn't let another site ask for them) ----------
-    let tracks: SubTrack[] | null = null;
-    let subFmt: 'srt' | 'vtt' = 'srt';
-    async function loadSubs() {
-      if (tracks) return;
-      const body = q('[data-subs-body]');
-      try {
-        const r = await fetch(`${base}media/subs/${vid}.json`);
-        if (!r.ok) throw new Error(String(r.status));
-        tracks = ((await r.json()) as { tracks: SubTrack[] }).tracks;
-      } catch {
-        body.innerHTML = '<p class="td-msg td-err">Couldn\'t load the list of subtitles. Check your connection and try again.</p>';
-        return;
-      }
-      if (!tracks.length) {
-        body.innerHTML = `<p class="td-msg">${q('[data-icon-info]').innerHTML}This video has no subtitles</p>`;
-        return;
-      }
-      const opt = (t: SubTrack) => `<span class="td-opt"><span class="td-opt-label">${esc(t.label)}</span><span class="td-opt-hint">${esc(t.lang)}</span></span>`;
-      body.innerHTML =
-        `<div><div class="td-label" id="td-subs-l">Language</div><button class="td-select" type="button" data-select="subs" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="td-subs-l td-subs-v"><span id="td-subs-v" data-cur>${opt(tracks[0])}</span>${q('[data-icon-expand]').innerHTML}</button></div>` +
-        `<div><div class="td-label" id="td-subs-f">File format</div><div class="td-seg" role="radiogroup" aria-labelledby="td-subs-f">` +
-        `<button type="button" role="radio" aria-checked="true" data-fmt="srt">SRT</button><button type="button" role="radio" aria-checked="false" data-fmt="vtt">WebVTT</button></div></div>` +
-        `<p class="td-msg td-err" data-err hidden></p>` +
-        `<div class="td-pop-foot"><span class="td-pop-sum" data-total></span><button class="td-primary" type="button" data-go>${q('[data-icon-go]').innerHTML}<span data-label>Download</span></button></div>`;
-      stage.insertAdjacentHTML('beforeend', `<div class="td-dd" role="listbox" aria-label="Language" data-list="subs" hidden>${tracks.map((t, i) =>
-        `<button class="td-dd-item" type="button" role="option" data-value="${esc(t.key)}" aria-selected="${i === 0}">${opt(t)}<span class="td-check">${q('[data-icon-check]').innerHTML}</span></button>`).join('')}</div>`);
-      wireList(q('[data-list="subs"]'));
-      const track = () => tracks!.find((t) => t.key === chosen('subs').dataset.value)!;
-      const sum = () => { q('[data-total]', body).textContent = `${subFmt === 'srt' ? 'SRT' : 'WebVTT'} · ${track().label}`; };
-      pick.subs = sum;
-      sum();
-      for (const b of qa('[data-fmt]', body)) {
-        b.addEventListener('click', () => {
-          subFmt = b.dataset.fmt as 'srt' | 'vtt';
-          for (const x of qa('[data-fmt]', body)) x.setAttribute('aria-checked', String(x === b));
-          sum();
-        });
-      }
-      q('[data-go]', body).addEventListener('click', () => save('subs', async () => {
-        const t = track();
-        let r: Response;
-        try { r = await fetch(`${base}${t.files.json3}`); } catch { throw new SaveError("Couldn't load the subtitles. Check your connection and try again."); }
-        if (!r.ok) throw new SaveError(`Couldn't load the subtitles (error ${r.status}).`);
-        const j = (await r.json()) as Json3;
-        const text = subFmt === 'srt' ? toSrt(j) : toVtt(j);
-        if (!text.trim() || text.trim() === 'WEBVTT') throw new SaveError('YouTube returned empty subtitles.');
-        saveBlob(new Blob([text], { type: `${subFmt === 'srt' ? 'application/x-subrip' : 'text/vtt'};charset=utf-8` }), `${safeName(title)}.${t.lang}.${subFmt}`);
-      }));
+    // ---------- subtitles ----------
+    let subFmt = 'srt';
+    const subsBody = q('.td-pop-body', pop('subs'));
+    for (const b of qa('[data-fmt]', subsBody)) {
+      b.addEventListener('click', () => {
+        subFmt = b.dataset.fmt!;
+        for (const x of qa('[data-fmt]', subsBody)) x.setAttribute('aria-checked', String(x === b));
+        q('[data-total]', subsBody).textContent = `${SUBS[subFmt].label} · English`;
+      });
     }
+    go('subs', async () => {
+      const f = SUBS[subFmt];
+      saveBlob(new Blob([f.text()], { type: `${f.type};charset=utf-8` }), `${safeName(title)}.en.${subFmt}`);
+    });
 
     // ---------- screenshot: the film's current frame (content.js takeScreenshot) ----------
     const canvas = q<HTMLCanvasElement>('[data-shot-canvas]');
@@ -592,17 +564,17 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
       canvas.width = v.videoWidth;
       canvas.height = v.videoHeight;
       canvas.getContext('2d')!.drawImage(v, 0, 0);
-      q('[data-total]', pop('shot')).textContent = `PNG · ${v.videoWidth}×${v.videoHeight} · ${clock(v.currentTime)}`;
+      q('[data-total]', pop('shot')).textContent = `PNG · ${v.videoWidth}×${v.videoHeight} · ${clock(Math.floor(v.currentTime))}`;
     }
-    q('[data-go]', pop('shot')).addEventListener('click', () => save('shot', async () => {
+    go('shot', async () => {
       await frame();
-      if (!v.videoWidth) throw new SaveError("The video isn't ready yet. Try again in a moment.");
+      if (!v.videoWidth) throw new SaveError("The video isn't ready yet.");
       await drawShot();
       const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/png'));
       if (!blob) throw new SaveError("Couldn't capture this frame.");
       const s = Math.floor(v.currentTime);
       saveBlob(blob, `${safeName(title)} ${[s / 3600, (s / 60) % 60, s % 60].map(pad2).join('-')}.png`);
-    }));
+    });
 
     // ---------- the player ----------
     const seek = q<HTMLInputElement>('[data-seek]');
@@ -626,7 +598,6 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     v.addEventListener('loadedmetadata', showTime);
     v.addEventListener('timeupdate', () => {
       showTime();
-      if (sync && v.currentTime !== clip.start) { setStart(v.currentTime); paint(); }
       if (open === 'shot' && !v.paused) drawShot();
     });
     v.addEventListener('seeked', () => { if (open === 'shot') drawShot(); });
@@ -668,6 +639,7 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     --t-track: rgb(18 24 38 / 0.14);
     --t-menu: #ffffff;
     --t-page: #ffffff;
+    --t-red: #c42b1c;
     --t-knob-shadow: 0 calc(1 * var(--u)) calc(2 * var(--u)) rgb(18 24 38 / 0.3);
     --t-shadow: 0 0 0 calc(1 * var(--u)) rgb(18 24 38 / 0.08), 0 calc(12 * var(--u)) calc(32 * var(--u)) calc(-8 * var(--u)) rgb(18 24 38 / 0.24);
     --t-ease: cubic-bezier(0.2, 0, 0, 1);
@@ -686,6 +658,7 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     --t-track: rgb(233 237 245 / 0.18);
     --t-menu: #232b3a;
     --t-page: #0f0f0f;
+    --t-red: #ff99a4;
     --t-knob-shadow: 0 calc(1 * var(--u)) calc(2 * var(--u)) rgb(0 0 0 / 0.4);
     --t-shadow: 0 0 0 calc(1 * var(--u)) rgb(233 237 245 / 0.08), 0 calc(12 * var(--u)) calc(32 * var(--u)) rgb(0 0 0 / 0.5);
   }
@@ -772,15 +745,15 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
   .td-label { margin-bottom: calc(6 * var(--u)); color: var(--muted); font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u)); font-weight: 500; }
   .td-msg { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(6 * var(--u)) 0; color: var(--muted); font-size: calc(13 * var(--u)); line-height: calc(18 * var(--u)); }
   .td-msg svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
-  .td-msg.td-err { color: var(--ink); }
+  .td-msg.td-err { align-items: flex-start; color: var(--ink); }
+  .td-msg.td-err svg { color: var(--t-red); }
   .td-note { display: flex; align-items: flex-start; gap: calc(6 * var(--u)); color: var(--muted); font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u)); }
   .td-note svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); margin-top: calc(1 * var(--u)); }
-  .td-pop:not([data-trimmable]) .td-trim :is(.td-range, .td-range-ends, .td-times) { opacity: 0.4; pointer-events: none; }
-  .td-pop:not([data-trimmable]) .td-trim .td-switch-row, .td-pop[data-trimmable] .td-note, .td-pop[data-pop='audio']:not([data-cover-fits]) > .td-pop-body > .td-switch-row { display: none; }
+  .td-note.td-auto-note { margin-top: calc(8 * var(--u)); }
+  .td-pop[data-pop='audio']:not([data-cover-fits]) > .td-pop-body > .td-switch-row { display: none; }
   .td[data-no-cover] .td-cover-hint { display: none; }
-  .td-spin { width: calc(16 * var(--u)); height: calc(16 * var(--u)); flex: none; border: calc(2 * var(--u)) solid var(--t-track); border-top-color: var(--record); border-radius: 50%; animation: td-rot 0.8s linear infinite; }
-  @keyframes td-rot { to { transform: rotate(360deg); } }
   .td-thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: calc(10 * var(--u)); background: var(--leader); }
+  canvas.td-thumb { object-fit: contain; }
 
   /* select and its list */
   .td-select {
@@ -796,7 +769,8 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
   .td-opt-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .td-opt-hint { color: var(--muted); font-size: calc(12 * var(--u)); white-space: nowrap; }
   .td-opt-right { margin-left: auto; padding-left: calc(12 * var(--u)); color: var(--muted); font-size: calc(12 * var(--u)); white-space: nowrap; }
-  .td-badge { margin-left: calc(-4 * var(--u)); align-self: flex-start; padding-top: calc(2 * var(--u)); color: var(--link); font-size: calc(9 * var(--u)); font-weight: 500; line-height: 1; }
+  .td-opt > svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); color: var(--link); }
+  .td-badge { margin-left: calc(-4 * var(--u)); align-self: flex-start; padding-top: calc(9 * var(--u)); color: var(--link); font-size: calc(9 * var(--u)); font-weight: 500; line-height: 1; }
   .td-dd {
     position: absolute; z-index: 3; overflow-y: auto; padding: calc(6 * var(--u)) 0; background: var(--t-menu);
     border-radius: calc(10 * var(--u)); box-shadow: var(--t-shadow);
@@ -806,14 +780,15 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     border: 0; background: none; text-align: left; cursor: pointer;
   }
   .td-dd-item > .td-opt { flex: 1; }
+  .td-dd-item .td-opt-label { white-space: normal; }
   .td-dd-item:hover, .td-dd-item:focus-visible { background: var(--t-hover); outline: none; }
   .td-dd-item:disabled { color: var(--muted); cursor: default; background: none; }
   .td-check { display: flex; width: calc(18 * var(--u)); flex: none; color: var(--link); }
   .td-check svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
   .td-dd-item[aria-selected='false'] .td-check svg { visibility: hidden; }
 
-  .td-seg { display: grid; grid-template-columns: 1fr 1fr; padding: calc(3 * var(--u)); border: calc(1 * var(--u)) solid var(--t-border); border-radius: calc(10 * var(--u)); background: var(--leader); }
-  .td-seg button { min-height: calc(30 * var(--u)); border: 0; border-radius: calc(7 * var(--u)); background: none; color: var(--muted); font-size: calc(13 * var(--u)); font-weight: 500; cursor: pointer; }
+  .td-seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(64 * var(--u)), 1fr)); padding: calc(3 * var(--u)); border: calc(1 * var(--u)) solid var(--t-border); border-radius: calc(10 * var(--u)); background: var(--leader); }
+  .td-seg button { min-height: calc(30 * var(--u)); padding: 0 calc(6 * var(--u)); border: 0; border-radius: calc(7 * var(--u)); background: none; color: var(--muted); font-size: calc(13 * var(--u)); font-weight: 500; cursor: pointer; }
   .td-seg button:hover { color: var(--ink); }
   .td-seg button[aria-checked='true'] { background: var(--t-menu); color: var(--ink); box-shadow: 0 0 0 calc(1 * var(--u)) var(--t-border); }
 
@@ -832,7 +807,7 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
 
   /* trim */
   .td-trim { display: flex; flex-direction: column; gap: calc(10 * var(--u)); }
-  .td-trim-top { display: flex; align-items: center; gap: calc(4 * var(--u)) calc(8 * var(--u)); }
+  .td-trim-top { display: flex; align-items: center; flex-wrap: wrap; gap: calc(4 * var(--u)) calc(8 * var(--u)); }
   .td-trim-top .td-label { margin: 0; display: flex; align-items: center; gap: calc(6 * var(--u)); }
   .td-trim-top .td-label svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
   .td-trim-sum { flex: 1; text-align: right; color: var(--muted); font-size: calc(12 * var(--u)); white-space: nowrap; }
@@ -851,7 +826,7 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
   .td-range input::-moz-range-track { background: none; }
   .td-range input::-webkit-slider-thumb {
     -webkit-appearance: none; pointer-events: auto; width: calc(16 * var(--u)); height: calc(16 * var(--u)); margin-top: calc(4 * var(--u));
-    border-radius: 50%; background: #fff; border: calc(2 * var(--u)) solid var(--record); cursor: grab; transition: transform 0.12s;
+    border-radius: 50%; background: #fff; border: calc(2 * var(--u)) solid var(--record); box-shadow: var(--t-knob-shadow); cursor: grab; transition: transform 0.12s;
   }
   .td-range input::-moz-range-thumb {
     box-sizing: border-box; pointer-events: auto; width: calc(16 * var(--u)); height: calc(16 * var(--u));
@@ -878,16 +853,14 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
   .td-pop-foot { display: flex; align-items: center; flex-wrap: wrap; gap: calc(8 * var(--u)) calc(12 * var(--u)); padding-top: calc(2 * var(--u)); }
   .td-pop-sum { flex: 1 1 calc(120 * var(--u)); min-width: 0; color: var(--muted); font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u)); }
   .td-primary {
-    --p: 0; position: relative; overflow: hidden; isolation: isolate;
     display: inline-flex; align-items: center; justify-content: center; gap: calc(8 * var(--u)); height: calc(36 * var(--u));
-    min-width: calc(120 * var(--u)); margin-left: auto; padding: 0 calc(16 * var(--u)); border: 0; border-radius: calc(10 * var(--u));
-    background: var(--record); color: #fff; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer;
+    margin-left: auto; padding: 0 calc(16 * var(--u)); border: 0; border-radius: calc(10 * var(--u));
+    background: var(--record); color: #fff; font-weight: 500; white-space: nowrap; cursor: pointer;
     transition: background-color 0.12s var(--t-ease);
   }
   .td-primary svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
   .td-primary:hover { background: var(--record-rim); }
-  .td-primary::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--record-rim); transform-origin: left; transform: scaleX(var(--p)); }
-  .td-primary[data-state] { cursor: default; }
+  .td-primary:disabled { background: var(--t-active); color: var(--muted); cursor: default; }
   .td-i-ok, .td-primary[data-state='done'] .td-i-go { display: none; }
   .td-primary[data-state='done'] .td-i-ok { display: block; }
 

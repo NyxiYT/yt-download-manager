@@ -15,6 +15,13 @@ const POP = '.tray, .td-wrap, .dl-card, .shelf > *, .pledge, .shots > *';
 export function initMotion() {
   (window as unknown as { __reveal: boolean }).__reveal = true;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // A page prerendered on hover is set up only once it is shown: before that it has no frames to scroll with.
+  if ((document as Document & { prerendering?: boolean }).prerendering) {
+    document.addEventListener('prerenderingchange', setUp, { once: true });
+  } else setUp();
+}
+
+function setUp() {
 
   const lenis = new Lenis({
     autoRaf: true,
