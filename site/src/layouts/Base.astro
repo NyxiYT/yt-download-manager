@@ -71,6 +71,8 @@ const app = {
     {!path && <script type="application/ld+json" set:html={JSON.stringify(app)} />}
     <style is:inline set:html={fonts}></style>
     <slot name="head" />
+    <!-- Pages load in the background when a link is hovered, so a click switches at once. -->
+    <script type="speculationrules" is:inline>{"prerender":[{"where":{"href_matches":"/yt-download-manager/*"},"eagerness":"moderate"}]}</script>
     <script is:inline>
       (function () {
         var t = null;

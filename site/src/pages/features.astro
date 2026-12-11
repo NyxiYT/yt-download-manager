@@ -90,9 +90,12 @@ const groups = [
 
   .group { display: grid; grid-template-columns: minmax(0, 488px) 380px; gap: 48px; align-items: start; padding-bottom: 96px; scroll-margin-top: 96px; }
   .group .rows { margin-top: 16px; }
+  /* The picture stays in view while its group's rows scroll past. */
+  .group > :global(.tray) { position: sticky; top: 96px; }
 
   @media (max-width: 1180px) {
     .group { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .group > :global(.tray) { position: static; }
     .group :global(.tray) { max-width: 560px; }
   }
   @media (max-width: 960px) {

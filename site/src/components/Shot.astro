@@ -16,6 +16,7 @@ const pick = (theme: string) => {
 const light = pick('light'), night = pick('night');
 ---
 <figure class:list={['tray', cls]}>
-  <img class="shot-light" src={light.src} alt={alt} width={light.width} height={light.height} decoding="async" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
-  <img class="shot-night" src={night.src} alt={alt} width={night.width} height={night.height} decoding="async" loading="lazy" />
+  <!-- The explicit ratio holds the picture's space before the SVG arrives, so nothing below it moves. -->
+  <img class="shot-light" src={light.src} alt={alt} width={light.width} height={light.height} style={`aspect-ratio:${light.width}/${light.height}`} decoding="async" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+  <img class="shot-night" src={night.src} alt={alt} width={night.width} height={night.height} style={`aspect-ratio:${night.width}/${night.height}`} decoding="async" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
 </figure>
