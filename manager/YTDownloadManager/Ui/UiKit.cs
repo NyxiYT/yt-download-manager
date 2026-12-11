@@ -334,7 +334,8 @@ namespace YTDM
     // An on/off switch like Windows 11's.
     sealed class Toggle : Control
     {
-        bool on, hover;
+        bool on;
+        readonly Tween slide, glow; // knob 0 = off .. 1 = on; hover 0 .. 1
         public event EventHandler CheckedChanged;
 
         public Toggle(string name)
@@ -345,6 +346,8 @@ namespace YTDM
             Cursor = Cursors.Hand;
             AccessibleRole = AccessibleRole.CheckButton;
             AccessibleName = name;
+            slide = new Tween(this, 0, 180);
+            glow = new Tween(this, 0, 120);
         }
 
         public bool Checked
@@ -354,7 +357,7 @@ namespace YTDM
             {
                 if (on == value) return;
                 on = value;
-                Invalidate();
+                slide.To(on ? 1 : 0);
                 if (IsHandleCreated) AccessibilityNotifyClients(AccessibleEvents.StateChange, -1);
                 CheckedChanged?.Invoke(this, EventArgs.Empty);
             }
@@ -392,27 +395,31 @@ namespace YTDM
 
         protected override void OnClick(EventArgs e) { Focus(); Checked = !Checked; base.OnClick(e); }
         protected override void OnKeyDown(KeyEventArgs e) { if (e.KeyCode == Keys.Space) { Checked = !Checked; e.Handled = true; } base.OnKeyDown(e); }
-        protected override void OnMouseEnter(EventArgs e) { hover = true; Invalidate(); base.OnMouseEnter(e); }
-        protected override void OnMouseLeave(EventArgs e) { hover = false; Invalidate(); base.OnMouseLeave(e); }
+        protected override void OnMouseEnter(EventArgs e) { glow.To(1); base.OnMouseEnter(e); }
+        protected override void OnMouseLeave(EventArgs e) { glow.To(0); base.OnMouseLeave(e); }
         protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); }
         protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
+
+        static float Lerp(float a, float b, float t) => a + (b - a) * t;
 
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
             g.Clear(Parent?.BackColor ?? Ui.Back);
             g.SmoothingMode = SmoothingMode.AntiAlias;
+            float t = slide.Value;
             var r = new RectangleF(1, 1, Width - 3, Height - 3);
             using (var track = Draw.Round(r, r.Height / 2))
             {
-                if (on)
-                    using (var b = new SolidBrush(hover ? Ui.AccentHover : Ui.Accent)) g.FillPath(b, track);
-                else
-                    using (var pen = new Pen(Ui.Text2, Math.Max(1, Ui.Scale))) g.DrawPath(pen, track);
+                // The outline fades out while the accent fill fades in.
+                if (t < 1)
+                    using (var pen = new Pen(Color.FromArgb((int)(255 * (1 - t)), Ui.Text2), Math.Max(1, Ui.Scale))) g.DrawPath(pen, track);
+                if (t > 0)
+                    using (var b = new SolidBrush(Color.FromArgb((int)(255 * t), Draw.Mix(Ui.Accent, Ui.AccentHover, glow.Value)))) g.FillPath(b, track);
             }
-            float k = on ? r.Height - Ui.S(8) : r.Height - Ui.S(10);
-            float cx = on ? r.Right - Ui.S(4) - k : r.X + Ui.S(5), cy = r.Y + (r.Height - k) / 2;
-            using (var knob = new SolidBrush(on ? Ui.AccentText : Ui.Text2)) g.FillEllipse(knob, cx, cy, k, k);
+            float k = Lerp(r.Height - Ui.S(10), r.Height - Ui.S(8), t);
+            float cx = Lerp(r.X + Ui.S(5), r.Right - Ui.S(4) - k, t), cy = r.Y + (r.Height - k) / 2;
+            using (var knob = new SolidBrush(Draw.Mix(Ui.Text2, Ui.AccentText, t))) g.FillEllipse(knob, cx, cy, k, k);
             // The focus ring: solid Record blue, like every other control's.
             if (Focused && ShowFocusCues)
                 using (var p = Draw.Round(new RectangleF(0.5f, 0.5f, Width - 2, Height - 2), (Height - 2) / 2f))
@@ -425,7 +432,8 @@ namespace YTDM
     {
         readonly List<KeyValuePair<string, string>> items = new List<KeyValuePair<string, string>>();
         string value;
-        bool hover, open;
+        bool open;
+        readonly Tween glow, flip, ring; // hover; list open (chevron up); accent edge (open or focused)
         public event Action<string> Picked;
 
         public DropDown(string name, int width)
@@ -437,6 +445,9 @@ namespace YTDM
             Cursor = Cursors.Hand;
             AccessibleRole = AccessibleRole.ComboBox;
             AccessibleName = name;
+            glow = new Tween(this, 0, 120);
+            flip = new Tween(this, 0, 180);
+            ring = new Tween(this, 0, 120);
         }
 
         public void Add(string key, string text) => items.Add(new KeyValuePair<string, string>(key, text));
@@ -455,13 +466,16 @@ namespace YTDM
         string Current => items.FirstOrDefault(i => i.Key == value).Value ?? "";
 
         // A press on the box while its list is open closes the list first (the menu does that before the press
-        // reaches the box); the click that follows must then not open it again.
+        // reaches the box); the click that follows must then not open it again. A quick second press arrives as
+        // a double-click, which the menu lets through without closing, so the box closes the list itself.
         int? closedByPress;
         bool swallowClick;
+        ContextMenuStrip list;
         protected override void OnMouseDown(MouseEventArgs e)
         {
             swallowClick = closedByPress is int t && unchecked(Environment.TickCount - t) < 250;
             closedByPress = null;
+            if (open && list != null) { list.Close(ToolStripDropDownCloseReason.AppClicked); swallowClick = true; }
             base.OnMouseDown(e);
         }
         protected override void OnClick(EventArgs e)
@@ -475,14 +489,14 @@ namespace YTDM
             base.OnKeyDown(e);
         }
         protected override bool IsInputKey(Keys k) => k == Keys.Down || k == Keys.Enter || base.IsInputKey(k);
-        protected override void OnMouseEnter(EventArgs e) { hover = true; Invalidate(); base.OnMouseEnter(e); }
-        protected override void OnMouseLeave(EventArgs e) { hover = false; Invalidate(); base.OnMouseLeave(e); }
-        protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); }
-        protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
+        protected override void OnMouseEnter(EventArgs e) { glow.To(1); base.OnMouseEnter(e); }
+        protected override void OnMouseLeave(EventArgs e) { glow.To(0); base.OnMouseLeave(e); }
+        protected override void OnGotFocus(EventArgs e) { ring.To(1); base.OnGotFocus(e); }
+        protected override void OnLostFocus(EventArgs e) { if (!open) ring.To(0); base.OnLostFocus(e); }
 
         void ShowMenu()
         {
-            var menu = Ui.Menu();
+            var menu = list = Ui.Menu();
             menu.Font = Font;
             foreach (var i in items)
             {
@@ -502,12 +516,26 @@ namespace YTDM
                 if (e.CloseReason == ToolStripDropDownCloseReason.AppClicked && ClientRectangle.Contains(PointToClient(MousePosition)))
                     closedByPress = Environment.TickCount;
                 open = false;
-                Invalidate();
+                flip.To(0);
+                if (!Focused) ring.To(0);
+                if (list == menu) list = null;
                 BeginInvoke((Action)menu.Dispose);
             };
             open = true;
-            Invalidate();
+            flip.To(1);
+            ring.To(1);
+            // The list fades in over 120 ms.
+            long start = System.Diagnostics.Stopwatch.GetTimestamp();
+            if (Tween.Animate) menu.Opacity = 0;
             menu.Show(this, new Point(0, Height + Ui.S(4)));
+            if (Tween.Animate)
+                Tween.Run(() =>
+                {
+                    if (menu.IsDisposed || !menu.Visible) return false;
+                    double t = Math.Min(1, (System.Diagnostics.Stopwatch.GetTimestamp() - start) * 1000.0 / System.Diagnostics.Stopwatch.Frequency / 120);
+                    menu.Opacity = 1 - Math.Pow(1 - t, 3);
+                    return t < 1;
+                });
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -515,11 +543,12 @@ namespace YTDM
             var g = e.Graphics;
             g.Clear(Parent?.BackColor ?? Ui.Back);
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            var fill = hover || open ? Ui.FieldHover : Ui.Field;
-            var edge = open || Focused ? Ui.Accent : hover ? Ui.Text2 : Ui.FieldEdge;
+            float lit = Math.Max(glow.Value, flip.Value), r = ring.Value;
+            var fill = Draw.Mix(Ui.Field, Ui.FieldHover, lit);
+            var edge = Draw.Mix(Draw.Mix(Ui.FieldEdge, Ui.Text2, glow.Value), Ui.Accent, r);
             using (var p = Draw.Round(new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f), Ui.S(6)))
             using (var b = new SolidBrush(fill))
-            using (var pen = new Pen(edge, open || Focused ? Math.Max(1, Ui.Scale) : 1))
+            using (var pen = new Pen(edge, 1 + (Math.Max(1, Ui.Scale) - 1) * r))
             {
                 g.FillPath(b, p);
                 g.DrawPath(pen, p);
@@ -527,12 +556,12 @@ namespace YTDM
             int arrowZone = Ui.S(36);
             var text = new Rectangle(Ui.S(12), 0, Width - Ui.S(12) - arrowZone, Height);
             TextRenderer.DrawText(g, Current, Font, text, Ui.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
-            // The chevron: small, in the secondary text color, well inside the right edge.
-            float cx = Width - Ui.S(18), cy = Height / 2f, w = Ui.S(5), h = Ui.S(3);
-            using (var pen = new Pen(hover || open ? Ui.Text : Ui.Text2, Math.Max(1.4f, 1.4f * Ui.Scale)) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
-                g.DrawLines(pen, open
-                    ? new[] { new PointF(cx - w, cy + h / 2), new PointF(cx, cy - h), new PointF(cx + w, cy + h / 2) }
-                    : new[] { new PointF(cx - w, cy - h / 2), new PointF(cx, cy + h), new PointF(cx + w, cy - h / 2) });
+            // The chevron: small, in the secondary text color, well inside the right edge. It folds from pointing
+            // down to pointing up while the list opens.
+            float cx = Width - Ui.S(18), cy = Height / 2f, w = Ui.S(5), h = Ui.S(3), u = flip.Value;
+            float side = cy + (-h / 2 + h * u), tip = cy + (h - 2 * h * u);
+            using (var pen = new Pen(Draw.Mix(Ui.Text2, Ui.Text, lit), Math.Max(1.4f, 1.4f * Ui.Scale)) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
+                g.DrawLines(pen, new[] { new PointF(cx - w, side), new PointF(cx, tip), new PointF(cx + w, side) });
         }
     }
 
@@ -651,6 +680,65 @@ namespace YTDM
             }
             using (var track = new SolidBrush(Ui.Border)) Pill(track, Width - 1);
             if (value > 0) using (var fill = new SolidBrush(Ui.Accent)) Pill(fill, (float)((Width - 1) * value));
+        }
+    }
+
+    // One value easing toward a target for the controls' small transitions (a knob sliding, colors fading).
+    // All of them step on one shared UI-thread timer, which stops when nothing moves. Windows' "Animation
+    // effects" off (Settings > Accessibility > Visual effects) makes every change instant.
+    sealed class Tween
+    {
+        static readonly Timer Timer = new Timer { Interval = 15 };
+        static readonly List<Func<bool>> Steps = new List<Func<bool>>();
+
+        static Tween()
+        {
+            Timer.Tick += (s, e) => { Steps.RemoveAll(step => !step()); if (Steps.Count == 0) Timer.Stop(); };
+        }
+
+        // Runs step on every frame until it returns false.
+        public static void Run(Func<bool> step)
+        {
+            if (!Steps.Contains(step)) Steps.Add(step);
+            Timer.Start();
+        }
+
+        public static bool Animate => SystemInformation.UIEffectsEnabled;
+
+        readonly Control owner;
+        readonly int ms;
+        readonly Func<bool> step;
+        float from, to;
+        long start;
+
+        public Tween(Control owner, float value, int ms)
+        {
+            this.owner = owner;
+            this.ms = ms;
+            Value = from = to = value;
+            step = Step;
+        }
+
+        public float Value { get; private set; }
+
+        // Instant while the control isn't on screen yet, so a window opens with its controls already in place.
+        public void To(float target)
+        {
+            if (target == to) return;
+            from = Value;
+            to = target;
+            if (!Animate || !owner.IsHandleCreated || !owner.Visible) { Value = to; owner.Invalidate(); return; }
+            start = System.Diagnostics.Stopwatch.GetTimestamp();
+            Run(step);
+        }
+
+        bool Step()
+        {
+            if (owner.IsDisposed) return false;
+            double t = Math.Min(1, (System.Diagnostics.Stopwatch.GetTimestamp() - start) * 1000.0 / System.Diagnostics.Stopwatch.Frequency / ms);
+            Value = (float)(from + (to - from) * (1 - Math.Pow(1 - t, 3))); // ease-out cubic
+            owner.Invalidate();
+            return t < 1;
         }
     }
 }
