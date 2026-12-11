@@ -555,8 +555,13 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     });
     const pip = q('[data-pip]');
     if (!document.pictureInPictureEnabled) pip.hidden = true;
-    pip.addEventListener('click', () => (document.pictureInPictureElement ? document.exitPictureInPicture() : v.requestPictureInPicture()).catch(() => {}));
     const cover = q('[data-pipcover]');
+    pip.addEventListener('click', () => {
+      if (document.pictureInPictureElement) { document.exitPictureInPicture().catch(() => {}); return; }
+      // The cover goes up before the request: the page shows the poster for a frame or two until enterpictureinpicture fires.
+      cover.hidden = false;
+      v.requestPictureInPicture().catch(() => { cover.hidden = true; });
+    });
     v.addEventListener('enterpictureinpicture', () => { cover.hidden = false; pip.classList.add('td-on'); });
     v.addEventListener('leavepictureinpicture', () => { cover.hidden = true; pip.classList.remove('td-on'); });
     q('[data-pip-back]').addEventListener('click', () => { document.exitPictureInPicture().catch(() => {}); });
@@ -627,8 +632,9 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: calc(12 * var(--u)); padding: calc(40 * var(--u)); border-radius: calc(12 * var(--u));
     background: #0f131b; color: #e9edf5; text-align: center; font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u));
-    animation: td-fade 0.3s var(--t-ease);
   }
+  /* The backdrop is there at once, so the poster never shows through; only its contents fade in. */
+  .td-pipcover > * { animation: td-fade 0.3s var(--t-ease); }
   @keyframes td-fade { from { opacity: 0; } }
   .td-stage .td-pip-icon { width: calc(40 * var(--u)); height: calc(40 * var(--u)); opacity: 0.8; }
   .td-pipcover b { font-size: calc(20 * var(--u)); line-height: 1.3; font-weight: 500; }
