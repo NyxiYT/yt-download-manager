@@ -6,7 +6,6 @@ import Shot from './Shot.astro';
 
 const base = import.meta.env.BASE_URL;
 const VID = 'aqz-KE-bpKQ';
-const TITLE = 'Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film';
 const DUR = 635;
 
 // The extension's list for this film: each size is the video stream plus the AAC stream (140, 10,271,496 bytes) as
@@ -133,7 +132,7 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
 ---
 <div class="td-wrap">
   <Shot name="Home-Download-audio" alt="The Download audio panel over the video: MP3 at 320 kb/s with cover art, the full length" class="td-still" sizes="100vw" />
-  <figure class="tray td" data-td data-vid={VID} data-title={TITLE} data-dur={DUR}>
+  <figure class="tray td" data-td data-vid={VID} data-dur={DUR}>
     <div class="td-stage" data-stage>
       <div class="td-player">
         <video class="td-video" playsinline preload="metadata" poster={`${base}media/film-poster.jpg`} aria-label="Big Buck Bunny, a short film by the Blender Foundation">
@@ -221,53 +220,9 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
   };
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-  // ---------- saving real files (from the old demo's save.ts) ----------
+  // The demo shows the panels without saving anything: the buttons only act like the extension's.
   class SaveError extends Error {}
-  function safeName(s: string) {
-    let r = (s || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_').replace(/\s+/g, ' ').trim();
-    r = Array.from(r).slice(0, 150).join('').replace(/[. ]+$/, '');
-    if (/^(con|prn|aux|nul|conin\$|conout\$|com[0-9¹²³]|lpt[0-9¹²³])( *\..*)?$/i.test(r)) r = `_${r}`;
-    return r || 'video';
-  }
-  function saveBlob(blob: Blob, name: string) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = name;
-    a.hidden = true;
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30_000);
-  }
-  // The film's automatic English captions as YouTube's json3 has them, [start ms, duration ms, text]. They're kept here:
-  // YouTube doesn't let another site ask for them.
-  const CAPTIONS: [number, number, string][] = [
-    [195192, 2020, '[music]'], [239732, 2020, '[music]'], [254959, 3168, 'Heat. [music]'], [258239, 3000, 'Heat.'], [266000, 3000, 'Heat. Heat.'],
-    [270518, 2020, '[music]'], [298028, 2020, '[music]'], [396080, 3000, 'Heat.'], [414560, 3000, 'Heat.'], [420160, 3000, 'Heat. Heat.'],
-    [501735, 2020, '[music]'], [513919, 2281, 'Heat. Heat. [music]'], [521385, 3055, '[music] Heat'], [528591, 2020, '[music]'], [539071, 2020, '[music]'],
-    [545120, 2521, 'up here. [music]'], [550861, 3179, '[music]'], [551040, 3000, 'Heat.'], [555040, 4391, 'Heat.'], [557411, 2020, '[music]'],
-    [585040, 3000, 'Heat. Heat.'], [592126, 2020, '[music]'], [597366, 2020, '[music]'], [605120, 3000, 'Heat.'], [609156, 2020, '[music]'],
-    [618880, 3000, 'Heat.'],
-  ];
-  // content.js json3ToSrt: a cue ends where the next one starts
-  const cues = CAPTIONS.map(([start, dur, text], i) => ({ start, end: Math.min(start + dur, CAPTIONS[i + 1]?.[0] ?? Infinity), text }));
-  const stamp = (ms: number, sep: string) => `${pad2(ms / 3600000)}:${pad2((ms / 60000) % 60)}:${pad2((ms / 1000) % 60)}${sep}${String(Math.floor(ms % 1000)).padStart(3, '0')}`;
-  const xml = (s: string) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
-  const SUBS: Record<string, { label: string; type: string; text: () => string }> = {
-    srt: { label: 'SRT', type: 'application/x-subrip', text: () => cues.map((c, i) => `${i + 1}\n${stamp(c.start, ',')} --> ${stamp(c.end, ',')}\n${c.text}\n`).join('\n') },
-    vtt: { label: 'WebVTT', type: 'text/vtt', text: () => `WEBVTT\n\n${cues.map((c) => `${stamp(c.start, '.')} --> ${stamp(c.end, '.')}\n${c.text}\n`).join('\n')}` },
-    ttml: {
-      label: 'TTML', type: 'application/ttml+xml',
-      text: () => `<?xml version="1.0" encoding="utf-8" ?>\n<tt xml:lang="en" xmlns="http://www.w3.org/ns/ttml"><body><div>\n` +
-        cues.map((c) => `<p begin="${stamp(c.start, '.')}" end="${stamp(c.end, '.')}">${xml(c.text)}</p>`).join('\n') + '\n</div></body></tt>\n',
-    },
-    srv3: {
-      label: 'SRV3', type: 'application/xml',
-      text: () => `<?xml version="1.0" encoding="utf-8" ?><timedtext format="3">\n<body>\n` +
-        CAPTIONS.map(([t, d, text]) => `<p t="${t}" d="${d}">${xml(text)}</p>`).join('\n') + '\n</body>\n</timedtext>\n',
-    },
-  };
+  const SUBS: Record<string, { label: string }> = { srt: { label: 'SRT' }, vtt: { label: 'WebVTT' }, ttml: { label: 'TTML' }, srv3: { label: 'SRV3' } };
 
   const td = document.querySelector<HTMLElement>('[data-td]');
   if (td) init(td);
@@ -275,7 +230,7 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
   function init(td: HTMLElement) {
     const q = <T extends Element = HTMLElement>(s: string, el: ParentNode = td) => el.querySelector<T>(s)!;
     const qa = <T extends Element = HTMLElement>(s: string, el: ParentNode = td) => [...el.querySelectorAll<T>(s)];
-    const { vid = '', title = '' } = td.dataset;
+    const { vid = '' } = td.dataset;
     const DUR = Number(td.dataset.dur);
     const stage = q('[data-stage]');
     const v = q<HTMLVideoElement>('video');
@@ -524,12 +479,7 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
       thumbImg.src = thumbUrl(item.dataset.value!);
       thumbSum();
     };
-    go('thumb', async () => {
-      let r: Response;
-      try { r = await fetch(thumbUrl(chosen('thumb').dataset.value!)); } catch { throw new SaveError("Couldn't reach YouTube's image server. Check your connection and try again."); }
-      if (!r.ok) throw new SaveError('This thumbnail size is not available.');
-      saveBlob(await r.blob(), `${safeName(title)}.jpg`);
-    });
+    go('thumb');
 
     // ---------- subtitles ----------
     let subFmt = 'srt';
@@ -541,10 +491,7 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
         q('[data-total]', subsBody).textContent = `${SUBS[subFmt].label} · English`;
       });
     }
-    go('subs', async () => {
-      const f = SUBS[subFmt];
-      saveBlob(new Blob([f.text()], { type: `${f.type};charset=utf-8` }), `${safeName(title)}.en.${subFmt}`);
-    });
+    go('subs');
 
     // ---------- screenshot: the film's current frame (content.js takeScreenshot) ----------
     const canvas = q<HTMLCanvasElement>('[data-shot-canvas]');
@@ -570,10 +517,6 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
       await frame();
       if (!v.videoWidth) throw new SaveError("The video isn't ready yet.");
       await drawShot();
-      const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/png'));
-      if (!blob) throw new SaveError("Couldn't capture this frame.");
-      const s = Math.floor(v.currentTime);
-      saveBlob(blob, `${safeName(title)} ${[s / 3600, (s / 60) % 60, s % 60].map(pad2).join('-')}.png`);
     });
 
     // ---------- the player ----------
