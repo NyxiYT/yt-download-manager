@@ -144,14 +144,26 @@ namespace YTDM
                 }
             }
             catch { }
-            try { if (File.Exists(ShortcutPath)) File.Delete(ShortcutPath); } catch { }
-            try { if (File.Exists(DesktopShortcutPath)) File.Delete(DesktopShortcutPath); } catch { }
+            DeleteShortcut(ShortcutPath);
+            DeleteShortcut(DesktopShortcutPath);
             DeleteOldShortcuts();
         }
 
         static void DeleteOldShortcuts()
         {
-            foreach (var p in OldShortcuts) try { if (File.Exists(p)) File.Delete(p); } catch { }
+            foreach (var p in OldShortcuts) DeleteShortcut(p);
+        }
+
+        // Explorer (drawing the icon) or a virus scanner can hold a shortcut open for a moment right after it was
+        // made, and a delete then fails. Up to 3 s of retries, then the failure goes to the log.
+        internal static void DeleteShortcut(string path, int tries = 15)
+        {
+            for (int i = 1; ; i++)
+            {
+                try { if (File.Exists(path)) File.Delete(path); return; }
+                catch (Exception e) when ((e is IOException || e is UnauthorizedAccessException) && i < tries) { System.Threading.Thread.Sleep(200); }
+                catch (Exception e) { Log.Warn("shortcut: " + e.Message); return; }
+            }
         }
 
         static void DeleteValue(string key, string name)
