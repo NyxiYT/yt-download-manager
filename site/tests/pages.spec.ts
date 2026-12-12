@@ -54,3 +54,12 @@ test('a second click on a demo dropdown closes its list', async ({ page }) => {
   await box.click();
   await expect(list).toBeVisible();
 });
+
+test('links to other sites open in a new tab, installers download in place', async ({ page }) => {
+  await page.goto('download/');
+  const ext = page.locator('a[href^="https://github.com/NyxiYT/yt-download-manager/issues"]').first();
+  await expect(ext).toHaveAttribute('target', '_blank');
+  await expect(ext).toHaveAttribute('rel', 'noopener');
+  await expect(page.locator('a[href$=".exe"]').first()).not.toHaveAttribute('target', '_blank');
+  await expect(page.locator('a[href^="/yt-download-manager/"]').first()).not.toHaveAttribute('target', '_blank');
+});

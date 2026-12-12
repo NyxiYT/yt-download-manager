@@ -96,6 +96,14 @@ const app = {
     <script>
       import { initMotion } from '../lib/reveal';
       initMotion();
+      // Links to other sites (GitHub, the film, licenses, privacy policies) open in a new tab, so the page stays
+      // open; the installers and the extension zip just download where they are.
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+        if (/^https?:$/.test(a.protocol) && a.host !== location.host && !/\.(exe|zip)$/i.test(a.pathname)) {
+          a.target = '_blank';
+          a.rel = 'noopener';
+        }
+      }
     </script>
   </body>
 </html>
