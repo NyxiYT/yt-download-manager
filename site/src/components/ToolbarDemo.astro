@@ -269,9 +269,14 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     }
     const pinned = () => q('[data-pin]').classList.contains('td-on');
 
+    // A press on the box of the open list closes it here, before the list loses focus and closes on its own;
+    // the click that follows must then not open it again.
+    let skipClick: HTMLElement | null = null;
     document.addEventListener('pointerdown', (e) => {
       const t = e.target as Element;
-      if (listOpen && !listOpen.list.contains(t) && !listOpen.btn.contains(t)) closeList();
+      skipClick = null;
+      if (listOpen?.btn.contains(t)) { skipClick = listOpen.btn; closeList(); }
+      if (listOpen && !listOpen.list.contains(t)) closeList();
       if (open && !pinned() && !pop(open).contains(t) && !t.closest?.('[data-open]') && !t.closest?.('.td-dd')) setOpen(null);
     }, true);
     stage.addEventListener('keydown', (e) => {
@@ -285,9 +290,14 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     // ---------- dropdown lists (content.js openDropdown) ----------
     let listOpen: { btn: HTMLElement; list: HTMLElement } | null = null;
     const pick: Record<string, (item: HTMLElement) => void> = {};
+    // The list fades and slides in from its box, and fades out again; instant with reduced motion.
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const listEase = 'cubic-bezier(0.22, 0.8, 0.24, 1)';
     function closeList() {
       if (!listOpen) return;
-      listOpen.list.hidden = true;
+      const l = listOpen.list;
+      if (still.matches) l.hidden = true;
+      else l.animate([{ opacity: 1 }, { opacity: 0, transform: `translateY(${l.dataset.flip ? 3 : -3}px)` }], { duration: 110, easing: 'ease-in' }).onfinish = () => { l.hidden = true; };
       listOpen.btn.setAttribute('aria-expanded', 'false');
       listOpen.btn.classList.remove('td-open');
       listOpen = null;
@@ -297,6 +307,7 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
       const same = listOpen?.btn === btn;
       closeList();
       if (same) return;
+      list.getAnimations().forEach((a) => a.cancel()); // a list still fading out comes straight back
       list.hidden = false;
       const s = stage.getBoundingClientRect();
       const r = btn.getBoundingClientRect();
@@ -309,6 +320,10 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
       list.style.maxHeight = `${Math.min(320 * k, flip ? above : below)}px`;
       const h = list.getBoundingClientRect().height;
       list.style.top = `${flip ? r.top - s.top - h - 4 * k : r.bottom - s.top + 4 * k}px`;
+      list.dataset.flip = flip ? '1' : '';
+      if (!still.matches)
+        list.animate([{ opacity: 0, transform: `translateY(${flip ? 6 : -6}px) scale(0.98)` }, { opacity: 1, transform: 'none' }],
+          { duration: 180, easing: listEase });
       listOpen = { btn, list };
       btn.setAttribute('aria-expanded', 'true');
       btn.classList.add('td-open');
@@ -343,7 +358,8 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
     qa('.td-dd').forEach(wireList);
     stage.addEventListener('click', (e) => {
       const b = (e.target as Element).closest<HTMLElement>('[data-select]');
-      if (b) openList(b);
+      if (b && b === skipClick) skipClick = null;
+      else if (b) openList(b);
     });
 
     // ---------- trim, shared by the video and audio panels (content.js trimSection) ----------

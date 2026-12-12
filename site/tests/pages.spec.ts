@@ -40,3 +40,17 @@ test('the phone menu opens', async ({ page }) => {
   await page.getByRole('button', { name: 'Menu' }).click();
   await expect(page.locator('#sheet a').first()).toBeVisible();
 });
+
+test('a second click on a demo dropdown closes its list', async ({ page }) => {
+  await page.goto('');
+  await page.locator('[data-open="audio"]').click();
+  const box = page.locator('#td-pop-audio [data-select]').first();
+  const list = page.locator(`[data-list="${await box.getAttribute('data-select')}"]`);
+  await box.click();
+  await expect(list).toBeVisible();
+  await box.click();
+  await expect(list).toBeHidden();
+  await expect(box).toHaveAttribute('aria-expanded', 'false');
+  await box.click();
+  await expect(list).toBeVisible();
+});
