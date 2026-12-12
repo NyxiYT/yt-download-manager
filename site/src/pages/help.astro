@@ -107,10 +107,19 @@ const fixes: [string, string][] = [
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary h3 { font-size: 21px; line-height: 1.35; }
   .faq summary:hover h3 { color: var(--link); }
-  .pm { flex: none; width: 15px; font-size: 24px; line-height: 28px; color: var(--muted); }
-  .pm::before { content: '+'; }
-  details[open] .pm::before { content: '\2212'; }
-  .ans { max-width: 708px; margin-top: -8px; padding-bottom: 20px; font-size: 17px; line-height: 1.6; }
+  /* Opening slides the answer down and fades it in, and the plus turns into a minus (Chromium; elsewhere it opens at once). */
+  .faq { --ease-acc: cubic-bezier(0.22, 0.8, 0.24, 1); }
+  .faq details { interpolate-size: allow-keywords; }
+  .faq details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.34s var(--ease-acc), opacity 0.26s ease, content-visibility 0.34s allow-discrete; }
+  .faq details[open]::details-content { block-size: auto; opacity: 1; }
+  .faq summary { transition: padding-bottom 0.34s var(--ease-acc); }
+  .faq details[open] summary { padding-bottom: 12px; }
+  .pm { --pm-h: 28px; position: relative; flex: none; width: 15px; height: var(--pm-h); color: var(--muted); }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 1px; top: calc(var(--pm-h) / 2 - 1px); width: 13px; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform 0.34s var(--ease-acc); }
+  .pm::after { transform: rotate(90deg); }
+  details[open] .pm::before, details[open] .pm::after { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) { .faq details::details-content, .faq summary, .pm::before, .pm::after { transition: none; } }
+  .ans { max-width: 708px; padding-bottom: 20px; font-size: 17px; line-height: 1.6; }
   .ans > :global(* + *) { margin-top: 12px; }
   .ans :global(ol) { list-style: decimal; padding-left: 1.3em; }
   .ans :global(li + li) { margin-top: 8px; }
@@ -135,7 +144,7 @@ const fixes: [string, string][] = [
   @media (max-width: 640px) {
     .page-head { padding-top: 48px; }
     .faq summary h3 { font-size: 18px; }
-    .pm { line-height: 24px; }
+    .pm { --pm-h: 24px; }
     .fixes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .fixes, .fixes tbody, .fixes tr, .fixes th, .fixes td { display: block; }
     .fixes tbody tr { padding: 14px 0; }
