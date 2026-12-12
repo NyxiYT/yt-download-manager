@@ -579,7 +579,12 @@ const thumbUrl = (key: string) => `https://i.ytimg.com/vi/${VID}/${key}.jpg`;
       v.requestPictureInPicture().catch(() => { cover.hidden = true; });
     });
     v.addEventListener('enterpictureinpicture', () => { cover.hidden = false; pip.classList.add('td-on'); });
-    v.addEventListener('leavepictureinpicture', () => { cover.hidden = true; pip.classList.remove('td-on'); });
+    // Back from picture-in-picture, Chrome fades out its own grey "playing in picture-in-picture" overlay on the video
+    // over 0.3 s, so the cover stays up until that is gone.
+    v.addEventListener('leavepictureinpicture', () => {
+      pip.classList.remove('td-on');
+      setTimeout(() => { if (!document.pictureInPictureElement) cover.hidden = true; }, 450);
+    });
     q('[data-pip-back]').addEventListener('click', () => { document.exitPictureInPicture().catch(() => {}); });
 
     paint();
