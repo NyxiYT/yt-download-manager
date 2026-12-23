@@ -96,6 +96,7 @@ PublisherSupportUrl: $repo/issues
 Author: NyxiYT
 PackageName: Tapedeck
 PackageUrl: https://nyxiyt.github.io/yt-download-manager/
+PrivacyUrl: https://nyxiyt.github.io/yt-download-manager/privacy/
 License: MIT
 LicenseUrl: $repo/blob/main/LICENSE
 Copyright: Copyright (c) 2026 NyxiYT
