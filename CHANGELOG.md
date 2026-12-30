@@ -3,6 +3,18 @@
 All notable changes to Tapedeck (called YT Download Manager until 1.14.0) are listed here. Versions follow
 [semantic versioning](https://semver.org): `MAJOR.MINOR.PATCH`.
 
+## [1.16.0] - 2026-12-30
+
+### Added
+
+- A switch in the toolbar's ⋮ menu, "Picture-in-picture when you leave the tab". It is off until you turn it on,
+  and a change applies to every open YouTube tab.
+
+### Fixed
+
+- Newer Chrome versions open picture-in-picture by themselves when you leave a tab with a playing video. On
+  YouTube it now opens only when you click its button, unless you turn the new switch on.
+
 ## [1.15.1] - 2026-12-11
 
 ### Changed
