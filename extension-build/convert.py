@@ -293,8 +293,11 @@ body = b + ("  function extensionOnDisk(version) {" + NL +
             "    send({ type: 'extOnDisk', version }).catch(() => {});" + NL + "  }" + NL) + a
 b, block, a = cut(body, "  function openShort(vid) {", NL + "  }" + NL)
 body = b + "  function openShort(vid) {" + NL + "    page('openShort', vid);" + NL + "  }" + NL + a
-b, block, a = cut(body, "  let mediaKeysHooked = false;" + NL, NL + "  }" + NL + NL)
-body = b + ("  function shortsMediaKeys() {" + NL + "    page('shortsMediaKeys');" + NL + "  }" + NL +
+b, block, a = cut(body, "  // YouTube takes the buttons away again for every Short", NL + "  syncAutoPip();" + NL + NL)
+body = b + ("  // The page's media session: its handlers are in page-bridge.js." + NL +
+            "  function shortsMediaKeys() {" + NL + "    page('shortsMediaKeys');" + NL + "  }" + NL +
+            "  function syncAutoPip() {" + NL + "    page('autoPip', settings.autoPip);" + NL + "  }" + NL +
+            "  syncAutoPip();" + NL +
             "  document.addEventListener('ysd-media', (e) => shortsStep(e.detail === 'prev' ? -1 : 1));" + NL + NL) + a
 b, block, a = cut(body, "    const detail = pageWin.JSON.parse(JSON.stringify({", "composed: true, detail }));" + NL)
 body = b + ("    page('ytAction', {" + NL +
@@ -333,6 +336,7 @@ body = b + r"""  // Commands from the extension's popup for this tab (formerly t
     if (!remote || !value) return;
     const lang = settings.lang;
     Object.assign(settings, value);
+    syncAutoPip();
     if (settings.lang !== lang) {
       applyLang();
       layoutBar(true);

@@ -219,7 +219,7 @@
   const I18N = globalThis.YSD_I18N;
 
   const settings = {
-    autoOpenPanel: false, barHidden: false, syncTrim: true, lang: 'auto', pipFit: false,
+    autoOpenPanel: false, barHidden: false, syncTrim: true, lang: 'auto', pipFit: false, autoPip: false,
     videoKey: '', audioKey: 'mp3-320', audioCover: true, thumbKey: 'maxresdefault', tallThumbKey: 'oardefault', subFmt: 'srt', subsKey: '',
     ...getValue('settings', {}),
   };
@@ -3647,7 +3647,9 @@ onmessage = async ({ data: m }) => {
     const pip = shorts && document.pictureInPictureEnabled;
     return [
       pip ? mItem({ label: t('pip'), iconName: 'pip', toggle: pipOn(), onClick: togglePip }) : null,
-      pip ? mSep() : null,
+      document.pictureInPictureEnabled ? mItem({ label: t('autoPip'), iconName: pip ? null : 'pip', toggle: settings.autoPip, stay: true,
+        onClick: () => { settings.autoPip = !settings.autoPip; saveSettings(); syncAutoPip(); } }) : null,
+      document.pictureInPictureEnabled ? mSep() : null,
       mHead(t('appearance')),
       mItem({ label: t('themeDevice'), checked: pref === 'device', onClick: () => pref !== 'device' && setYtTheme('device') }),
       mItem({ label: t('themeDark'), checked: pref === 'dark', onClick: () => pref !== 'dark' && setYtTheme('dark') }),
@@ -5014,10 +5016,14 @@ onmessage = async ({ data: m }) => {
   function openShort(vid) {
     page('openShort', vid);
   }
-  // YouTube takes the buttons away again for every Short: on Shorts pages that becomes ours.
+  // The page's media session: its handlers are in page-bridge.js.
   function shortsMediaKeys() {
     page('shortsMediaKeys');
   }
+  function syncAutoPip() {
+    page('autoPip', settings.autoPip);
+  }
+  syncAutoPip();
   document.addEventListener('ysd-media', (e) => shortsStep(e.detail === 'prev' ? -1 : 1));
 
   function unmountShorts() {
@@ -5572,6 +5578,7 @@ onmessage = async ({ data: m }) => {
     if (!remote || !value) return;
     const lang = settings.lang;
     Object.assign(settings, value);
+    syncAutoPip();
     if (settings.lang !== lang) {
       applyLang();
       layoutBar(true);

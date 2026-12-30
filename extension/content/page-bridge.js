@@ -1,8 +1,8 @@
 // Runs in YouTube's own JavaScript world (the manifest's "world": "MAIN") and answers the content
 // script's few questions that only YouTube's scripts can: its config (visitor data), the player's
 // caption list and caption token (and loading a track unseen), the audio and caption tracks it plays, the
-// Appearance switch, opening a Short, and the picture-in-picture window's previous and
-// next buttons on Shorts. Requests and answers are JSON strings in DOM events, which both worlds see
+// Appearance switch, opening a Short, the picture-in-picture window's previous and next buttons on
+// Shorts, and whether leaving the tab opens picture-in-picture. Requests and answers are JSON strings in DOM events, which both worlds see
 // synchronously. Only the operations below exist; nothing else is reachable.
 (() => {
   // YouTube removes the picture-in-picture window's previous and next buttons for every Short. On Shorts
@@ -14,7 +14,18 @@
     nexttrack: () => document.dispatchEvent(new CustomEvent('ysd-media', { detail: 'next' })),
     previoustrack: () => document.dispatchEvent(new CustomEvent('ysd-media', { detail: 'prev' })),
   };
-  if (setAction) media.setActionHandler = (action, handler) => setAction(action, !handler && ours[action] && onShorts() ? ours[action] : handler);
+  if (setAction) media.setActionHandler = (action, handler) => {
+    if (action !== 'enterpictureinpicture') setAction(action, !handler && ours[action] && onShorts() ? ours[action] : handler);
+  };
+  // Chrome 142 and later open picture-in-picture by themselves when a tab playing a video is left. With a
+  // handler of the page's they leave it to that: only if the user turned it on ('autoPip'); the browser's own
+  // media controls still can.
+  let autoPip = false;
+  try {
+    setAction?.('enterpictureinpicture', (d) => {
+      if (autoPip || ['useraction', 'other'].includes(d.enterPictureInPictureReason)) player()?.querySelector('video')?.requestPictureInPicture().catch(() => {});
+    });
+  } catch { /* not supported here */ }
 
   // YouTube hands subtitles only to its own player now: its caption requests carry a proof token (pot) for the
   // video. The last one with a token is kept per video, from the page's request list, so a download can borrow it.
@@ -76,6 +87,7 @@
     ytcfg: (key) => window.ytcfg?.get?.(String(key)),
     captions: () => document.querySelector(location.pathname.startsWith('/shorts/') ? '#shorts-player' : '#movie_player')
       ?.getPlayerResponse?.()?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [],
+    autoPip: (on) => { autoPip = !!on; return true; },
     shortsMediaKeys: () => {
       if (!setAction || !onShorts()) return false;
       for (const [action, fn] of Object.entries(ours)) {

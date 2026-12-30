@@ -156,7 +156,7 @@
       notAvailable: 'not available', thumbPreview: 'Thumbnail preview',
       appearance: 'Appearance', themeDevice: 'Use device theme', themeDark: 'Dark theme', themeLight: 'Light theme',
       downloads: 'Downloads', changeFolder: 'Change downloads folder', browserDefault: 'browser default',
-      useBrowserFolder: 'Use the browser download folder', autoOpenHistory: 'Open history when a download starts',
+      useBrowserFolder: 'Use the browser download folder', autoPip: 'Picture-in-picture when you leave the tab', autoOpenHistory: 'Open history when a download starts',
       clearFinished: 'Clear finished downloads', languageAuto: 'Automatic',
       help1: 'The video, audio, thumbnail and subtitle buttons open a picker. Drag the trim handles or type times to download just a clip.',
       help2: 'The camera saves the current frame as an image. The clock at the top right of YouTube opens your download history; drag its header to move it.',
@@ -284,7 +284,7 @@
       notAvailable: 'nicht verf\u00fcgbar', thumbPreview: 'Vorschau des Vorschaubilds',
       appearance: 'Design', themeDevice: 'Ger\u00e4tedesign verwenden', themeDark: 'Dunkles Design', themeLight: 'Helles Design',
       downloads: 'Downloads', changeFolder: 'Download-Ordner \u00e4ndern', browserDefault: 'Browser-Standard',
-      useBrowserFolder: 'Download-Ordner des Browsers verwenden', autoOpenHistory: 'Verlauf beim Start eines Downloads \u00f6ffnen',
+      useBrowserFolder: 'Download-Ordner des Browsers verwenden', autoPip: 'Bild-im-Bild beim Verlassen des Tabs', autoOpenHistory: 'Verlauf beim Start eines Downloads \u00f6ffnen',
       clearFinished: 'Abgeschlossene Downloads entfernen', languageAuto: 'Automatisch',
       help1: 'Die Schaltfl\u00e4chen f\u00fcr Video, Audio, Vorschaubild und Untertitel \u00f6ffnen eine Auswahl. Ziehe die Zuschnitt-Griffe oder gib Zeiten ein, um nur einen Clip herunterzuladen.',
       help2: 'Die Kamera speichert das aktuelle Bild. Die Uhr oben rechts auf YouTube \u00f6ffnet deinen Download-Verlauf; ziehe ihn an der Kopfzeile, um ihn zu verschieben.',
@@ -409,7 +409,7 @@
       notAvailable: 'no disponible', thumbPreview: 'Vista previa de la miniatura',
       appearance: 'Apariencia', themeDevice: 'Usar el tema del dispositivo', themeDark: 'Tema oscuro', themeLight: 'Tema claro',
       downloads: 'Descargas', changeFolder: 'Cambiar carpeta de descargas', browserDefault: 'predeterminada del navegador',
-      useBrowserFolder: 'Usar la carpeta de descargas del navegador', autoOpenHistory: 'Abrir el historial al iniciar una descarga',
+      useBrowserFolder: 'Usar la carpeta de descargas del navegador', autoPip: 'Imagen en imagen al salir de la pesta\u00f1a', autoOpenHistory: 'Abrir el historial al iniciar una descarga',
       clearFinished: 'Borrar descargas terminadas', languageAuto: 'Autom\u00e1tico',
       help1: 'Los botones de v\u00eddeo, audio, miniatura y subt\u00edtulos abren un selector. Arrastra los controles de recorte o escribe los tiempos para descargar solo un clip.',
       help2: 'La c\u00e1mara guarda el fotograma actual como imagen. El reloj arriba a la derecha de YouTube abre tu historial de descargas; arrastra su encabezado para moverlo.',
@@ -534,7 +534,7 @@
       notAvailable: 'non disponible', thumbPreview: 'Aper\u00e7u de la miniature',
       appearance: 'Apparence', themeDevice: "Utiliser le th\u00e8me de l'appareil", themeDark: 'Th\u00e8me sombre', themeLight: 'Th\u00e8me clair',
       downloads: 'T\u00e9l\u00e9chargements', changeFolder: 'Changer le dossier de t\u00e9l\u00e9chargement', browserDefault: 'par d\u00e9faut du navigateur',
-      useBrowserFolder: 'Utiliser le dossier de t\u00e9l\u00e9chargement du navigateur', autoOpenHistory: "Ouvrir l'historique au d\u00e9but d'un t\u00e9l\u00e9chargement",
+      useBrowserFolder: 'Utiliser le dossier de t\u00e9l\u00e9chargement du navigateur', autoPip: "Image dans l'image en quittant l'onglet", autoOpenHistory: "Ouvrir l'historique au d\u00e9but d'un t\u00e9l\u00e9chargement",
       clearFinished: 'Effacer les t\u00e9l\u00e9chargements termin\u00e9s', languageAuto: 'Automatique',
       help1: "Les boutons vid\u00e9o, audio, miniature et sous-titres ouvrent un s\u00e9lecteur. Faites glisser les poign\u00e9es de d\u00e9coupe ou saisissez des temps pour ne t\u00e9l\u00e9charger qu'un extrait.",
       help2: 'L\u2019appareil photo enregistre l\u2019image affich\u00e9e. L\u2019horloge en haut \u00e0 droite de YouTube ouvre votre historique de t\u00e9l\u00e9chargements ; faites glisser son en-t\u00eate pour le d\u00e9placer.',
@@ -659,7 +659,7 @@
       notAvailable: 'non disponibile', thumbPreview: 'Anteprima della miniatura',
       appearance: 'Aspetto', themeDevice: 'Usa il tema del dispositivo', themeDark: 'Tema scuro', themeLight: 'Tema chiaro',
       downloads: 'Download', changeFolder: 'Cambia cartella dei download', browserDefault: 'predefinita del browser',
-      useBrowserFolder: 'Usa la cartella download del browser', autoOpenHistory: "Apri la cronologia all'avvio di un download",
+      useBrowserFolder: 'Usa la cartella download del browser', autoPip: 'Picture-in-picture quando lasci la scheda', autoOpenHistory: "Apri la cronologia all'avvio di un download",
       clearFinished: 'Cancella i download completati', languageAuto: 'Automatica',
       help1: 'I pulsanti video, audio, miniatura e sottotitoli aprono un selettore. Trascina le maniglie di taglio o digita i tempi per scaricare solo una clip.',
       help2: 'La fotocamera salva il fotogramma corrente come immagine. L\u2019orologio in alto a destra su YouTube apre la cronologia dei download; trascina l\u2019intestazione per spostarla.',
@@ -784,7 +784,7 @@
       notAvailable: 'indispon\u00edvel', thumbPreview: 'Pr\u00e9via da miniatura',
       appearance: 'Apar\u00eancia', themeDevice: 'Usar o tema do dispositivo', themeDark: 'Tema escuro', themeLight: 'Tema claro',
       downloads: 'Downloads', changeFolder: 'Alterar pasta de downloads', browserDefault: 'padr\u00e3o do navegador',
-      useBrowserFolder: 'Usar a pasta de downloads do navegador', autoOpenHistory: 'Abrir o hist\u00f3rico ao iniciar um download',
+      useBrowserFolder: 'Usar a pasta de downloads do navegador', autoPip: 'Picture-in-picture ao sair da aba', autoOpenHistory: 'Abrir o hist\u00f3rico ao iniciar um download',
       clearFinished: 'Limpar downloads conclu\u00eddos', languageAuto: 'Autom\u00e1tico',
       help1: 'Os bot\u00f5es de v\u00eddeo, \u00e1udio, miniatura e legendas abrem um seletor. Arraste as al\u00e7as de corte ou digite os tempos para baixar s\u00f3 um clipe.',
       help2: 'A c\u00e2mera salva o quadro atual como imagem. O rel\u00f3gio no canto superior direito do YouTube abre seu hist\u00f3rico de downloads; arraste o cabe\u00e7alho para mov\u00ea-lo.',
@@ -909,7 +909,7 @@
       notAvailable: 'niedost\u0119pna', thumbPreview: 'Podgl\u0105d miniatury',
       appearance: 'Wygl\u0105d', themeDevice: 'Motyw urz\u0105dzenia', themeDark: 'Ciemny motyw', themeLight: 'Jasny motyw',
       downloads: 'Pobrane', changeFolder: 'Zmie\u0144 folder pobierania', browserDefault: 'domy\u015blny przegl\u0105darki',
-      useBrowserFolder: 'U\u017cyj folderu pobierania przegl\u0105darki', autoOpenHistory: 'Otwieraj histori\u0119 po rozpocz\u0119ciu pobierania',
+      useBrowserFolder: 'U\u017cyj folderu pobierania przegl\u0105darki', autoPip: 'Obraz w obrazie po opuszczeniu karty', autoOpenHistory: 'Otwieraj histori\u0119 po rozpocz\u0119ciu pobierania',
       clearFinished: 'Wyczy\u015b\u0107 uko\u0144czone pobrania', languageAuto: 'Automatycznie',
       help1: 'Przyciski wideo, d\u017awi\u0119ku, miniatury i napis\u00f3w otwieraj\u0105 wyb\u00f3r. Przeci\u0105gnij uchwyty przycinania lub wpisz czasy, aby pobra\u0107 tylko fragment.',
       help2: 'Aparat zapisuje bie\u017c\u0105c\u0105 klatk\u0119 jako obraz. Zegar w prawym g\u00f3rnym rogu YouTube otwiera histori\u0119 pobierania; przeci\u0105gnij jej nag\u0142\u00f3wek, aby j\u0105 przesun\u0105\u0107.',
@@ -1034,7 +1034,7 @@
       notAvailable: '\u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e', thumbPreview: '\u041f\u0440\u0435\u0434\u043f\u0440\u043e\u0441\u043c\u043e\u0442\u0440 \u043e\u0431\u043b\u043e\u0436\u043a\u0438',
       appearance: '\u041e\u0444\u043e\u0440\u043c\u043b\u0435\u043d\u0438\u0435', themeDevice: '\u041a\u0430\u043a \u043d\u0430 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0435', themeDark: '\u0422\u0451\u043c\u043d\u0430\u044f \u0442\u0435\u043c\u0430', themeLight: '\u0421\u0432\u0435\u0442\u043b\u0430\u044f \u0442\u0435\u043c\u0430',
       downloads: '\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0438', changeFolder: '\u0418\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u043f\u0430\u043f\u043a\u0443 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a', browserDefault: '\u043f\u043e \u0443\u043c\u043e\u043b\u0447\u0430\u043d\u0438\u044e \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435',
-      useBrowserFolder: '\u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c \u043f\u0430\u043f\u043a\u0443 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430', autoOpenHistory: '\u041e\u0442\u043a\u0440\u044b\u0432\u0430\u0442\u044c \u0438\u0441\u0442\u043e\u0440\u0438\u044e \u043f\u0440\u0438 \u043d\u0430\u0447\u0430\u043b\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438',
+      useBrowserFolder: '\u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c \u043f\u0430\u043f\u043a\u0443 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430', autoPip: '\u041a\u0430\u0440\u0442\u0438\u043d\u043a\u0430 \u0432 \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0435 \u043f\u0440\u0438 \u0443\u0445\u043e\u0434\u0435 \u0441 \u0432\u043a\u043b\u0430\u0434\u043a\u0438', autoOpenHistory: '\u041e\u0442\u043a\u0440\u044b\u0432\u0430\u0442\u044c \u0438\u0441\u0442\u043e\u0440\u0438\u044e \u043f\u0440\u0438 \u043d\u0430\u0447\u0430\u043b\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438',
       clearFinished: '\u041e\u0447\u0438\u0441\u0442\u0438\u0442\u044c \u0437\u0430\u0432\u0435\u0440\u0448\u0451\u043d\u043d\u044b\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438', languageAuto: '\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438',
       help1: '\u041a\u043d\u043e\u043f\u043a\u0438 \u0432\u0438\u0434\u0435\u043e, \u0430\u0443\u0434\u0438\u043e, \u043e\u0431\u043b\u043e\u0436\u043a\u0438 \u0438 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u043e\u0432 \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u044e\u0442 \u0432\u044b\u0431\u043e\u0440 \u0444\u043e\u0440\u043c\u0430\u0442\u0430. \u041f\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435 \u043c\u0430\u0440\u043a\u0435\u0440\u044b \u043e\u0431\u0440\u0435\u0437\u043a\u0438 \u0438\u043b\u0438 \u0432\u0432\u0435\u0434\u0438\u0442\u0435 \u0432\u0440\u0435\u043c\u044f, \u0447\u0442\u043e\u0431\u044b \u0441\u043a\u0430\u0447\u0430\u0442\u044c \u0442\u043e\u043b\u044c\u043a\u043e \u0444\u0440\u0430\u0433\u043c\u0435\u043d\u0442.',
       help2: '\u041a\u0430\u043c\u0435\u0440\u0430 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442 \u0442\u0435\u043a\u0443\u0449\u0438\u0439 \u043a\u0430\u0434\u0440 \u043a\u0430\u043a \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435. \u0427\u0430\u0441\u044b \u0432 \u043f\u0440\u0430\u0432\u043e\u043c \u0432\u0435\u0440\u0445\u043d\u0435\u043c \u0443\u0433\u043b\u0443 YouTube \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u044e\u0442 \u0438\u0441\u0442\u043e\u0440\u0438\u044e \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a; \u043f\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435 \u0435\u0451 \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043e\u043a, \u0447\u0442\u043e\u0431\u044b \u043f\u0435\u0440\u0435\u043c\u0435\u0441\u0442\u0438\u0442\u044c.',
@@ -1159,7 +1159,7 @@
       notAvailable: '\u5229\u7528\u4e0d\u53ef', thumbPreview: '\u30b5\u30e0\u30cd\u30a4\u30eb\u306e\u30d7\u30ec\u30d3\u30e5\u30fc',
       appearance: '\u30c7\u30b6\u30a4\u30f3', themeDevice: '\u30c7\u30d0\u30a4\u30b9\u306e\u30c6\u30fc\u30de\u3092\u4f7f\u7528', themeDark: '\u30c0\u30fc\u30af\u30c6\u30fc\u30de', themeLight: '\u30e9\u30a4\u30c8\u30c6\u30fc\u30de',
       downloads: '\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9', changeFolder: '\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u5148\u30d5\u30a9\u30eb\u30c0\u3092\u5909\u66f4', browserDefault: '\u30d6\u30e9\u30a6\u30b6\u306e\u65e2\u5b9a',
-      useBrowserFolder: '\u30d6\u30e9\u30a6\u30b6\u306e\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u30d5\u30a9\u30eb\u30c0\u3092\u4f7f\u7528', autoOpenHistory: '\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u958b\u59cb\u6642\u306b\u5c65\u6b74\u3092\u958b\u304f',
+      useBrowserFolder: '\u30d6\u30e9\u30a6\u30b6\u306e\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u30d5\u30a9\u30eb\u30c0\u3092\u4f7f\u7528', autoPip: '\u30bf\u30d6\u3092\u96e2\u308c\u305f\u3089\u30d4\u30af\u30c1\u30e3\u30fc \u30a4\u30f3 \u30d4\u30af\u30c1\u30e3\u30fc', autoOpenHistory: '\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u958b\u59cb\u6642\u306b\u5c65\u6b74\u3092\u958b\u304f',
       clearFinished: '\u5b8c\u4e86\u3057\u305f\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u3092\u6d88\u53bb', languageAuto: '\u81ea\u52d5',
       help1: '\u52d5\u753b\u30fb\u97f3\u58f0\u30fb\u30b5\u30e0\u30cd\u30a4\u30eb\u30fb\u5b57\u5e55\u306e\u30dc\u30bf\u30f3\u3067\u9078\u629e\u753b\u9762\u304c\u958b\u304d\u307e\u3059\u3002\u30c8\u30ea\u30df\u30f3\u30b0\u306e\u30cf\u30f3\u30c9\u30eb\u3092\u30c9\u30e9\u30c3\u30b0\u3059\u308b\u304b\u6642\u9593\u3092\u5165\u529b\u3059\u308b\u3068\u3001\u4e00\u90e8\u5206\u3060\u3051\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u3067\u304d\u307e\u3059\u3002',
       help2: '\u30ab\u30e1\u30e9\u306f\u73fe\u5728\u306e\u30d5\u30ec\u30fc\u30e0\u3092\u753b\u50cf\u3068\u3057\u3066\u4fdd\u5b58\u3057\u307e\u3059\u3002YouTube \u53f3\u4e0a\u306e\u6642\u8a08\u3067\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u5c65\u6b74\u304c\u958b\u304d\u307e\u3059\u3002\u898b\u51fa\u3057\u3092\u30c9\u30e9\u30c3\u30b0\u3059\u308b\u3068\u79fb\u52d5\u3067\u304d\u307e\u3059\u3002',
@@ -1284,7 +1284,7 @@
       notAvailable: '\u4e0d\u53ef\u7528', thumbPreview: '\u7f29\u7565\u56fe\u9884\u89c8',
       appearance: '\u5916\u89c2', themeDevice: '\u4f7f\u7528\u8bbe\u5907\u4e3b\u9898', themeDark: '\u6df1\u8272\u4e3b\u9898', themeLight: '\u6d45\u8272\u4e3b\u9898',
       downloads: '\u4e0b\u8f7d', changeFolder: '\u66f4\u6539\u4e0b\u8f7d\u6587\u4ef6\u5939', browserDefault: '\u6d4f\u89c8\u5668\u9ed8\u8ba4',
-      useBrowserFolder: '\u4f7f\u7528\u6d4f\u89c8\u5668\u4e0b\u8f7d\u6587\u4ef6\u5939', autoOpenHistory: '\u5f00\u59cb\u4e0b\u8f7d\u65f6\u6253\u5f00\u5386\u53f2\u8bb0\u5f55',
+      useBrowserFolder: '\u4f7f\u7528\u6d4f\u89c8\u5668\u4e0b\u8f7d\u6587\u4ef6\u5939', autoPip: '\u79bb\u5f00\u6807\u7b7e\u9875\u65f6\u81ea\u52a8\u753b\u4e2d\u753b', autoOpenHistory: '\u5f00\u59cb\u4e0b\u8f7d\u65f6\u6253\u5f00\u5386\u53f2\u8bb0\u5f55',
       clearFinished: '\u6e05\u9664\u5df2\u5b8c\u6210\u7684\u4e0b\u8f7d', languageAuto: '\u81ea\u52a8',
       help1: '\u89c6\u9891\u3001\u97f3\u9891\u3001\u7f29\u7565\u56fe\u548c\u5b57\u5e55\u6309\u94ae\u4f1a\u6253\u5f00\u9009\u62e9\u9762\u677f\u3002\u62d6\u52a8\u526a\u8f91\u624b\u67c4\u6216\u8f93\u5165\u65f6\u95f4\uff0c\u5373\u53ef\u53ea\u4e0b\u8f7d\u4e00\u4e2a\u7247\u6bb5\u3002',
       help2: '\u76f8\u673a\u6309\u94ae\u5c06\u5f53\u524d\u753b\u9762\u4fdd\u5b58\u4e3a\u56fe\u7247\u3002YouTube \u53f3\u4e0a\u89d2\u7684\u65f6\u949f\u53ef\u6253\u5f00\u4e0b\u8f7d\u5386\u53f2\uff1b\u62d6\u52a8\u5176\u6807\u9898\u680f\u5373\u53ef\u79fb\u52a8\u3002',
@@ -1391,7 +1391,7 @@
   };
 
   const settings = {
-    autoOpenPanel: false, barHidden: false, syncTrim: true, lang: 'auto', pipFit: false,
+    autoOpenPanel: false, barHidden: false, syncTrim: true, lang: 'auto', pipFit: false, autoPip: false,
     videoKey: '', audioKey: 'mp3-320', audioCover: true, thumbKey: 'maxresdefault', tallThumbKey: 'oardefault', subFmt: 'srt', subsKey: '',
     ...GM_getValue('settings', {}),
   };
@@ -5277,7 +5277,9 @@ onmessage = async ({ data: m }) => {
     const pip = shorts && document.pictureInPictureEnabled;
     return [
       pip ? mItem({ label: t('pip'), iconName: 'pip', toggle: pipOn(), onClick: togglePip }) : null,
-      pip ? mSep() : null,
+      document.pictureInPictureEnabled ? mItem({ label: t('autoPip'), iconName: pip ? null : 'pip', toggle: settings.autoPip, stay: true,
+        onClick: () => { settings.autoPip = !settings.autoPip; saveSettings(); syncAutoPip(); } }) : null,
+      document.pictureInPictureEnabled ? mSep() : null,
       mHead(t('appearance')),
       mItem({ label: t('themeDevice'), checked: pref === 'device', onClick: () => pref !== 'device' && setYtTheme('device') }),
       mItem({ label: t('themeDark'), checked: pref === 'dark', onClick: () => pref !== 'dark' && setYtTheme('dark') }),
@@ -6646,22 +6648,36 @@ onmessage = async ({ data: m }) => {
     } }));
     pageWin.document.querySelector('ytd-app')?.dispatchEvent(new pageWin.CustomEvent('yt-navigate', { bubbles: true, composed: true, detail }));
   }
-  // YouTube takes the buttons away again for every Short: on Shorts pages that becomes ours.
-  let mediaKeysHooked = false;
-  function shortsMediaKeys() {
+  // YouTube takes the buttons away again for every Short: on Shorts pages that becomes ours. Leaving the tab
+  // (Chrome 142 and later open picture-in-picture by themselves then) is always ours, see syncAutoPip.
+  const toPage = (fn) => (typeof exportFunction === 'function' ? exportFunction(fn, pageWin) : fn);
+  const mediaKeys = { nexttrack: toPage(() => shortsStep(1)), previoustrack: toPage(() => shortsStep(-1)) };
+  let setMediaAction = null;
+  function hookMediaSession() {
     const ms = pageWin.navigator.mediaSession;
-    if (!ms?.setActionHandler) return;
-    const toPage = (fn) => (typeof exportFunction === 'function' ? exportFunction(fn, pageWin) : fn);
-    const ours = { nexttrack: toPage(() => shortsStep(1)), previoustrack: toPage(() => shortsStep(-1)) };
-    const set = ms.setActionHandler.bind(ms);
-    if (!mediaKeysHooked) {
-      mediaKeysHooked = true;
-      ms.setActionHandler = toPage((action, handler) => set(action, !handler && ours[action] && onShorts() ? ours[action] : handler));
-    }
-    for (const [action, fn] of Object.entries(ours)) {
-      try { set(action, fn); } catch { /* not supported here */ }
+    if (setMediaAction || !ms?.setActionHandler) return;
+    setMediaAction = ms.setActionHandler.bind(ms);
+    ms.setActionHandler = toPage((action, handler) => {
+      if (action !== 'enterpictureinpicture') setMediaAction(action, !handler && mediaKeys[action] && onShorts() ? mediaKeys[action] : handler);
+    });
+  }
+  function shortsMediaKeys() {
+    hookMediaSession();
+    for (const [action, fn] of Object.entries(mediaKeys)) {
+      try { setMediaAction?.(action, fn); } catch { /* not supported here */ }
     }
   }
+  // With a handler of the page's the browser leaves it to that: when the tab is left, the video only goes into
+  // picture-in-picture if the user turned that on; the browser's own media controls still can.
+  function syncAutoPip() {
+    hookMediaSession();
+    try {
+      setMediaAction?.('enterpictureinpicture', toPage((d) => {
+        if (settings.autoPip || ['useraction', 'other'].includes(d.enterPictureInPictureReason)) mainVideo()?.requestPictureInPicture().catch(() => {});
+      }));
+    } catch { /* not supported here */ }
+  }
+  syncAutoPip();
 
   function unmountShorts() {
     if (!shortsBox) return;

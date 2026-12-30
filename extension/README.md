@@ -56,6 +56,9 @@ reload the YouTube tabs.
 - **Big Picture** keeps the video in view in the corner while you scroll. Going to YouTube's home page
   (the logo, Home in the menu, or the house button above the docked video) keeps the video playing in
   YouTube's mini player; **Back to the video** above it returns to the video, with Big Picture on again.
+- **Picture-in-picture** opens when you click its button. Newer Chrome versions also open it by themselves when
+  you leave the tab; Tapedeck stops that unless you turn on "Picture-in-picture when you leave the tab" in the
+  toolbar's settings (⋮).
 - **The extension's icon** in the browser toolbar has two commands for the current YouTube tab: "Show
   download toolbar" (if you hid it) and "Open download history". It also links to the settings.
 - **Settings** (right-click the icon, then **Options**) cover language, toolbar visibility, opening
